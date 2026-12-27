@@ -36,7 +36,10 @@ The ARM compiler, `swig` and the flashing tools are downloaded or built by `make
 
 ## 2. Get the sources
 
-Put this repository in a folder named `mainline`, with the vendor file next to it in `chip-code`:
+    mkdir pocketchip && cd pocketchip
+    git clone https://github.com/igorklochko/pocket-chip-mainline.git mainline
+
+The vendor file goes next to it, in `chip-code`:
 
     pocketchip/
       chip-code/stable-pocketchip-b126.zip

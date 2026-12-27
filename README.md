@@ -151,3 +151,16 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 
 `AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
+
+## License
+
+MIT, see `LICENSE`, except for the parts that build on other projects:
+
+| Path | License |
+|---|---|
+| `linux/patches/` | as the Linux files they change: GPL-2.0, some device trees GPL-2.0+ or MIT |
+| `uboot/patches/` | as the U-Boot files they change: mostly GPL-2.0+. 0001 is by Chris Morgan, 0005 comes from x-chip |
+| `launcher/pocket-home`, `launcher/0001-*.patch` | GPL-3.0-or-later, as pocket-home. Source: the commit in `launcher/SOURCE_COMMIT` of https://github.com/nextthingco/PocketCHIP-pocket-home plus the patch; `make launcher` builds it |
+
+Everything that `make setup` downloads, and the vendor's first-stage loader, keeps its own license and is not part
+of this repository.
