@@ -1,0 +1,23 @@
+# Debian 13 armhf packages for the launcher's sysroot: sha256, path in the archive
+33f97b006987d6b783ce669dd49f08e224c1e21b9791279a1b6982fd8943d4b2 pool/main/a/alsa-lib/libasound2-dev_1.2.14-1+deb13u1_armhf.deb
+adcaa6b9a0b6d8be481b0005682690829c85e88c989daa9c5ecb86069416c404 pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_armhf.deb
+b369a0ef656ce685813a9a69928a5fde735c0f8adb00eefba9527eabbc648c0a pool/main/f/freetype/libfreetype-dev_2.13.3+dfsg-1+deb13u2_armhf.deb
+f74912d6d0bc28058471ae7ff98f45edd8d5f6612c903116e218e56d3abbb9d0 pool/main/g/gcc-14/libgcc-14-dev_14.2.0-19_armhf.deb
+bc3361be9cf64a5899b324b5206949624befec74b1362f29bf936b29f12acaca pool/main/i/i2c-tools/libi2c-dev_4.4-2_armhf.deb
+ac3538feaa779182b0d42485f885ef67cc90ff11aa7a7c072a23fb4dab965d49 pool/main/libp/libpng1.6/libpng-dev_1.6.48-1+deb13u6_armhf.deb
+ee738474d840e719905280f62872a5da8c43b01b108b78a3ad10888f55f5cd46 pool/main/g/gcc-14/libstdc++-14-dev_14.2.0-19_armhf.deb
+b683ffd46ab38d8f9450f3da59663a7b0b4a1b19bf4696fc08dd4da3907a09de pool/main/libx/libx11/libx11-dev_1.8.12-1_armhf.deb
+9293b3c11191bd0f6013aba3aa90eb5b7691e110ad1b737ad3b2c4ea04182d73 pool/main/libx/libxau/libxau-dev_1.0.11-1_armhf.deb
+047f4ae22679f08b9acfc070406f298f5c6d14f8dcf407affa133a3f06c03a75 pool/main/libx/libxcb/libxcb1-dev_1.17.0-2+b1_armhf.deb
+a84422eacbc63b8e82c23a2ce1580429586b23fcf508c97dd60e3c7a413cac60 pool/main/libx/libxcursor/libxcursor-dev_1.2.3-1_armhf.deb
+6d0889a7d1dab5a5e28c65e16ff15d1d01889f766a44bc15672ce5ae378c54c5 pool/main/libx/libxcursor/libxcursor1_1.2.3-1_armhf.deb
+e53e97e90b8de7c620d0f307e052bc454b1651bb00925de10fd925c166e6d406 pool/main/libx/libxdmcp/libxdmcp-dev_1.1.5-1_armhf.deb
+8031aad31bab6b51aebe987c8116df5e9f9f9d5d5d9ac2b5645cad0b72d88722 pool/main/libx/libxext/libxext-dev_1.3.4-1+b3_armhf.deb
+6640802d0d421d88fb0628da63adff7042f228b70cce086305e79438c5b30808 pool/main/libx/libxfixes/libxfixes-dev_6.0.0-2+b4_armhf.deb
+3a25c0d0f0386470ecb90b79f0bd387a083468e6d0a49a79a7f31566a97cb42b pool/main/libx/libxinerama/libxinerama-dev_1.1.4-3+b4_armhf.deb
+2720461829d7f41c2c1c47d918b32a4ae2978264905dc6a2a03d72f45d496c06 pool/main/libx/libxinerama/libxinerama1_1.1.4-3+b4_armhf.deb
+1324d1cd464dc5b5a29ddd9e4bc80a9ea603103f7b768406200fdb0ac36b6460 pool/main/libx/libxrandr/libxrandr-dev_1.5.4-1+b3_armhf.deb
+2ac65a673bc54ff7532a5aacb15d9d8759dca7db7de56b90c52e465746602422 pool/main/libx/libxrandr/libxrandr2_1.5.4-1+b3_armhf.deb
+b09d4afa843ae15251379bd706c85ca65e33de2035009b7deeac389defdf3c1d pool/main/libx/libxrender/libxrender-dev_0.9.12-1_armhf.deb
+8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416 pool/main/l/linux/linux-libc-dev_6.12.117-1_all.deb
+6a6764500eb8171d3cd6d793c09902974f8ea87bd20c68d9eac5f1eeaf3fc407 pool/main/x/xorgproto/x11proto-dev_2024.1-1_all.deb

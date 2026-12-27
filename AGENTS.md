@@ -20,6 +20,7 @@ Read `README.md` first for the purpose, layout and list of changes. This file ho
     make                          # everything
     scripts/build-uboot.sh        # one part; then scripts/build-images.sh
     JOBS=10 scripts/build-linux.sh
+    make launcher                 # not part of "make"; needs "make setup" first
 
 There is no test suite. Checks that exist:
 
@@ -88,9 +89,15 @@ should stay 0. `corrected_bits` rises all the time.
 ## Launcher
 
 - `launcher/pocket-home` is a prebuilt armhf binary: the commit in `SOURCE_COMMIT` of
-  https://github.com/nextthingco/PocketCHIP-pocket-home plus the patch. **The cross-build is not scripted here.**
-  It was built with clang and lld against a Debian 13 armhf sysroot; link with `--as-needed`.
-- If you change the patch, rebuild the binary too.
+  https://github.com/nextthingco/PocketCHIP-pocket-home plus the patch. `make launcher` rebuilds it as
+  `out/pocket-home` and says whether it is identical. With clang 23.1.7 it is, byte for byte; another compiler
+  version may differ without being wrong.
+- After changing the patch, run `make launcher`, test the result on the device, then copy it over
+  `launcher/pocket-home`. The script never does that itself.
+- The sysroot is the pinned Debian image's libraries plus the packages in `launcher/sysroot.lock` (checksum and
+  path). Superseded versions come from snapshot.debian.org. If you add a package that is newer than the date in
+  `scripts/build-launcher.sh`, move that date forward.
+- The build fails if the binary needs other libraries than the packaged launcher does.
 - Never run a blocking command on the JUCE message thread.
 - The low-battery scripts power the device off below 3300 mV using the battery script's output. It must never
   report a false low value.
@@ -101,6 +108,6 @@ should stay 0. `corrected_bits` rises all the time.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.
-- Scripts for the kernel update and the launcher cross-build.
+- A script for updating the kernel on a running device.
 - Touch calibration, if needed: `sun4i-ts` cannot invert axes; use a udev rule with `LIBINPUT_CALIBRATION_MATRIX`.
 - v72 keyboards: three keys differ (`dip-pocket-v72.dts` in the vendor dump).

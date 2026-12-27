@@ -36,6 +36,7 @@ Needs an x86-64 Linux PC, the packages listed at the top of `scripts/setup.sh`, 
 
     make setup     # pinned sources, toolchain, binaries -> .cache/
     make           # -> out/
+    make launcher  # optional: rebuilds the home screen program -> out/pocket-home (needs clang, lld, llvm)
 
 ## Install
 
@@ -129,7 +130,7 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `versions.env` | pinned upstream versions and checksums |
 | `linux/`, `uboot/` | patches and config fragments |
 | `rootfs/` | boot script and systemd drop-ins |
-| `launcher/` | launcher patch, prebuilt binary, battery script, installer |
+| `launcher/` | launcher patch, prebuilt binary, battery script, installer, pinned build packages |
 | `scripts/` | setup, build and device scripts |
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 
