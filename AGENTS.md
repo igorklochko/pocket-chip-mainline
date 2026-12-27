@@ -171,3 +171,7 @@ measure fill rate, and the rest is probably vertex work on the GPU.
   disabled units again. `fast-start.sh` therefore also writes a preset.
 - Test without the device: `qemu-system-arm -M orangepi-pc` with our `zImage`, the mainline Orange Pi PC DTB and an ext4
   image of the rootfs. This covers the root filesystem, not NAND, U-Boot, display or Wi-Fi.
+
+## Terminal programs opened from the launcher
+- `lxterminal` starts with 80x24 and shrinks to 77x18 about 0.2 s later. `nmtui` keeps the layout for 24 rows, so its
+  network list ran off the top. `launcher/nmtui` (in `/usr/local/bin`) waits for the final size first.

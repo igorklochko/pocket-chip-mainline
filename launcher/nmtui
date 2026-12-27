@@ -1,0 +1,10 @@
+#!/bin/sh
+# lxterminal starts with 80x24 and shrinks to the PocketCHIP's screen just after.
+# nmtui keeps the layout for 24 rows, so its network list runs off the top.
+# Wait for the final size, 3 seconds at most.
+if [ -n "${DISPLAY:-}" ]; then
+  i=0
+  while [ "$(stty size 2>/dev/null)" = "24 80" ] && [ $i -lt 30 ]; do sleep 0.1; i=$((i+1)); done
+  sleep 0.2
+fi
+exec /usr/bin/nmtui "$@"
