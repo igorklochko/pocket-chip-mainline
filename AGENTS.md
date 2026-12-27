@@ -68,7 +68,7 @@ Going back means restoring the kernel **and** the modules. After an interruption
 - **FEL allows one U-Boot upload per entry.** A second one re-runs the SPL and resets the board.
 - **The installer Linux has no `reboot`.** From its serial shell: `echo 3 > /proc/sys/kernel/panic; exit`.
 - The probe DTB makes every partition read-only, so `probe` is safe for examining a broken filesystem.
-- After a restart, wait about 50 s for the desktop and Wi-Fi before deciding something is missing.
+- After a restart, wait about 50 s for Wi-Fi and 80 s for the launcher before deciding something is missing.
 - `bluetoothctl` hangs when there is no controller. Look at `/sys/class/bluetooth` first.
 
 ## Pitfalls already met
@@ -80,7 +80,7 @@ Going back means restoring the kernel **and** the modules. After an interruption
 | U-Boot reports ECC errors that Linux corrects | U-Boot has no Hynix read-retry, Linux does |
 | `unable to create IPC semaphore`, slow drawing | `CONFIG_SYSVIPC` missing |
 | NAND reads near 1.4 MB/s | timing mode 0, or `bulk_read` missing |
-| No `hci0` after a restart | known issue; power off fully and test again before blaming a change |
+| No `hci0` after a warm restart, fine after a power-off | Bluetooth reset line missing from the device tree (Linux patch 0004) |
 | `/usr/lib/pocketchip-batt/*` are files, not symlinks | the old battery timer replaced them; stop it before linking, as `install.sh` does |
 
 A few flipped bits in erased pages are normal on this flash. Check `ecc_failures` in `/sys/class/mtd/mtd*/`: it
@@ -104,7 +104,6 @@ should stay 0. `corrected_bits` rises all the time.
 
 ## Open work
 
-- Bluetooth after a restart (probably needs a real reset of the chip).
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.

@@ -1,0 +1,31 @@
+From 2b7e4a1924c9dc045fe12506b19c344011675b09 Mon Sep 17 00:00:00 2001
+From: CHIP Builder <chip@localhost>
+Date: Sun, 27 Dec 2026 11:13:02 +0100
+Subject: [PATCH] ARM: dts: sun5i-r8-chip: describe the Bluetooth reset line
+
+The BT_RST_N pin of the RTL8723BS is wired to PB4 (CHIP v1.0 schematic,
+net BT-RST-N) and pulled up. The chip keeps the baud rate and firmware of
+the previous boot over a warm restart, while the driver always starts at
+115200 baud. Without the reset line it never answers, so Bluetooth is
+missing until the board loses power.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+index 8c784a2c0..688c9bf90 100644
+--- a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+@@ -258,6 +258,7 @@ &uart3 {
+ 
+ 	bluetooth {
+ 		compatible = "realtek,rtl8723bs-bt";
++		enable-gpios = <&pio 1 4 GPIO_ACTIVE_HIGH>; /* PB4, BT-RST-N */
+ 		device-wake-gpios = <&axp_gpio 3 GPIO_ACTIVE_HIGH>;
+ 		host-wake-gpios = <&pio 1 3 GPIO_ACTIVE_HIGH>; /* PB3 */
+ 	};
+-- 
+2.56.1
+

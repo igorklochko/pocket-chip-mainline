@@ -6,7 +6,7 @@ from upstream and carries a small patch set instead of porting the vendor's kern
 
 | Part | Version |
 |---|---|
-| Linux | 7.4 + 3 patches (`linux/patches`) |
+| Linux | 7.4 + 4 patches (`linux/patches`) |
 | U-Boot | v2026.10 + 7 patches (`uboot/patches`) |
 | Userland | Debian 13 armhf, prebuilt by x-chip (pinned in `versions.env`) |
 | First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never booted |
@@ -19,14 +19,12 @@ supported. It has started from NAND without USB or a jumper since December 2026.
 | Works | Not checked |
 |---|---|
 | Start from NAND, display, keyboard and touch drivers | Touch accuracy, every key |
-| Wi-Fi, Bluetooth controller after a full power-off | Bluetooth pairing |
+| Wi-Fi, Bluetooth controller, also after a restart | Bluetooth pairing |
 | Two programs opening the sound output at once | How it sounds |
 | Battery readings, clean power-off | Long-term wear, repeated power cuts |
 
-### Known issues
+### Known issue
 
-- **Bluetooth is missing after a restart.** A full power-off brings it back. Cause not confirmed; the chip
-  probably keeps its old state while it has power.
 - **A long press on the power button cuts the power** without a clean shutdown. Use `sudo poweroff`.
 
 ## Build
@@ -77,6 +75,7 @@ restart the launcher. `install.sh undo` reverts it. Packaged programs are not mo
 | 0001 device tree | Upstream has the CHIP but not the PocketCHIP: adds LCD, backlight, touch, keyboard and NAND |
 | 0002 touch properties | Removes properties that the touch driver ignores |
 | 0003 NAND timing | Uses the chip's timing mode 1 instead of the slowest mode 0 |
+| 0004 Bluetooth reset | Adds the chip's reset line (PB4). Without it the chip kept its old speed over a restart and never answered |
 
 `linux/pocketchip.config` is applied on top of `sunxi_defconfig`. Besides the hardware it enables what the
 desktop needs, notably `SYSVIPC` (fast X drawing, sound mixing), and modules for common USB accessories, exFAT
