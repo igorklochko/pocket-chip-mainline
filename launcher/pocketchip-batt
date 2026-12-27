@@ -1,0 +1,24 @@
+#!/bin/sh
+# Battery state for pocket-home and the low-battery scripts, from the kernel's
+# power supply driver. The state lives in /run (RAM): writing it to flash every
+# few seconds would wear the NAND. /usr/lib/pocketchip-batt/* are symlinks.
+S=${BATT_SYSFS:-/sys/class/power_supply/axp20x-battery}
+D=${BATT_STATE:-/run/pocketchip-batt}
+mkdir -p "$D"
+put() { printf '%s\n' "$2" > "$D/$1.tmp" && mv -f "$D/$1.tmp" "$D/$1"; }
+
+status=
+[ -r "$S/status" ] && read -r status < "$S/status"
+[ "$status" = Charging ] && put charging 1 || put charging 0
+
+uv= old=
+[ -r "$S/voltage_now" ] && read -r uv 2>/dev/null < "$S/voltage_now"
+[ -r "$D/voltage" ] && read -r old < "$D/voltage"
+case $uv in ''|*[!0-9]*) uv=0 ;; esac
+case $old in ''|*[!0-9]*) old=0 ;; esac
+new=$((uv / 1000))
+# Unreadable or absent battery: keep the last value, never report "empty".
+[ "$new" -gt 2000 ] || new=${old}
+[ "$new" -gt 0 ] || new=3700
+[ "$old" -gt 0 ] || old=$new
+put voltage $(((new + old) / 2))

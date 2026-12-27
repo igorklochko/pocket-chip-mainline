@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sun, 27 Dec 2026 08:47:35 +0100
+Subject: [PATCH] mtd: rawnand: hynix: use SDR timing mode 1 for
+ H27UCG8T2ETR-BC
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/mtd/nand/raw/nand_hynix.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/mtd/nand/raw/nand_hynix.c b/drivers/mtd/nand/raw/nand_hynix.c
+index 0510ceff5..4ce4c569c 100644
+--- a/drivers/mtd/nand/raw/nand_hynix.c
++++ b/drivers/mtd/nand/raw/nand_hynix.c
+@@ -685,12 +685,28 @@ h27ucg8t2atrbc_choose_interface_config(struct nand_chip *chip,
+ 	return nand_choose_best_sdr_timings(chip, iface, NULL);
+ }
+ 
++static int
++h27ucg8t2etrbc_choose_interface_config(struct nand_chip *chip,
++				       struct nand_interface_config *iface)
++{
++	/*
++	 * Not an ONFI chip: without this the core falls back to mode 0. The
++	 * vendor kernel of the NextThing CHIP runs this chip in mode 1. The
++	 * timings must be passed explicitly, NULL would select mode 0 again.
++	 */
++	onfi_fill_interface_config(chip, iface, NAND_SDR_IFACE, 1);
++
++	return nand_choose_best_sdr_timings(chip, iface, &iface->timings.sdr);
++}
++
+ static int h27ucg8t2etrbc_init(struct nand_chip *chip)
+ {
+ 	struct mtd_info *mtd = nand_to_mtd(chip);
+ 
+ 	chip->options |= NAND_NEED_SCRAMBLING;
+ 	mtd_set_pairing_scheme(mtd, &dist3_pairing_scheme);
++	chip->ops.choose_interface_config =
++		h27ucg8t2etrbc_choose_interface_config;
+ 
+ 	return 0;
+ }
+-- 
+2.56.1
+

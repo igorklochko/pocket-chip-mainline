@@ -1,0 +1,61 @@
+From e7010039acf3735079fb010c4fb34b6a8d4d1154 Mon Sep 17 00:00:00 2001
+From: CHIP Builder <chip@localhost>
+Date: Sat, 26 Dec 2026 20:45:12 +0100
+Subject: [PATCH 5/5] cmd: w1: read: optional destination address (for boot
+ scripts)
+
+Taken unchanged from x-chip-uboot. Lets the boot script read the DIP EEPROM.
+---
+ cmd/w1.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/cmd/w1.c b/cmd/w1.c
+index e462e786..df1dba63 100644
+--- a/cmd/w1.c
++++ b/cmd/w1.c
+@@ -8,6 +8,7 @@
+ #include <dm.h>
+ #include <w1.h>
+ #include <w1-eeprom.h>
++#include <mapmem.h>
+ #include <dm/device-internal.h>
+ 
+ static int w1_bus(void)
+@@ -96,9 +97,18 @@ static int w1_read(int argc, char *const argv[])
+ 		return CMD_RET_FAILURE;
+ 	}
+ 
+-	for (i = 0; i < len; i++)
+-		printf("%x", buf[i]);
+-	printf("\n");
++	if (argc > 6) {
++		ulong addr = hextoul(argv[6], NULL);
++		void *dst = map_sysmem(addr, len);
++
++		memcpy(dst, buf, len);
++		unmap_sysmem(dst);
++		printf("%d bytes read to 0x%lx\n", len, addr);
++	} else {
++		for (i = 0; i < len; i++)
++			printf("%02x", buf[i]);
++		printf("\n");
++	}
+ 
+ 	return CMD_RET_SUCCESS;
+ }
+@@ -117,10 +127,12 @@ int do_w1(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
+ 	return CMD_RET_SUCCESS;
+ }
+ 
+-U_BOOT_CMD(w1, 6, 0, do_w1,
++U_BOOT_CMD(w1, 7, 0, do_w1,
+ 	   "onewire interface utility commands",
+ 	   "bus - show onewire bus info (all)\n"
+-	   "w1 read [<bus> [<dev> [offset [length]]]]"
++	   "w1 read [<bus> [<dev> [offset [length [addr]]]]]"
+ 	   "    - read from onewire device 'dev' on onewire bus 'bus'"
+-	   " starting from offset 'offset' and length 'length'\n"
++	   " starting from offset 'offset' and length 'length'.\n"
++	   "      with 'addr', copy the bytes to that memory address instead of\n"
++	   "      printing them (for fdt/itest use in a boot script).\n"
+ 	   "      defaults: bus 0, dev 0, offset 0, length 512 bytes.");

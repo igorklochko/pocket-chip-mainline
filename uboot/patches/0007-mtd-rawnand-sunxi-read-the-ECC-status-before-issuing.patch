@@ -1,0 +1,44 @@
+From 500879daf222dcccef52428ccd050a76f1a8b23d Mon Sep 17 00:00:00 2001
+From: CHIP Builder <chip@localhost>
+Date: Sun, 27 Dec 2026 10:51:56 +0100
+Subject: [PATCH] mtd: rawnand: sunxi: read the ECC status before issuing new
+ commands
+
+sunxi_nfc_hw_ecc_read_chunk() reads NFC_REG_ECC_ST only after the column
+change and OOB read that follow the ECC operation. The uncorrectable error
+flag no longer reflects the chunk by then, so the erased page check is
+skipped and an erased page with a single bitflip is returned as descrambled
+garbage, without any error. UBIFS then fails to mount with "corrupt empty
+space".
+
+Read the register right after the ECC operation, as Linux does.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/mtd/nand/raw/sunxi_nand.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sunxi_nand.c
+index 49748fdd..232d1a09 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand.c
++++ b/drivers/mtd/nand/raw/sunxi_nand.c
+@@ -842,6 +842,8 @@ static int sunxi_nfc_hw_ecc_read_chunk(struct mtd_info *mtd,
+ 
+ 	*cur_off = oob_off + ecc->bytes + user_data_sz;
+ 
++	/* Any further NAND operation clears the error flags: save them now */
++	status = readl(nfc->regs + NFC_REG_ECC_ST);
+ 	pattern_found = readl(nfc->regs + nfc->caps->reg_pat_found);
+ 	pattern_found = field_get(NFC_ECC_PAT_FOUND_MSK(nfc), pattern_found);
+ 	if (pattern_found & NFC_ECC_PAT_FOUND(nfc_step)) {
+@@ -863,7 +865,6 @@ static int sunxi_nfc_hw_ecc_read_chunk(struct mtd_info *mtd,
+ 	nand->cmdfunc(mtd, NAND_CMD_RNDOUT, oob_off, -1);
+ 	sunxi_nfc_randomizer_read_buf(mtd, oob, ecc->bytes + user_data_sz, true, page);
+ 
+-	status = readl(nfc->regs + NFC_REG_ECC_ST);
+ 	if (status & NFC_ECC_ERR(nfc_step)) {
+ 		/*
+ 		 * Re-read the data with the randomizer disabled to identify
+-- 
+2.56.1
+

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Run as root on the PocketCHIP: install.sh | install.sh undo
+# Packaged files are not modified: /usr/local takes precedence over them.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+L=/usr/lib/pocketchip-batt; U=/etc/systemd/system
+if [ "${1:-}" = undo ]; then
+  systemctl stop pocketchip-batt.timer pocketchip-batt.service
+  rm -f /usr/local/bin/pocket-home /usr/local/sbin/pocketchip-batt
+  rm -f $U/pocketchip-batt.service.d/speed.conf $U/pocketchip-batt.timer.d/speed.conf
+  for f in charging voltage; do
+    v=$(cat $L/$f 2>/dev/null || true); rm -f $L/$f; printf '%s\n' "$v" > $L/$f
+  done
+else
+  install -m 755 "$here/pocket-home" /usr/local/bin/pocket-home
+  install -m 755 "$here/pocketchip-batt" /usr/local/sbin/pocketchip-batt
+  mkdir -p $U/pocketchip-batt.service.d $U/pocketchip-batt.timer.d
+  printf '[Service]\nExecStart=\nExecStart=/usr/local/sbin/pocketchip-batt\n' > $U/pocketchip-batt.service.d/speed.conf
+  printf '[Timer]\nOnUnitActiveSec=\nOnBootSec=2sec\nOnUnitActiveSec=10sec\n' > $U/pocketchip-batt.timer.d/speed.conf
+  systemctl stop pocketchip-batt.timer pocketchip-batt.service  # it replaces the links otherwise
+  /usr/local/sbin/pocketchip-batt
+  for f in charging voltage; do ln -sfn /run/pocketchip-batt/$f $L/$f; done
+fi
+systemctl daemon-reload
+systemctl restart pocketchip-batt.timer
+sync

@@ -1,0 +1,48 @@
+From e30eb30dd211853248771051b218f941e1d9cac2 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sat, 26 Dec 2026 20:43:05 +0100
+Subject: [PATCH 3/5] mtd: nand: sunxi_spl: fix maximum ECC strength
+ computation
+
+nand_max_ecc_strength() compared the user data size of the whole page with
+the OOB budget of a single sector. With 16 KiB pages and 1664 bytes of OOB
+this capped the detection at BCH-16 instead of BCH-56, so U-Boot could never
+be loaded from such chips. Compare whole-page totals instead.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/mtd/nand/raw/sunxi_nand_spl.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/sunxi_nand_spl.c b/drivers/mtd/nand/raw/sunxi_nand_spl.c
+index cf351de4..06608d8f 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand_spl.c
++++ b/drivers/mtd/nand/raw/sunxi_nand_spl.c
+@@ -427,7 +427,7 @@ static int nand_maximize_user_data(struct nfc_config *conf, uint32_t oobsize,
+ 
+ static int nand_max_ecc_strength(struct nfc_config *conf)
+ {
+-	int max_oobsize, max_ecc_bytes;
++	int max_oobsize;
+ 	int nsectors = conf->page_size / conf->ecc_size;
+ 	unsigned int total_user_data_sz = 0;
+ 	int ecc_idx, i;
+@@ -453,8 +453,6 @@ static int nand_max_ecc_strength(struct nfc_config *conf)
+ 		return -EINVAL;
+ 	}
+ 
+-	max_ecc_bytes = max_oobsize / nsectors;
+-
+ 	/*
+ 	 * nand_min_user_data_sz() will return the total_user_data_sz in case
+ 	 * of a fixed user data length, or the minimal usable user data size
+@@ -464,7 +462,8 @@ static int nand_max_ecc_strength(struct nfc_config *conf)
+ 	total_user_data_sz = nand_min_user_data_sz(conf, nsectors);
+ 
+ 	for (ecc_idx = 0; ecc_idx < ARRAY_SIZE(ecc_bytes); ecc_idx++) {
+-		if (ecc_bytes[ecc_idx] + total_user_data_sz > max_ecc_bytes)
++		if (ecc_bytes[ecc_idx] * nsectors + total_user_data_sz >
++		    max_oobsize)
+ 			break;
+ 	}
+ 

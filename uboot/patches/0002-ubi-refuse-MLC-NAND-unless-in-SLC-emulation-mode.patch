@@ -1,0 +1,33 @@
+From 1bc3d7df87b476a6e599c6bfc58792769847b974 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sat, 26 Dec 2026 20:43:05 +0100
+Subject: [PATCH 2/5] ubi: refuse MLC NAND unless in SLC emulation mode
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/mtd/ubi/build.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/mtd/ubi/build.c b/drivers/mtd/ubi/build.c
+index 4881287d..d702dac1 100644
+--- a/drivers/mtd/ubi/build.c
++++ b/drivers/mtd/ubi/build.c
+@@ -912,6 +912,18 @@ int ubi_attach_mtd_dev(struct mtd_info *mtd, int ubi_num,
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * UBI cannot cope with paired pages: on MLC NAND a power cut while
++	 * programming one page can corrupt an older one. Only accept such
++	 * chips in SLC-on-MLC emulation mode, as Linux does.
++	 */
++	if (mtd->type == MTD_MLCNANDFLASH &&
++	    !(mtd->flags & MTD_SLC_ON_MLC_EMULATION)) {
++		pr_err("ubi: refuse attaching mtd%d - MLC NAND is not supported\n",
++		       mtd->index);
++		return -EINVAL;
++	}
++
+ 	if (ubi_num == UBI_DEV_NUM_AUTO) {
+ 		/* Search for an empty slot in the @ubi_devices array */
+ 		for (ubi_num = 0; ubi_num < UBI_MAX_DEVICES; ubi_num++)

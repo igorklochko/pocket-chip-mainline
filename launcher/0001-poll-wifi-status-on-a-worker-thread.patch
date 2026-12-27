@@ -1,0 +1,177 @@
+diff --git a/Source/WifiStatusNM.cpp b/Source/WifiStatusNM.cpp
+index 1ddb9bc..09e98df 100644
+--- a/Source/WifiStatusNM.cpp
++++ b/Source/WifiStatusNM.cpp
+@@ -5,7 +5,11 @@
+ 
+ namespace {
+ 
+-// Run a command, capture stdout. Blocks -- the nmcli queries here are quick.
++const int pollIntervalMs = 10000;
++const int settleMs = 1500;
++
++// Run a command, capture stdout. Blocks, possibly for seconds: keep it off the
++// message thread.
+ // ChildProcess::start(String) tokenises on whitespace and execs directly (no
+ // shell); none of our args contain spaces.
+ String runCapture(const String& command) {
+@@ -45,9 +49,12 @@ StringArray splitTerse(const String& line, int leadingFields) {
+ 
+ } // namespace
+ 
+-WifiStatusNM::WifiStatusNM() : listeners() {}
++WifiStatusNM::WifiStatusNM() : Thread("WifiStatus"), listeners() {}
+ 
+-WifiStatusNM::~WifiStatusNM() { stopTimer(); }
++WifiStatusNM::~WifiStatusNM() {
++  stopThread(6000);
++  cancelPendingUpdate();
++}
+ 
+ OwnedArray<WifiAccessPoint> WifiStatusNM::nearbyAccessPoints() {
+   OwnedArray<WifiAccessPoint> aps;
+@@ -85,8 +92,8 @@ bool WifiStatusNM::isConnected() const { return connected; }
+ void WifiStatusNM::addListener(Listener* listener) { listeners.add(listener); }
+ void WifiStatusNM::clearListeners() { listeners.clear(); }
+ 
+-void WifiStatusNM::setEnabled()  { launchDetached("nmcli radio wifi on"); }
+-void WifiStatusNM::setDisabled() { launchDetached("nmcli radio wifi off"); }
++void WifiStatusNM::setEnabled()  { launchDetached("nmcli radio wifi on"); notify(); }
++void WifiStatusNM::setDisabled() { launchDetached("nmcli radio wifi off"); notify(); }
+ 
+ void WifiStatusNM::setConnectedAccessPoint(WifiAccessPoint* /*ap*/, String /*psk*/) {
+   // All connection management goes through nmtui (in a terminal), per design.
+@@ -97,32 +104,62 @@ void WifiStatusNM::setDisconnected() {
+   launchDetached("x-terminal-emulator -e nmtui");
+ }
+ 
+-void WifiStatusNM::poll() {
+-  const bool wasEnabled = enabled;
+-  const bool wasConnected = connected;
++WifiStatusNM::Result WifiStatusNM::query() {
++  Result r;
++  r.ap.signalStrength = 0;
++  r.ap.requiresAuth = false;
+ 
+-  enabled = runCapture("nmcli -t radio wifi").trim() == "enabled";
++  r.enabled = runCapture("nmcli -t radio wifi").trim() == "enabled";
++  if (!r.enabled)
++    return r;
+ 
+   // ACTIVE,SIGNAL then SSID last; the active row (ACTIVE == "yes") is the
+-  // network we're on -- that drives the launcher wifi icon.
+-  connected = false;
+-  connectedAP = nullptr;
+-  const String out = runCapture("nmcli -t -f ACTIVE,SIGNAL,SSID device wifi");
++  // network we're on -- that drives the launcher wifi icon. Never rescan for
++  // this: a scan takes seconds and disturbs the connection.
++  const String out = runCapture("nmcli -t -f ACTIVE,SIGNAL,SSID device wifi list --rescan no");
+   const StringArray lines = StringArray::fromLines(out);
+   for (int i = 0; i < lines.size(); ++i) {
+     if (lines[i].isEmpty()) continue;
+     const StringArray f = splitTerse(lines[i], 2);     // ACTIVE, SIGNAL, SSID
+     if (f[0].trim() == "yes") {
+-      connected = true;
+-      WifiAccessPoint* ap = new WifiAccessPoint();
+-      ap->ssid = f[2].trim();
+-      ap->signalStrength = f[1].getIntValue();
+-      ap->requiresAuth = false;
+-      ap->hash = ap->ssid;
+-      connectedAP = ap;
++      r.connected = true;
++      r.ap.ssid = f[2].trim();
++      r.ap.signalStrength = f[1].getIntValue();
++      r.ap.hash = r.ap.ssid;
+       break;
+     }
+   }
++  return r;
++}
++
++void WifiStatusNM::run() {
++  while (!threadShouldExit()) {
++    const Result r = query();
++    {
++      const ScopedLock sl(latestLock);
++      latest = r;
++    }
++    triggerAsyncUpdate();
++
++    // notify() wakes us after the radio was toggled: give it a moment to settle.
++    if (wait(pollIntervalMs) && !threadShouldExit())
++      wait(settleMs);
++  }
++}
++
++void WifiStatusNM::handleAsyncUpdate() {
++  Result r;
++  {
++    const ScopedLock sl(latestLock);
++    r = latest;
++  }
++
++  const bool wasEnabled = enabled;
++  const bool wasConnected = connected;
++
++  enabled = r.enabled;
++  connected = r.connected;
++  connectedAP = connected ? new WifiAccessPoint(r.ap) : nullptr;
+ 
+   if (enabled != wasEnabled)
+     for (int i = 0; i < listeners.size(); ++i)
+@@ -132,11 +169,8 @@ void WifiStatusNM::poll() {
+       connected ? listeners[i]->handleWifiConnected() : listeners[i]->handleWifiDisconnected();
+ }
+ 
+-void WifiStatusNM::timerCallback() { poll(); }
+-
+ void WifiStatusNM::initializeStatus() {
+-  poll();
+-  startTimer(3000);   // refresh the icon every few seconds
++  startThread();
+ }
+ 
+ #endif // LINUX
+diff --git a/Source/WifiStatusNM.h b/Source/WifiStatusNM.h
+index 7e8d01a..d913045 100644
+--- a/Source/WifiStatusNM.h
++++ b/Source/WifiStatusNM.h
+@@ -12,12 +12,12 @@
+  * The original implementation linked libnm-glib, which was removed from Debian
+  * (trixie). Rather than port to the modern libnm C API, this keeps Network
+  * Manager integration to the minimum pocket-home actually needs: read-only
+- * status via `nmcli` (drives the launcher wifi icon, polled on a timer), while
++ * status via `nmcli` (drives the launcher wifi icon, polled on a thread), while
+  * all configuration -- enabling the radio, scanning, entering PSKs, connecting
+  * -- is delegated to `nmtui` launched in a terminal. The class name is kept so
+  * Main.h's LINUX toggle and the Projucer Makefile object list are unchanged.
+  */
+-class WifiStatusNM : public WifiStatus, private Timer {
++class WifiStatusNM : public WifiStatus, private Thread, private AsyncUpdater {
+ public:
+   WifiStatusNM();
+   ~WifiStatusNM() override;
+@@ -38,8 +38,21 @@ public:
+   void initializeStatus() override;
+ 
+ private:
+-  void timerCallback() override;   // poll nmcli, notify listeners on change
+-  void poll();                     // refresh enabled/connected/connectedAP
++  // nmcli can block for many seconds, so it only ever runs on the poll thread.
++  struct Result {
++    bool enabled = false;
++    bool connected = false;
++    WifiAccessPoint ap;
++  };
++
++  void run() override;               // poll thread: query nmcli periodically
++  static Result query();             // poll thread: blocking nmcli calls
++  void handleAsyncUpdate() override; // message thread: publish, notify listeners
++
++  CriticalSection latestLock;
++  Result latest;                     // guarded by latestLock
++
++  // Everything below is only touched on the message thread.
+ 
+   Array<Listener*> listeners;
+   ScopedPointer<WifiAccessPoint> connectedAP = nullptr;

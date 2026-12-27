@@ -1,0 +1,71 @@
+From f434baa3c81caf1561ba1f78adf271a5a823bd3d Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sat, 26 Dec 2026 20:43:05 +0100
+Subject: [PATCH 4/5] ARM: dts: sun5i-r8-chip: describe the raw NAND
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/dts/sun5i-r8-chip-u-boot.dtsi | 54 ++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 arch/arm/dts/sun5i-r8-chip-u-boot.dtsi
+
+diff --git a/arch/arm/dts/sun5i-r8-chip-u-boot.dtsi b/arch/arm/dts/sun5i-r8-chip-u-boot.dtsi
+new file mode 100644
+index 00000000..19c51095
+--- /dev/null
++++ b/arch/arm/dts/sun5i-r8-chip-u-boot.dtsi
+@@ -0,0 +1,54 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Raw NAND for the NextThing CHIP / PocketCHIP. Must match the layout and ECC
++ * settings of the kernel DT: both sides read and write the same UBI volume.
++ */
++
++#include "sunxi-u-boot.dtsi"
++
++&nfc {
++	pinctrl-names = "default";
++	pinctrl-0 = <&nand_pins>, <&nand_cs0_pin>, <&nand_rb0_pin>;
++	status = "okay";
++
++	nand@0 {
++		reg = <0>;
++		allwinner,rb = <0>;
++		nand-ecc-mode = "hw";
++		nand-ecc-strength = <56>;
++		nand-ecc-step-size = <1024>;
++		nand-on-flash-bbt;
++
++		partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <2>;
++			#size-cells = <2>;
++
++			partition@0 {
++				label = "SPL";
++				reg = /bits/ 64 <0x0 0x400000>;
++			};
++
++			partition@400000 {
++				label = "SPL.backup";
++				reg = /bits/ 64 <0x400000 0x400000>;
++			};
++
++			partition@800000 {
++				label = "U-Boot";
++				reg = /bits/ 64 <0x800000 0x400000>;
++			};
++
++			partition@c00000 {
++				label = "U-Boot.backup";
++				reg = /bits/ 64 <0xc00000 0x400000>;
++			};
++
++			partition@1000000 {
++				label = "rootfs";
++				reg = /bits/ 64 <0x1000000 0x1ff000000>;
++				slc-mode;
++			};
++		};
++	};
++};

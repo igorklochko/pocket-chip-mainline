@@ -1,0 +1,26 @@
+From 5b1d08361b33fb68376e270dd43d2dda0cc37f98 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sat, 26 Dec 2026 20:48:01 +0100
+Subject: [PATCH 2/2] ARM: dts: sun5i-r8-pocketchip: drop unsupported touch
+ properties
+
+sun4i-ts does not read touchscreen-inverted-x/y; userspace has to calibrate.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/boot/dts/allwinner/sun5i-r8-pocketchip.dts | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-pocketchip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-pocketchip.dts
+index be36857cc..73ad678b6 100644
+--- a/arch/arm/boot/dts/allwinner/sun5i-r8-pocketchip.dts
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-pocketchip.dts
+@@ -119,8 +119,6 @@ &pwm {
+ 
+ &rtp {
+ 	allwinner,ts-attached;
+-	touchscreen-inverted-x;
+-	touchscreen-inverted-y;
+ };
+ 
+ &tcon0 {

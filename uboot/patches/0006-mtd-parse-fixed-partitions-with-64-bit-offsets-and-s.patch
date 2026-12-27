@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: CHIP Builder <chip@localhost>
+Date: Sat, 26 Dec 2026 21:44:37 +0100
+Subject: [PATCH] mtd: parse fixed-partitions with 64-bit offsets and sizes
+
+fdt_addr_t and fdt_size_t are 32 bits wide unless CONFIG_FDT_64BIT is set,
+so offsets and sizes of 4 GiB and more were silently truncated.
+---
+ drivers/mtd/mtdpart.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
+index 3d1f6fc6..41ed2220 100644
+--- a/drivers/mtd/mtdpart.c
++++ b/drivers/mtd/mtdpart.c
+@@ -19,6 +19,8 @@
+ #include <linux/kmod.h>
+ #endif
+ 
++#include <dm/of.h>
++#include <dm/ofnode.h>
+ #include <malloc.h>
+ #include <memalign.h>
+ #include <part.h>
+@@ -886,7 +888,7 @@ int add_mtd_partitions(struct mtd_info *master,
+ int add_mtd_partitions_of(struct mtd_info *master)
+ {
+ 	ofnode parts, child;
+-	int i = 0;
++	int i = 0, na, ns;
+ 
+ 	if (!master->dev && !ofnode_valid(master->flash_node))
+ 		return 0;
+@@ -900,21 +902,31 @@ int add_mtd_partitions_of(struct mtd_info *master)
+ 	    !ofnode_device_is_compatible(parts, "fixed-partitions"))
+ 		return 0;
+ 
++	/*
++	 * fdt_addr_t and fdt_size_t may be 32 bits wide, which is too small
++	 * for partitions of large NANDs: read the cells as 64-bit values.
++	 */
++	na = ofnode_read_simple_addr_cells(parts);
++	ns = ofnode_read_simple_size_cells(parts);
++
+ 	ofnode_for_each_subnode(child, parts) {
+ 		struct mtd_partition part = { 0 };
+ 		struct mtd_info *slave;
+-		fdt_addr_t offset;
+-		fdt_size_t size;
++		const __be32 *reg;
++		u64 offset, size;
++		int len;
+ 
+ 		if (!ofnode_is_enabled(child))
+ 			continue;
+ 
+-		offset = ofnode_get_addr_size_index_notrans(child, 0, &size);
+-		if (offset == FDT_ADDR_T_NONE) {
++		reg = ofnode_read_prop(child, "reg", &len);
++		if (!reg || len < (na + ns) * (int)sizeof(*reg)) {
+ 			debug("Missing partition offset on \"%s\" partition\n",
+ 			      master->name);
+ 			continue;
+ 		}
++		offset = of_read_number(reg, na);
++		size = of_read_number(reg + na, ns);
+ 		if (size == MTDPART_SIZ_FULL)
+ 			size = master->size - offset;
+ 
+-- 
+2.56.1
+
