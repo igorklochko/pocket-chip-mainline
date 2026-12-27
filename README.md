@@ -152,6 +152,12 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 
 `AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
 
+## Package for other owners
+
+`scripts/build-release.sh VERSION` makes a tarball with an installer (`flash.sh`) and a guide (`release/README.txt`).
+The user needs no compiler: only an x86-64 Linux PC. The Debian image and the x-chip installer are downloaded from
+x-chip and checked against `versions.env`. Build it in a clean clone, see the top of the script.
+
 ## License
 
 MIT, see `LICENSE`, except for the parts that build on other projects:

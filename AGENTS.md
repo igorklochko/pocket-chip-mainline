@@ -136,6 +136,23 @@ after a normal start with the service disabled, with the wanted paths on stdin.
 `fast-start.sh` installs a full copy of `systemd-user-sessions.service`, because a drop-in cannot remove `After=`.
 The copy hides later changes to the packaged unit.
 
+## 3D speed
+
+Measured at 480x272 with the hardware driver (lima, 297 MHz). Filling the screen with one textured layer runs at
+about 210 fps, four blended layers at 160-180 fps, and an empty 64x64 window at 400-435 fps. `glxgears` stays near
+65 fps at any requested size and with vsync off: of 15 ms per frame only 5.5 ms is CPU time. So it does not
+measure fill rate, and the rest is probably vertex work on the GPU.
+
+- 16-bit colour (`DefaultDepth 16`): **rejected.** The panel is wired as RGB565, but with this X server 3D windows
+  in the screen's own format fail (`dri3_alloc_render_buffer`), and DRI2 drops to 10-18 fps in software.
+- The CPU already runs at 1008 MHz during 3D, so another cpufreq governor would not help.
+- To restart only the desktop with autologin, stop `greetd`, delete `/run/greetd.run`, then start it. Each restart
+  leaves an old `pocketchip-load` loop running; stop the older ones.
+- **QuakeSpasm 0.96.3 needs `-noglsl`.** Its GLSL path draws walls almost black on lima; without it the picture
+  matches software rendering. `timedemo demo1` at 480x272: 21 fps without sound, 19 fps with
+  `-sndspeed 11025 -mixspeed 22050`. Half resolution, fewer effects and `-nomtex` do not help. Startup commands
+  given with `+` are ignored; put them in `id1/autoexec.cfg`.
+
 ## Open work
 
 - Hynix read-retry in U-Boot.
@@ -143,3 +160,14 @@ The copy hides later changes to the packaged unit.
   and v2026.10 has no DMA path there.
 - Touch calibration, if needed: `sun4i-ts` cannot invert axes; use a udev rule with `LIBINPUT_CALIBRATION_MATRIX`.
 - v72 keyboards: three keys differ (`dip-pocket-v72.dts` in the vendor dump).
+
+## Package for other owners
+- `scripts/build-release.sh` packs `git archive HEAD` plus built files. Commit first, or changes are left out.
+- Build it from sources, never from a used device: that holds Wi-Fi passwords and SSH host keys. The script refuses a
+  kernel that names the build PC (`KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=localhost`).
+- `EXTRAS=1 device.sh flash` applies launcher fix, fast-start and preload offline, in a chroot
+  (`scripts/extras-remote.sh`).
+- `/etc/machine-id` in the Debian image holds `uninitialized`, so the first start applies systemd presets and enables
+  disabled units again. `fast-start.sh` therefore also writes a preset.
+- Test without the device: `qemu-system-arm -M orangepi-pc` with our `zImage`, the mainline Orange Pi PC DTB and an ext4
+  image of the rootfs. This covers the root filesystem, not NAND, U-Boot, display or Wi-Fi.

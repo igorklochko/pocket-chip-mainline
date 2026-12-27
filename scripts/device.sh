@@ -6,6 +6,7 @@
 #   device.sh flash          ERASES the NAND and installs everything
 #                            needs a probe record and CONFIRM_NAND_WRITE=YES
 #                            SPL=ntc (default) or SPL=mainline
+#                            EXTRAS=1 also installs launcher fix, fast-start, preload
 #   device.sh flash-uboot    replaces only U-Boot in NAND, keeps the rootfs
 #                            (same requirements as flash)
 set -euo pipefail; . "$(dirname "$0")/env.sh"
@@ -75,10 +76,15 @@ if nand write.raw.noverify 0x46000000 0x0 0x100 && nand write.raw.noverify 0x460
   rsh "date -s @$(date +%s)" >/dev/null
   echo "== copying Debian 13"; python3 "$TOP/scripts/progress.py" send Debian "$C/dl/pocketchip-rootfs.tar.gz" | rsh 'tar -C /rootfs -xzf -'
   echo "== copying kernel";    rsh 'tar -C /rootfs -xzf -' < "$OUT/overlay.tar.gz"
+  if [ "${EXTRAS:-}" = 1 ]; then  # launcher fix and faster startup, see README
+    echo "== installing extras"
+    tar -C "$TOP" --owner=0 --group=0 -czf - launcher preload rootfs/fast-start.sh | rsh 'mkdir -p /rootfs/opt/pocketchip-setup; tar -C /rootfs/opt/pocketchip-setup -xzf -'
+    rsh sh -s /rootfs < "$TOP/scripts/extras-remote.sh" || die "the extras failed. The system itself is installed; run '$0 flash' again without EXTRAS=1 if it does not start"
+  fi
   echo "== verifying"
   tar -xOzf "$OUT/overlay.tar.gz" "boot/vmlinuz-$(cat "$OUT/kernel.release")" | sha256sum | cut -d' ' -f1 > "$C/k.sha"
   rsh "sync; umount /rootfs; mount -t ubifs /dev/ubi0_0 /rootfs; sha256sum /rootfs/boot/vmlinuz-$(cat "$OUT/kernel.release")" | grep -qf "$C/k.sha" || die "kernel read back differs"
   rsh 'umount /rootfs && ubidetach -d 0 && grep . /sys/class/mtd/mtd*/ecc_failures'
   echo "done: remove the FEL jumper and power cycle" ;;
-*) sed -n '2,10p' "$0"; exit 1 ;;
+*) sed -n '2,11p' "$0"; exit 1 ;;
 esac

@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Just enough of U-Boot's mkimage for device.sh: -T script -n NAME -d IN OUT."""
+import struct, sys, time, zlib
+a = sys.argv[1:]
+if a[:9] != ["-A", "arm", "-O", "linux", "-T", "script", "-C", "none", "-n"] or a[10] != "-d" or len(a) != 13:
+    sys.exit("mkimage: unsupported arguments")
+script = open(a[11], "rb").read()
+data = struct.pack(">II", len(script), 0) + script
+head = lambda crc: struct.pack(">7I4B32s", 0x27051956, crc, int(time.time()), len(data), 0, 0,
+                               zlib.crc32(data), 5, 2, 6, 0, a[9].encode())
+open(a[12], "wb").write(head(zlib.crc32(head(0))) + data)
