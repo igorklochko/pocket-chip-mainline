@@ -7,7 +7,7 @@ Read `README.md` first for the purpose, layout and list of changes. This file ho
 - **Ask the owner before every NAND write, install or restart on the device.** `CONFIRM_NAND_WRITE=YES` is a
   guard for scripts, not permission.
 - `device.sh flash` erases the user's files. To change only U-Boot use `flash-uboot`. To change only the kernel,
-  use the procedure below.
+  use `update-kernel.sh`.
 - **Never run `nand scrub`.** It destroys the factory bad-block marks.
 - Stop if the NAND geometry is not `4194304 16384 1664 56 1024` (`device.sh` checks this).
 - `../vmdump` and `../chip-code` are the read-only vendor dump. Do not modify them.
@@ -50,14 +50,18 @@ There is no test suite. Checks that exist:
 
 ## Installing a kernel on a running device
 
-There is no script for this yet. What worked:
+    scripts/update-kernel.sh chip@ADDRESS        # after a build and build-images.sh; does not restart
+    scripts/update-kernel.sh chip@ADDRESS undo
 
-1. Build, then copy the kernel, config, DTB and modules from `out/overlay.tar.gz` to a temporary folder on the
-   device's NAND. Compare checksums after dropping the page cache.
-2. Keep the old `vmlinuz`, config and module folder under a `.prev` name.
-3. Move the new ones into place, run `sync`, then restart with the serial console recorded.
-
-Going back means restoring the kernel **and** the modules. After an interruption, use FEL and the installer Linux.
+- It installs the kernel, config, DTB, modules and boot script from `out/overlay.tar.gz`, after checking the copies
+  on the device. It does not install the firmware or systemd settings from the overlay.
+- The previous files stay next to the new ones as `.prev`. `/boot/kernel-update.state` records the update. The
+  backup is replaced only once the updated kernel has been started.
+- Restart with the serial console recorded. If the kernel does not start, use `setenv oldkernel 1; boot` at the
+  U-Boot prompt to reach x-chip's kernel (untested), then `undo`. Otherwise use FEL and the installer Linux.
+- Tested on the device on 2026-12-27 with a rebuild of the same version: install, restart, undo, restart. A move to
+  another kernel release was only tested on a simulated system.
+- `scripts/kernel-remote.sh` is the device half. `ROOT=<dir>` runs it on a copy, for tests.
 
 ## Device access
 
@@ -137,6 +141,5 @@ The copy hides later changes to the packaged unit.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.
-- A script for updating the kernel on a running device.
 - Touch calibration, if needed: `sun4i-ts` cannot invert axes; use a udev rule with `LIBINPUT_CALIBRATION_MATRIX`.
 - v72 keyboards: three keys differ (`dip-pocket-v72.dts` in the vendor dump).

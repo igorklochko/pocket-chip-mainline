@@ -170,6 +170,16 @@ On the PocketCHIP:
 
 `make launcher` rebuilds the launcher program instead of using the prebuilt one. It needs `clang`, `lld` and `llvm`.
 
+## 8. Later: update only the kernel
+
+This keeps your files and settings. After changing the kernel or its options:
+
+    JOBS=$(nproc) make
+    scripts/update-kernel.sh chip@ADDRESS
+
+It checks the copied files, keeps the previous kernel and does not restart by itself. Run `sudo reboot` on the
+device when you are ready. To go back: `scripts/update-kernel.sh chip@ADDRESS undo`, then restart again.
+
 ## If something goes wrong
 
 FEL mode is in ROM, so a bad flash can always be repaired over USB.
