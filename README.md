@@ -29,6 +29,8 @@ supported. It has started from NAND without USB or a jumper since December 2026.
 
 ## Build
 
+**`REPRODUCE.md` is the full step-by-step guide**, from an empty folder to a flashed device. In short:
+
 Needs an x86-64 Linux PC, the packages listed at the top of `scripts/setup.sh`, and Next Thing's
 `stable-pocketchip-b126.zip` in `../chip-code/` (or set `NTC_ZIP`), which supplies the SPL.
 
@@ -145,6 +147,7 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `launcher/` | launcher patch, prebuilt binary, battery script, installer, pinned build packages |
 | `preload/` | startup preloader: source, prebuilt binary, page list, installer |
 | `scripts/` | setup, build and device scripts |
+| `REPRODUCE.md` | step-by-step build and flash guide |
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 
 `AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
