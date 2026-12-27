@@ -1,62 +1,136 @@
 # PocketCHIP on current upstream
 
+Runs a Next Thing Co. PocketCHIP on current Linux and U-Boot, with Debian 13 in its internal flash.
+The vendor is gone and its last software was Linux 4.4, U-Boot 2016.01 and Debian 8. This project starts
+from upstream and carries a small patch set instead of porting the vendor's kernel forward.
+
 | Part | Version |
 |---|---|
+| Linux | 7.4 + 3 patches (`linux/patches`) |
 | U-Boot | v2026.10 + 7 patches (`uboot/patches`) |
-| Linux | 7.4 + 3 patches: device tree, faster NAND timing (`linux/patches`) |
-| Userland | Debian 13 armhf, prebuilt by x-chip (`versions.env`) |
-| First-stage loader | NTC's 2016 SPL by default, v2026.10 SPL optional |
+| Userland | Debian 13 armhf, prebuilt by x-chip (pinned in `versions.env`) |
+| First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never booted |
 
-Target: PocketCHIP with the Hynix H27UCG8T2ETR 8 GB MLC NAND. Running on hardware from NAND since 2026-12-27.
+Target: PocketCHIP (v73 keyboard) with the Hynix H27UCG8T2ETR-BC 8 GB MLC NAND. Other NAND chips are not
+supported. It has started from NAND without USB or a jumper since December 2026.
+
+## Status
+
+| Works | Not checked |
+|---|---|
+| Start from NAND, display, keyboard and touch drivers | Touch accuracy, every key |
+| Wi-Fi, Bluetooth controller after a full power-off | Bluetooth pairing |
+| Two programs opening the sound output at once | How it sounds |
+| Battery readings, clean power-off | Long-term wear, repeated power cuts |
+
+### Known issues
+
+- **Bluetooth is missing after a restart.** A full power-off brings it back. Cause not confirmed; the chip
+  probably keeps its old state while it has power.
+- **A long press on the power button cuts the power** without a clean shutdown. Use `sudo poweroff`.
 
 ## Build
+
+Needs an x86-64 Linux PC, the packages listed at the top of `scripts/setup.sh`, and Next Thing's
+`stable-pocketchip-b126.zip` in `../chip-code/` (or set `NTC_ZIP`), which supplies the SPL.
 
     make setup     # pinned sources, toolchain, binaries -> .cache/
     make           # -> out/
 
-## Device
+## Install
 
 Connect the serial adapter (115200 8N1). Jumper FEL to GND, then plug in micro-USB.
 For access without root, install this udev rule and replug:
 
     SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="0660", TAG+="uaccess"
 
-    scripts/device.sh uboot    # U-Boot from RAM, writes nothing
-    scripts/device.sh probe    # Linux from RAM, checks NAND, saves the boot blocks to probe/, writes nothing
-    CONFIRM_NAND_WRITE=YES scripts/device.sh flash    # ERASES THE NAND, installs everything
-    CONFIRM_NAND_WRITE=YES scripts/device.sh flash-uboot    # replaces both U-Boot copies, keeps the rootfs
+| Command | Writes to NAND | Effect |
+|---|---|---|
+| `scripts/device.sh uboot` | no | runs U-Boot from RAM |
+| `scripts/device.sh probe` | no | runs Linux from RAM, checks the NAND, saves the boot blocks to `probe/` |
+| `scripts/device.sh flash` | **erases everything** | installs the whole system |
+| `scripts/device.sh flash-uboot` | U-Boot only | replaces both U-Boot copies and reads them back |
 
-`probe` does not save your files: copy those off the old system first.
-Back to stock: `CHIP-tools` with `stable-pocketchip-b126.zip`. FEL is in ROM, so a bad flash is recoverable.
+The two writing commands need a successful `probe` first and `CONFIRM_NAND_WRITE=YES` in the environment.
+`probe` does not save your files: copy those off the old system first. Afterwards remove the jumper and
+power-cycle.
 
-`probe` and `flash` log in to the installer with `assets/installer_key`, which is not in git: it is the
-public throwaway key from `assets/` in https://github.com/nextthingco/x-chip-tools (`chmod 600` it).
+`probe` and `flash` log in to the installer with `assets/installer_key`, which is not in git. It is the public
+throwaway key from `assets/` in https://github.com/nextthingco/x-chip-tools (`chmod 600` it).
 
-## Launcher
+**Recovery.** FEL mode is in the chip's ROM, so a bad flash can be repaired over USB. To return to the vendor
+system, use `CHIP-tools` with `stable-pocketchip-b126.zip`.
 
-`launcher/` holds a patched `pocket-home` that no longer freezes while `nmcli` runs, and a battery script that
-keeps its values in RAM. `pocket-home` is a prebuilt armhf binary: upstream at `SOURCE_COMMIT` plus the patch.
-Copy the folder to the device and run `install.sh` as root (`install.sh undo` reverts), then restart the launcher.
+### Launcher
 
-## Known issues
+`flash` does not install the patched launcher. Copy `launcher/` to the device, run `install.sh` as root and
+restart the launcher. `install.sh undo` reverts it. Packaged programs are not modified: the new ones go to
+`/usr/local`, which takes precedence.
 
-- Bluetooth is missing after a warm restart. A full power-off brings it back.
-- A long press on the power button cuts power without a clean shutdown. Use `sudo poweroff`.
+## What was changed
+
+### Linux
+
+| Patch | Why |
+|---|---|
+| 0001 device tree | Upstream has the CHIP but not the PocketCHIP: adds LCD, backlight, touch, keyboard and NAND |
+| 0002 touch properties | Removes properties that the touch driver ignores |
+| 0003 NAND timing | Uses the chip's timing mode 1 instead of the slowest mode 0 |
+
+`linux/pocketchip.config` is applied on top of `sunxi_defconfig`. Besides the hardware it enables what the
+desktop needs, notably `SYSVIPC` (fast X drawing, sound mixing), and modules for common USB accessories, exFAT
+and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.4.
+
+### U-Boot
+
+| Patch | Why |
+|---|---|
+| 0001, 0002 SLC mode | Reads the root filesystem the way Linux writes it; refuses UBI on plain MLC |
+| 0003 SPL ECC | Fixes the ECC calculation for this chip (only matters for the unused v2026.10 SPL) |
+| 0004 device tree | Describes the NAND and its partitions |
+| 0005 `w1 read` | Lets the fallback boot script identify the add-on board; taken from x-chip |
+| 0006 64-bit partitions | The 8 GB partition size was cut to 32 bits, so UBI did not attach |
+| 0007 ECC status | Read errors were checked too late, so one flipped bit in an empty page stopped the boot |
+
+### System
+
+- The kernel is loaded from `/boot` on the root filesystem. If that fails, U-Boot starts x-chip's 6.12 kernel.
+  To choose it by hand, at the U-Boot prompt: `setenv oldkernel 1; boot`.
+- `rootflags=bulk_read` speeds up sequential reads.
+- Two systemd drop-ins keep an I2C fault from hanging the boot, and recreate missing SSH host keys.
+- The launcher checks Wi-Fi on its own thread instead of freezing the interface. The battery script reads the
+  kernel's values every 10 s instead of starting dozens of programs every 2 s, and no longer writes to NAND.
+
+### Measured on the device
+
+| | Before | After |
+|---|---|---|
+| NAND read speed | 1.3-1.5 MB/s | 4.5-5 MB/s |
+| systemd starts after | 11.3 s | 6.7 s |
+| Launcher blocked | 34 % of the time, up to 9.2 s | 0 % in 40 s |
+| CPU busy when idle | about 18 % | about 13 % |
 
 ## NAND layout
 
-4 MiB erase blocks. SPL, SPL backup, U-Boot, U-Boot backup, then `rootfs` (UBI, `slc-mode`, about 4 GB).
-U-Boot and Linux both use BCH-56/1024 and the same table; change `sun5i-r8-chip-u-boot.dtsi` and
-`sun5i-r8-chip-nand.dtsi` together. The kernel lives in `/boot` on the UBIFS. If it cannot be
-loaded, U-Boot starts x-chip's 6.12 kernel. To pick that by hand: `setenv oldkernel 1; boot`.
+Erase blocks are 4 MiB, pages 16 KiB with 1664 bytes of OOB, ECC is BCH-56 per 1024 bytes.
 
-## Check on the device
+| Offset | Size | Content |
+|---|---|---|
+| 0x0, 0x400000 | 4 MiB each | SPL and backup |
+| 0x800000, 0xc00000 | 4 MiB each | U-Boot and backup |
+| 0x1000000 | rest | `rootfs`: UBI and UBIFS in `slc-mode`, about 4 GB usable |
 
-- **Touch axes.** `sun4i-ts` has no axis inversion and the rootfs sets no calibration. If touch is
-  mirrored, add a udev rule setting `LIBINPUT_CALIBRATION_MATRIX`.
-- **Keymap.** This is the v73 board. On v72, three keys differ (see `dip-pocket-v72.dts` in the dump).
-- **Wi-Fi.** 7.4 replaced `r8723bs` with `rtw88_8723bs`. x-chip needed `bus-width = <1>` on `mmc0` with
-  the old driver; this tree keeps 4 bits.
-- **U-Boot has no Hynix read-retry**, Linux does. Matters if U-Boot reports ECC errors that Linux corrects.
-- **`SPL=mainline`** needs patch 3 and has never booted. An older report says SPL NAND reads without DMA
-  fail on this SoC, and v2026.10 has no DMA path.
+SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
+
+## Repository
+
+| Path | Content |
+|---|---|
+| `versions.env` | pinned upstream versions and checksums |
+| `linux/`, `uboot/` | patches and config fragments |
+| `rootfs/` | boot script and systemd drop-ins |
+| `launcher/` | launcher patch, prebuilt binary, battery script, installer |
+| `scripts/` | setup, build and device scripts |
+| `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
+
+`AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
