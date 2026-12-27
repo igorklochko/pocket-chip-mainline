@@ -104,6 +104,8 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0005 `w1 read` | Lets the fallback boot script identify the add-on board; taken from x-chip |
 | 0006 64-bit partitions | The 8 GB partition size was cut to 32 bits, so UBI did not attach |
 | 0007 ECC status | Read errors were checked too late, so one flipped bit in an empty page stopped the boot |
+| 0008 fastboot | Starts fastboot on request, and flashes U-Boot with our own checked steps |
+| 0009 restart | `reset` hung: the watchdog must be enabled repeatedly on this chip |
 
 ### System
 
@@ -151,6 +153,20 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 
 `AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
+
+## Fastboot
+
+U-Boot answers to `fastboot` over the micro-USB port. To start it, run `sudo pocketchip-fastboot` on the PocketCHIP
+(restarts into fastboot once) or `fastboot usb 0` at the U-Boot prompt. It also starts when nothing can boot.
+
+| Command on the PC | Effect |
+|---|---|
+| `scripts/fastboot.sh info` | shows what answers |
+| `scripts/fastboot.sh boot [ZIMAGE DTB]` | starts a kernel from RAM, writes nothing |
+| `CONFIRM_NAND_WRITE=YES scripts/fastboot.sh flash-uboot` | replaces both U-Boot copies, checks the first before it touches the second |
+| `scripts/fastboot.sh continue` | goes on with the normal start |
+
+Only `uboot` can be flashed. The root filesystem is UBI on SLC-mode flash, which fastboot cannot write.
 
 ## Package for other owners
 

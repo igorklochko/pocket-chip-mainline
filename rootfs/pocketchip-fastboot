@@ -1,0 +1,17 @@
+#!/usr/bin/perl
+# Restart the PocketCHIP into fastboot, once. Over SSH: sudo pocketchip-fastboot
+#   pocketchip-fastboot          mark and restart
+#   pocketchip-fastboot cancel   remove the mark, do not restart
+# The mark is in the last storage byte of the AXP209 power chip, which survives
+# a restart. U-Boot reads and clears it (board/sunxi/board.c, our patch 0008).
+use strict; use warnings;
+my $mark = (($ARGV[0] // '') eq 'cancel') ? 0x00 : 0xfb;
+open(my $f, '+<', '/dev/i2c-0') or die "/dev/i2c-0: $!\n";
+ioctl($f, 0x0706, 0x34) or die "AXP209: $!\n";    # I2C_SLAVE_FORCE: the driver holds it
+sub put { syswrite($f, pack('C2', 0x0f, $_[0])) // die "write: $!\n" }
+sub get { my $b; syswrite($f, pack('C', 0x0f)) // die "write: $!\n"; sysread($f, $b, 1) // die "read: $!\n"; unpack('C', $b) }
+my $old = get();
+die sprintf("unexpected value 0x%02x in the storage byte, not touching it\n", $old) unless $old == 0 || $old == 0xfb;
+put($mark); get() == $mark or die "the mark was not stored\n";
+if ($mark) { print "restarting into fastboot\n"; exec 'systemctl', 'reboot'; }
+print "mark removed\n";

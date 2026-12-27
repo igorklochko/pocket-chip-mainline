@@ -1,0 +1,221 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sun, 27 Dec 2026 20:06:27 +0100
+Subject: [PATCH] sunxi: fastboot: start it on request and flash U-Boot on raw
+ NAND
+
+The generic NAND provider knows nothing about SLC mode and would damage UBI
+partitions. Add FASTBOOT_FLASH_ENV: "fastboot flash <name>" runs the script
+fastboot_flash_<name> and refuses other names. Provide one for "uboot" that
+writes and checks the two copies one after the other.
+
+Use a storage byte of the AXP209 to enter fastboot once after a restart, for
+"fastboot reboot bootloader" and for Linux.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ board/sunxi/board.c            | 41 ++++++++++++++++++++++++++++++++++
+ drivers/fastboot/Kconfig       | 10 +++++++++
+ drivers/fastboot/fb_command.c  | 41 +++++++++++++++++++++++++++++++++-
+ include/configs/sunxi-common.h | 31 +++++++++++++++++++++++++
+ 4 files changed, 122 insertions(+), 1 deletion(-)
+
+diff --git a/board/sunxi/board.c b/board/sunxi/board.c
+index 3d1afec7..998dc7a0 100644
+--- a/board/sunxi/board.c
++++ b/board/sunxi/board.c
+@@ -13,6 +13,7 @@
+ #include <clock_legacy.h>
+ #include <dm.h>
+ #include <env.h>
++#include <fastboot.h>
+ #include <hang.h>
+ #include <i2c.h>
+ #include <image.h>
+@@ -827,6 +828,45 @@ static void setup_environment(const void *fdt)
+ 	}
+ }
+ 
++#if defined(CONFIG_AXP209_POWER) && defined(CONFIG_FASTBOOT)
++/*
++ * The AXP209 has 12 bytes of storage (registers 0x04 - 0x0f) that survive a
++ * reset. The last one tells U-Boot to enter fastboot on the next start.
++ */
++#define AXP209_FASTBOOT_REG	0x0f
++#define AXP209_FASTBOOT_MAGIC	0xfb
++
++int fastboot_set_reboot_flag(enum fastboot_reboot_reason reason)
++{
++	int ret;
++
++	if (reason != FASTBOOT_REBOOT_REASON_BOOTLOADER)
++		return -ENOTSUPP;
++
++	ret = pmic_bus_init();
++	if (ret)
++		return ret;
++
++	return pmic_bus_write(AXP209_FASTBOOT_REG, AXP209_FASTBOOT_MAGIC);
++}
++
++static void check_fastboot_request(void)
++{
++	u8 val;
++
++	env_set("fastboot_request", NULL);
++	if (pmic_bus_init() || pmic_bus_read(AXP209_FASTBOOT_REG, &val) ||
++	    val != AXP209_FASTBOOT_MAGIC)
++		return;
++
++	/* only once: without this a failing boot could never leave fastboot */
++	if (!pmic_bus_write(AXP209_FASTBOOT_REG, 0))
++		env_set("fastboot_request", "1");
++}
++#else
++static void check_fastboot_request(void) {}
++#endif
++
+ int misc_init_r(void)
+ {
+ 	const char *spl_dt_name;
+@@ -862,6 +902,7 @@ int misc_init_r(void)
+ 	}
+ 
+ 	setup_environment(gd->fdt_blob);
++	check_fastboot_request();
+ 
+ 	return 0;
+ }
+diff --git a/drivers/fastboot/Kconfig b/drivers/fastboot/Kconfig
+index 1887f78b..04de6841 100644
+--- a/drivers/fastboot/Kconfig
++++ b/drivers/fastboot/Kconfig
+@@ -99,6 +99,16 @@ config FASTBOOT_FLASH
+ 	  the downloaded image to a non-volatile storage device. Define
+ 	  this to enable the "fastboot flash" command.
+ 
++config FASTBOOT_FLASH_ENV
++	bool "Let environment scripts handle the FLASH command"
++	depends on !FASTBOOT_FLASH
++	help
++	  Run the script in the environment variable "fastboot_flash_<name>"
++	  for "fastboot flash <name>". The image is at the fastboot buffer
++	  address and "filesize" holds its size. Names without a script are
++	  refused. Use this where the generic flash providers cannot write the
++	  layout of the storage, for example UBI on MLC NAND in SLC mode.
++
+ config FASTBOOT_UUU_SUPPORT
+ 	bool "Enable UUU support"
+ 	help
+diff --git a/drivers/fastboot/fb_command.c b/drivers/fastboot/fb_command.c
+index 18d86988..2f7b4055 100644
+--- a/drivers/fastboot/fb_command.c
++++ b/drivers/fastboot/fb_command.c
+@@ -62,7 +62,11 @@ static const struct {
+ 	},
+ 	[FASTBOOT_COMMAND_FLASH] =  {
+ 		.command = "flash",
+-		.dispatch = CONFIG_IS_ENABLED(FASTBOOT_FLASH, (flash), (NULL))
++#if CONFIG_IS_ENABLED(FASTBOOT_FLASH) || CONFIG_IS_ENABLED(FASTBOOT_FLASH_ENV)
++		.dispatch = flash
++#else
++		.dispatch = NULL
++#endif
+ 	},
+ 	[FASTBOOT_COMMAND_ERASE] =  {
+ 		.command = "erase",
+@@ -328,6 +332,36 @@ void fastboot_data_complete(char *response)
+ 	fastboot_bytes_received = 0;
+ }
+ 
++/**
++ * flash_env() - run the environment script that writes the named image
++ *
++ * @name: Pointer to partition name
++ * @response: Pointer to fastboot response buffer
++ */
++static void __maybe_unused flash_env(const char *name, char *response)
++{
++	char var[64];
++	const char *script;
++
++	if (!name || !image_size) {
++		fastboot_fail("no image", response);
++		return;
++	}
++
++	snprintf(var, sizeof(var), "fastboot_flash_%s", name);
++	script = env_get(var);
++	if (!script) {
++		fastboot_fail("this name cannot be flashed", response);
++		return;
++	}
++
++	env_set_hex("filesize", image_size);
++	if (run_command_list(script, -1, 0))
++		fastboot_fail("flash script failed", response);
++	else
++		fastboot_okay(NULL, response);
++}
++
+ /**
+  * flash() - write the downloaded image to the indicated partition.
+  *
+@@ -339,6 +373,11 @@ void fastboot_data_complete(char *response)
+  */
+ static void __maybe_unused flash(char *cmd_parameter, char *response)
+ {
++	if (IS_ENABLED(CONFIG_FASTBOOT_FLASH_ENV)) {
++		flash_env(cmd_parameter, response);
++		return;
++	}
++
+ 	if (IS_ENABLED(CONFIG_FASTBOOT_FLASH_BLOCK))
+ 		fastboot_block_flash_write(cmd_parameter, fastboot_buf_addr,
+ 					   image_size, response);
+diff --git a/include/configs/sunxi-common.h b/include/configs/sunxi-common.h
+index 49d5617f..691ebc0a 100644
+--- a/include/configs/sunxi-common.h
++++ b/include/configs/sunxi-common.h
+@@ -286,7 +286,38 @@
+ #define FDTFILE CONFIG_DEFAULT_DEVICE_TREE ".dtb"
+ #endif
+ 
++/*
++ * Both copies of U-Boot on the raw NAND, one erase block each. The second one
++ * is only touched after the first one was read back correctly. 0xea0000b8 is
++ * the first instruction of U-Boot.
++ */
++#if defined(CONFIG_FASTBOOT_FLASH_ENV) && defined(CONFIG_NAND_SUNXI)
++#define FASTBOOT_FLASH_SETTINGS \
++	"fastboot_eb=" __stringify(CONFIG_SYS_NAND_BLOCK_SIZE) "\0" \
++	"fastboot_write_uboot=" \
++		"nand erase ${ofs} ${fastboot_eb} && " \
++		"nand write ${fastboot_buf} ${ofs} ${fastboot_eb} && " \
++		"nand read ${fastboot_tmp} ${ofs} ${fastboot_eb} && " \
++		"cmp.b ${fastboot_buf} ${fastboot_tmp} ${fastboot_eb}\0" \
++	"fastboot_buf=" __stringify(CONFIG_FASTBOOT_BUF_ADDR) "\0" \
++	"fastboot_tmp=" __stringify(SDRAM_OFFSET(8000000)) "\0" \
++	"fastboot_flash_uboot=" \
++		"if itest ${filesize} != ${fastboot_eb} || " \
++		"itest.l *${fastboot_buf} != ea0000b8; then " \
++			"echo not a U-Boot image for the NAND; false; " \
++		"else " \
++			"setenv ofs " __stringify(CONFIG_SYS_NAND_U_BOOT_OFFS) "; " \
++			"if run fastboot_write_uboot; then " \
++				"setenv ofs " __stringify(CONFIG_SYS_NAND_U_BOOT_OFFS_REDUND) "; " \
++				"run fastboot_write_uboot; " \
++			"else false; fi; " \
++		"fi\0"
++#else
++#define FASTBOOT_FLASH_SETTINGS
++#endif
++
+ #define CFG_EXTRA_ENV_SETTINGS \
++	FASTBOOT_FLASH_SETTINGS \
+ 	CONSOLE_ENV_SETTINGS \
+ 	MEM_LAYOUT_ENV_SETTINGS \
+ 	MEM_LAYOUT_ENV_EXTRA_SETTINGS \
+-- 
+2.56.1
+

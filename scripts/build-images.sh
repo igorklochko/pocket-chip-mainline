@@ -32,6 +32,7 @@ cp "$OUT/sun5i-r8-pocketchip.dtb" "$O/boot/dtbs/$KVER/"
 cp -a "$C/modroot/lib/modules/$KVER" "$O/usr/lib/modules/"
 cp "$C/dl/rtw8723b_fw.bin" "$O/usr/lib/firmware/rtw88/"
 install -Dm644 "$TOP/rootfs/no-limit-timeout.conf" "$O/etc/systemd/system/no-limit.service.d/timeout.conf"
+install -Dm755 "$TOP/rootfs/pocketchip-fastboot" "$O/usr/local/sbin/pocketchip-fastboot"
 install -Dm644 "$TOP/rootfs/sshd-keygen.conf" "$O/etc/systemd/system/sshd-keygen.service.d/always.conf"
 # flash-kernel regenerates boot.scr from this template, so ours must be the template
 tar -xOzf "$C/dl/pocketchip-rootfs.tar.gz" ./etc/flash-kernel/bootscript/bootscr.chip > "$W/fallback.cmd"

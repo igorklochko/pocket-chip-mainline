@@ -175,3 +175,13 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 ## Terminal programs opened from the launcher
 - `lxterminal` starts with 80x24 and shrinks to 77x18 about 0.2 s later. `nmtui` keeps the layout for 24 rows, so its
   network list ran off the top. `launcher/nmtui` (in `/usr/local/bin`) waits for the final size first.
+
+## Fastboot
+- `fastboot flash NAME` runs the U-Boot script `fastboot_flash_NAME` (patch 0008). Do not enable `FASTBOOT_FLASH_NAND`:
+  it ignores SLC mode and would damage the root filesystem. To test the checks without writing, first run
+  `fastboot oem run:"setenv fastboot_write_uboot 'echo WOULD WRITE \$ofs'"`.
+- The restart mark is 0xfb in AXP209 register 0x0f. It survives a restart, not a power-off. U-Boot clears it on use.
+- `fastboot boot` ends with `usb_read failed: No such device` although it worked: U-Boot leaves USB first.
+- Measured 2026-12-27, U-Boot from RAM: fastboot 17.9 MB/s, FEL 0.227 MB/s. U-Boot over FEL takes 4 s, then 7 s until
+  fastboot answers.
+- `reset` in U-Boot did nothing before patch 0009: the sun5i watchdog must be enabled repeatedly.

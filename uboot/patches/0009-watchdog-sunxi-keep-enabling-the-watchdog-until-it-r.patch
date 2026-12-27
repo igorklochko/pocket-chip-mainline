@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Sun, 27 Dec 2026 20:18:00 +0100
+Subject: [PATCH] watchdog: sunxi: keep enabling the watchdog until it resets
+ the board
+
+On the R8 (sun5i) "reset" ends in "System reset not supported on this
+platform": the watchdog is started once and never fires. The old reset_cpu()
+for these SoCs and the restart handler in Linux both write the enable bit
+again and again. Do the same.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/watchdog/sunxi_wdt.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/watchdog/sunxi_wdt.c b/drivers/watchdog/sunxi_wdt.c
+index 467db5fe..de182573 100644
+--- a/drivers/watchdog/sunxi_wdt.c
++++ b/drivers/watchdog/sunxi_wdt.c
+@@ -107,13 +107,20 @@ static int sunxi_wdt_stop(struct udevice *dev)
+ 
+ static int sunxi_wdt_expire_now(struct udevice *dev, ulong flags)
+ {
+-	int ret;
++	struct sunxi_wdt_priv *priv = dev_get_priv(dev);
++	const struct sunxi_wdt_reg *regs = priv->regs;
++	void __iomem *mode = priv->base + regs->wdt_mode;
++	int ret, i;
+ 
+ 	ret = sunxi_wdt_start(dev, 0, flags);
+ 	if (ret)
+ 		return ret;
+ 
+-	mdelay(500);
++	/* The timeout is 0.5 s. sun5i gets stuck unless EN is written again */
++	for (i = 0; i < 200; i++) {
++		mdelay(5);
++		writel(readl(mode) | WDT_MODE_EN | regs->wdt_key_val, mode);
++	}
+ 
+ 	return 0;
+ }
+-- 
+2.56.1
+
