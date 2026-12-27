@@ -101,6 +101,8 @@ should stay 0. `corrected_bits` rises all the time.
 - Never run a blocking command on the JUCE message thread.
 - The low-battery scripts power the device off below 3300 mV using the battery script's output. It must never
   report a false low value.
+- `/run/pocketchip-batt` is empty at startup, so the low-battery checks pull in the battery script first
+  (`batt-first.conf` drop-ins from `install.sh`).
 
 ## Startup time
 
@@ -132,8 +134,6 @@ The copy hides later changes to the packaged unit.
 
 ## Open work
 
-- `/run/pocketchip-batt` is empty until the battery script first runs, so an early low-battery check logs an
-  error. It cannot cause a power-off (tested with missing and empty values).
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.
