@@ -1,0 +1,1978 @@
+F /usr/lib/xorg/Xorg
+R 0 39
+R 50 132
+R 187 108
+R 300 92
+F /usr/lib/arm-linux-gnueabihf/libatomic.so.1.2.0
+R 0 5
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libglib-2.0.so.0.8400.4
+R 0 31
+R 36 9
+R 51 38
+R 94 72
+R 171 6
+R 194 3
+R 204 4
+R 256 1
+R 271 2
+F /usr/lib/arm-linux-gnueabihf/libgobject-2.0.so.0.8400.4
+R 0 63
+R 78 3
+F /usr/lib/arm-linux-gnueabihf/libgudev-1.0.so.0.3.0
+R 0 6
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libwacom.so.9.0.0
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libevdev.so.2.3.0
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libmtdev.so.1.0.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libinput.so.10.13.0
+R 0 25
+R 45 20
+F /usr/lib/xorg/modules/input/libinput_drv.so
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/dri/libdril_dri.so
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libwayland-client.so.0.23.1
+R 0 3
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libEGL_mesa.so.0.0.0
+R 0 39
+R 45 2
+R 55 10
+F /usr/lib/arm-linux-gnueabihf/liblzma.so.5.8.1
+R 0 3
+R 23 1
+R 31 2
+F /usr/lib/arm-linux-gnueabihf/libtinfo.so.6.5
+R 0 38
+R 46 3
+F /usr/lib/arm-linux-gnueabihf/libxml2.so.2.9.14
+R 0 53
+R 235 1
+R 267 6
+F /usr/lib/arm-linux-gnueabihf/libz3.so.4
+R 0 91
+R 129 1
+R 143 10
+R 162 1
+R 2117 1
+R 3790 1
+R 4144 28
+F /usr/lib/arm-linux-gnueabihf/libedit.so.2.0.75
+R 0 10
+R 23 1
+R 31 2
+F /usr/lib/arm-linux-gnueabihf/libffi.so.8.1.4
+R 0 6
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libstdc++.so.6.0.33
+R 0 166
+R 173 1
+R 186 6
+R 199 4
+R 208 2
+R 216 4
+R 228 3
+R 237 8
+R 280 1
+R 299 1
+R 311 5
+R 411 7
+F /usr/lib/arm-linux-gnueabihf/libX11-xcb.so.1.0.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libdrm_amdgpu.so.1.124.0
+R 0 6
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libelf-0.192.so
+R 0 3
+R 15 3
+F /usr/lib/arm-linux-gnueabihf/libsensors.so.5.0.0
+R 0 7
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libzstd.so.1.5.7
+R 0 4
+R 116 1
+R 127 2
+F /usr/lib/arm-linux-gnueabihf/libLLVM.so.19.1
+R 0 583
+R 591 115
+R 713 64
+R 783 77
+R 865 170
+R 1042 990
+R 2110 1
+R 2152 8
+R 2165 22
+R 2192 1
+R 2198 6
+R 2215 1
+R 2233 1
+R 2240 3
+R 2259 1
+R 2270 4
+R 2288 3
+R 2320 1
+R 2339 17
+R 2371 1
+R 2421 1
+R 2435 1
+R 2465 7
+R 2504 1
+R 2550 1
+R 2581 1
+R 2615 6
+R 2631 2
+R 2659 3
+R 2677 2
+R 2690 1
+R 2699 1
+R 2733 1
+R 2743 2
+R 2776 6
+R 2787 2
+R 2798 10
+R 2824 1
+R 2830 2
+R 2894 3
+R 2925 4
+R 2937 2
+R 2954 1
+R 2962 2
+R 3003 2
+R 3016 3
+R 3034 34
+R 3086 4
+R 3095 4
+R 3116 5
+R 3126 6
+R 3138 12
+R 3156 3
+R 3166 5
+R 3178 6
+R 3195 3
+R 3214 1
+R 3266 2
+R 3287 1
+R 3297 4
+R 3309 35
+R 3364 1
+R 3370 1
+R 3416 1
+R 3425 2
+R 3434 4
+R 3446 1
+R 3459 2
+R 3487 1
+R 3522 3
+R 3538 2
+R 3545 1
+R 3573 1
+R 3599 1
+R 3610 6
+R 3633 1
+R 3657 3
+R 3665 38
+R 3720 36
+R 3761 4
+R 3793 7
+R 3808 6
+R 3821 1
+R 3830 1
+R 3840 2
+R 3851 1
+R 3863 1
+R 3874 9
+R 3895 1
+R 3906 2
+R 3927 46
+R 3980 1
+R 3999 1
+R 4038 2
+R 4319 1
+R 4391 7
+R 4405 1
+R 4412 1
+R 4482 5
+R 4575 1
+R 4589 7
+R 4688 1
+R 4707 1
+R 4720 1
+R 4732 1
+R 4743 2
+R 4766 2
+R 4877 1
+R 4925 1
+R 4954 2
+R 5021 1
+R 5042 5
+R 5100 1
+R 5163 1
+R 5327 1
+R 5403 2
+R 5411 1
+R 5417 1
+R 5464 2
+R 5476 1
+R 5484 3
+R 5502 36
+R 5553 1
+R 5567 1
+R 5579 1
+R 5614 34
+R 5680 8
+R 5734 1
+R 5753 10
+R 5770 4
+R 5793 7
+R 5814 2
+R 5838 1
+R 5855 2
+R 5862 2
+R 5899 2
+R 5910 2
+R 5919 34
+R 5958 7
+R 5971 10
+R 5991 1
+R 6001 1
+R 6084 2
+R 6167 1
+R 6187 3
+R 6250 1
+R 6258 1
+R 6270 1
+R 6290 2
+R 6327 6
+R 6348 1
+R 6367 5
+R 6378 1
+R 6385 1
+R 6398 3
+R 6420 36
+R 6461 13
+R 6508 2
+R 6517 6
+R 6539 2
+R 6561 1
+R 6588 4
+R 6608 1
+R 6667 1
+R 6673 2
+R 6706 1
+R 6730 2
+R 6757 1
+R 6779 2
+R 6877 4
+R 6894 6
+R 6908 2
+R 6920 1
+R 6943 6
+R 6970 40
+R 7068 1
+R 7126 2
+R 7141 2
+R 7167 1
+R 7176 1
+R 7185 6
+R 7206 2
+R 7216 7
+R 7230 2
+R 7290 2
+R 7299 1
+R 7603 7
+R 7620 1
+R 7629 3
+R 7641 2
+R 7648 1
+R 7654 7
+R 7667 1
+R 7678 12
+R 7712 1
+R 7761 13
+R 7795 4
+R 7817 1
+R 7853 2
+R 7890 1
+R 7902 1
+R 7923 18
+R 7960 3
+R 7989 2
+R 7999 1
+R 8006 2
+R 8013 3
+R 8021 5
+R 8032 1
+R 8105 1
+R 8121 1
+R 8131 1
+R 8140 2
+R 8157 26
+R 8258 1
+R 8265 12
+R 8296 2
+R 8348 1
+R 8385 4
+R 8488 1
+R 8771 1
+R 9185 1
+R 9200 1
+R 9360 14
+R 9384 5
+R 9402 1
+R 9425 4
+R 9838 1
+R 9924 10
+R 10097 1
+R 10113 1
+R 10248 2
+R 10256 1
+R 10269 1
+R 10281 1
+R 10293 11
+R 10310 1
+R 10405 1
+R 10478 1
+R 10662 1
+R 10696 10
+R 10714 37
+R 10890 2
+R 10932 1
+R 10958 1
+R 10975 2
+R 11030 2
+R 11088 2
+R 11144 1
+R 11168 1
+R 11178 1
+R 11190 1
+R 11231 1
+R 11241 4
+R 11255 1
+R 11264 1
+R 11286 40
+R 11355 1
+R 11372 6
+R 11384 1
+R 11393 1
+R 11402 1
+R 11445 2
+R 11668 1
+R 11687 3
+R 12020 3
+R 12134 1
+R 12332 1
+R 12519 3
+R 12532 41
+R 12580 1
+R 12592 6
+R 12805 2
+R 12829 1
+R 12881 1
+R 12917 1
+R 12949 4
+R 12958 1
+R 12972 2
+R 13035 3
+R 13045 1
+R 13085 1
+R 13098 1
+R 13104 7
+R 13125 2
+R 13146 1
+R 13162 1
+R 13176 1
+R 13208 1
+R 13223 1
+R 13233 12
+R 13251 1
+R 13257 1
+R 13264 1
+R 13282 1
+R 13348 1
+R 13413 10
+R 13498 3
+R 13507 1
+R 13527 1
+R 13546 2
+R 13562 3
+R 13640 1
+R 13659 2
+R 13697 1
+R 13726 1
+R 13751 1
+R 13814 2
+R 13833 1
+R 13863 1
+R 13994 1
+R 14035 1
+R 14050 4
+R 14068 3
+R 14173 2
+R 14198 1
+R 14220 1
+R 14346 4
+R 14355 1
+R 14407 1
+R 14414 1
+R 14424 1
+R 14552 1
+R 14635 1
+R 14836 1
+R 14941 1
+R 15066 3
+R 15101 2
+R 15434 1
+R 15497 1
+R 15531 1
+R 15615 1
+R 15685 7
+R 15698 2
+R 15727 1
+R 15929 1
+R 16032 34
+R 16084 4
+R 16110 1
+R 16279 2
+R 16301 3
+R 16328 1
+R 16474 3
+R 16490 2
+R 16498 12
+R 16527 6
+R 16538 5
+R 16555 12
+R 16576 11
+R 16601 2
+R 16611 2
+R 16630 9
+R 16660 20
+R 16685 6
+R 16696 1
+R 16713 1
+R 16722 9
+R 16739 4
+R 17100 5
+R 17128 1
+R 17300 4
+R 17319 8
+R 17419 2
+R 17434 30
+R 17469 61
+R 17540 1
+R 17555 1
+R 17566 20
+R 17623 16
+R 17661 34
+R 17717 17
+R 17741 14
+R 17764 9
+R 17862 5
+R 17873 35
+R 17934 10
+R 17957 2
+R 17965 7
+R 17987 5
+R 18018 1
+R 18117 1
+R 18124 3
+R 18161 2
+R 18173 2
+R 22756 1
+R 23676 2
+R 27183 1
+R 27207 1032
+R 28296 16
+F /usr/lib/arm-linux-gnueabihf/libwayland-server.so.0.23.1
+R 0 4
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libgallium-25.0.7-2+deb13u1.so
+R 0 124
+R 157 24
+R 189 9
+R 203 60
+R 301 34
+R 362 2
+R 433 19
+R 505 34
+R 584 5
+R 604 58
+R 670 199
+R 911 18
+R 949 97
+R 1051 17
+R 1085 25
+R 1191 4
+R 1213 13
+R 1246 3
+R 1256 1
+R 1270 4
+R 1285 1
+R 1295 1
+R 1311 1
+R 1381 23
+R 1562 22
+R 1626 1
+R 1652 1
+R 2140 1
+R 2428 1
+R 2648 15
+R 2677 4
+R 2698 2
+R 2721 7
+R 2734 1
+R 2860 1
+R 3488 3
+R 3721 35
+R 3886 69
+R 3966 27
+R 4004 1
+R 4025 1
+R 4187 10
+R 4208 4
+R 4219 3
+R 4233 30
+R 4270 13
+R 4288 1
+R 4338 10
+R 4361 13
+R 4415 3
+R 4438 1
+R 4445 2
+R 4494 7
+R 4508 1
+R 4529 5
+R 4560 13
+R 4579 4
+R 4589 11
+R 4606 3
+R 4669 1
+R 4675 7
+R 4712 1
+R 4736 7
+R 4749 1
+R 4755 2
+R 4780 1
+R 5294 2
+R 5320 16
+R 5354 20
+R 5386 1
+R 5392 9
+R 5410 11
+R 5428 39
+R 5478 9
+R 5503 51
+R 5928 1
+R 5945 5
+R 5974 234
+R 6213 10
+F /usr/lib/arm-linux-gnueabihf/gbm/dri_gbm.so
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libexpat.so.1.12.3
+R 0 25
+R 30 3
+F /usr/lib/arm-linux-gnueabihf/libepoxy.so.0.0.0
+R 0 85
+R 103 90
+F /usr/lib/arm-linux-gnueabihf/libgbm.so.1.0.0
+R 0 2
+R 15 2
+F /usr/lib/xorg/modules/libglamoregl.so
+R 0 49
+F /usr/lib/xorg/modules/drivers/modesetting_drv.so
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libxcb.so.1.1.0
+R 0 27
+F /usr/lib/arm-linux-gnueabihf/libX11.so.6.4.0
+R 0 66
+R 72 1
+R 79 7
+R 94 39
+R 239 4
+F /usr/lib/arm-linux-gnueabihf/libGLX.so.0.0.0
+R 0 8
+R 71 5
+F /usr/lib/arm-linux-gnueabihf/libGLdispatch.so.0.0.0
+R 0 54
+R 60 4
+R 71 3
+R 83 1
+R 100 1
+R 109 5
+R 123 1
+R 257 35
+F /usr/lib/arm-linux-gnueabihf/libGL.so.1.7.0
+R 0 55
+R 65 17
+R 87 1
+R 111 1
+R 120 4
+R 131 2
+R 151 5
+R 174 8
+F /usr/lib/xorg/modules/extensions/libglx.so
+R 0 8
+R 22 15
+R 47 3
+F /usr/lib/arm-linux-gnueabihf/libgcc_s.so.1
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libbrotlicommon.so.1.1.0
+R 0 1
+R 31 2
+F /usr/lib/arm-linux-gnueabihf/libbrotlidec.so.1.1.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libpng16.so.16.48.0
+R 0 49
+F /usr/lib/arm-linux-gnueabihf/libcap-ng.so.0.0.0
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libfreetype.so.6.20.2
+R 0 118
+R 124 5
+F /usr/lib/arm-linux-gnueabihf/libfontenc.so.1.0.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libz.so.1.3.1
+R 0 18
+F /usr/lib/arm-linux-gnueabihf/libpcre2-8.so.0.14.0
+R 0 129
+F /usr/lib/arm-linux-gnueabihf/libcap.so.2.75
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libc.so.6
+R 0 277
+R 286 3
+F /usr/lib/arm-linux-gnueabihf/libm.so.6
+R 0 81
+F /usr/lib/arm-linux-gnueabihf/libaudit.so.1.0.0
+R 0 39
+R 47 2
+F /usr/lib/arm-linux-gnueabihf/libxshmfence.so.1.0.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libEGL.so.1.1.0
+R 0 13
+F /usr/lib/arm-linux-gnueabihf/libsystemd.so.0.40.0
+R 0 193
+F /usr/lib/arm-linux-gnueabihf/libXfont2.so.2.0.0
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libpixman-1.so.0.44.0
+R 0 7
+R 13 7
+R 32 3
+R 49 15
+R 77 1
+R 90 5
+R 110 12
+F /usr/lib/arm-linux-gnueabihf/libdrm.so.2.124.0
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libbsd.so.0.12.2
+R 0 3
+R 10 3
+F /usr/lib/arm-linux-gnueabihf/libpciaccess.so.0.11.1
+R 0 5
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libmd.so.0.1.0
+R 0 2
+R 7 3
+F /usr/lib/arm-linux-gnueabihf/libxcb-dri3.so.0.1.0
+R 0 4
+F /usr/lib/arm-linux-gnueabihf/libxcvt.so.0.1.3
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libxcb-xfixes.so.0.0.0
+R 0 6
+F /usr/lib/arm-linux-gnueabihf/libxcb-present.so.0.0.0
+R 0 3
+F /usr/lib/arm-linux-gnueabihf/libnettle.so.8.10
+R 0 11
+R 48 3
+R 79 2
+F /usr/lib/arm-linux-gnueabihf/libxcb-randr.so.0.1.0
+R 0 12
+F /usr/lib/arm-linux-gnueabihf/libselinux.so.1
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libbz2.so.1.0.4
+R 0 1
+R 11 2
+F /usr/lib/arm-linux-gnueabihf/libudev.so.1.7.10
+R 0 36
+R 45 4
+F /usr/lib/arm-linux-gnueabihf/libxcb-sync.so.1.0.0
+R 0 5
+F /usr/lib/arm-linux-gnueabihf/libXdmcp.so.6.0.0
+R 0 5
+F /usr/lib/arm-linux-gnueabihf/libdbus-1.so.3.38.3
+R 0 53
+R 63 2
+F /usr/lib/arm-linux-gnueabihf/libXau.so.6.0.0
+R 0 3
+F /usr/lib/arm-linux-gnueabihf/ld-linux-armhf.so.3
+R 0 33
+F /usr/lib/arm-linux-gnueabihf/libxcb-shm.so.0.0.0
+R 0 3
+F /usr/bin/awesome
+R 0 65
+F /usr/share/mime/mime.cache
+R 0 40
+F /usr/lib/arm-linux-gnueabihf/gvfs/libgvfscommon.so
+R 0 23
+R 30 5
+R 45 4
+F /usr/lib/arm-linux-gnueabihf/gio/modules/libgvfsdbus.so
+R 0 10
+R 19 5
+R 29 2
+R 47 2
+F /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+R 0 35
+R 149 2
+R 156 30
+F /usr/lib/arm-linux-gnueabihf/libpangoft2-1.0.so.0.5600.3
+R 0 18
+R 31 2
+F /usr/lib/arm-linux-gnueabihf/libpangocairo-1.0.so.0.5600.3
+R 0 9
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libgraphite2.so.3.2.1
+R 0 2
+R 31 2
+F /usr/lib/arm-linux-gnueabihf/libharfbuzz.so.0.61020.0
+R 0 51
+R 68 49
+R 124 16
+R 161 33
+R 200 13
+R 223 2
+F /usr/lib/arm-linux-gnueabihf/libfribidi.so.0.4.0
+R 0 7
+R 25 2
+F /usr/lib/arm-linux-gnueabihf/libpango-1.0.so.0.5600.3
+R 0 72
+R 78 3
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/Gio-2.0.typelib
+R 0 92
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/HarfBuzz-0.0.typelib
+R 0 37
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/Pango-1.0.typelib
+R 0 19
+F /usr/lib/arm-linux-gnueabihf/libcairo-gobject.so.2.11804.4
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/GLib-2.0.typelib
+R 0 56
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/GObject-2.0.typelib
+R 0 17
+F /usr/lib/arm-linux-gnueabihf/libgirepository-1.0.so.1.0.0
+R 0 22
+R 29 6
+R 47 2
+F /usr/lib/arm-linux-gnueabihf/liblua5.3-lgi.so.0.0.0
+R 0 16
+R 31 2
+F /usr/lib/locale/C.utf8/LC_CTYPE
+R 0 2
+R 11 2
+R 57 1
+F /usr/lib/arm-linux-gnueabihf/libblkid.so.1.1.0
+R 0 32
+R 46 19
+F /usr/lib/arm-linux-gnueabihf/libmount.so.1.1.0
+R 0 60
+R 70 8
+R 94 3
+F /usr/lib/arm-linux-gnueabihf/libXrender.so.1.3.0
+R 0 6
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libXext.so.6.4.0
+R 0 10
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libfontconfig.so.1.12.1
+R 0 41
+R 47 3
+R 63 2
+F /usr/lib/arm-linux-gnueabihf/libxcb-render-util.so.0.0.0
+R 0 2
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libjpeg.so.62.3.0
+R 0 3
+R 63 2
+F /usr/lib/arm-linux-gnueabihf/libgio-2.0.so.0.8400.4
+R 0 48
+R 59 115
+R 187 4
+R 197 101
+R 303 3
+R 312 9
+F /usr/lib/arm-linux-gnueabihf/libgmodule-2.0.so.0.8400.4
+R 0 2
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/liblua5.3.so.0.0.0
+R 0 35
+R 47 2
+F /home/chip/.cache/fontconfig/a4e60e8d1e10d2fdff3fe3037a1845fb-le32d8.cache-9
+R 0 12
+F /usr/lib/arm-linux-gnueabihf/libstartup-notification-1.so.0.0.0
+R 0 5
+R 15 2
+F /home/chip/.cache/fontconfig/6cc790b63b123a6a96ee260fcdad32a9-le32d8.cache-9
+R 0 14
+F /usr/lib/arm-linux-gnueabihf/libcairo.so.2.11804.4
+R 0 16
+R 21 30
+R 58 5
+R 71 18
+R 94 7
+R 121 5
+R 142 10
+R 177 10
+R 192 3
+R 206 3
+F /home/chip/.cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le32d8.cache-9
+R 0 2
+F /home/chip/.cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le32d8.cache-9
+R 0 12
+F /usr/lib/arm-linux-gnueabihf/libxkbcommon.so.0.0.0
+R 0 3
+R 19 12
+R 63 2
+F /usr/lib/arm-linux-gnueabihf/libdatrie.so.1.4.0
+R 0 5
+F /usr/lib/arm-linux-gnueabihf/libthai.so.0.3.1
+R 0 7
+F /usr/lib/arm-linux-gnueabihf/libxkbcommon-x11.so.0.0.0
+R 0 5
+R 15 2
+F /home/chip/.cache/fontconfig/3f7329c5293ffd510edef78f73874cfd-le32d8.cache-9
+R 0 1
+F /home/chip/.cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le32d8.cache-9
+R 0 5
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/GdkPixbuf-2.0.typelib
+R 0 5
+F /usr/lib/arm-linux-gnueabihf/libxcb-xkb.so.1.0.0
+R 0 19
+F /usr/lib/arm-linux-gnueabihf/libxcb-keysyms.so.1.0.0
+R 0 2
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/PangoCairo-1.0.typelib
+R 0 2
+F /usr/lib/arm-linux-gnueabihf/libxcb-util.so.1.0.0
+R 0 3
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/GModule-2.0.typelib
+R 0 1
+F /usr/lib/arm-linux-gnueabihf/libxcb-image.so.0.0.0
+R 0 4
+F /usr/lib/arm-linux-gnueabihf/libxcb-cursor.so.0.0.0
+R 0 3
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libxcb-render.so.0.0.0
+R 0 10
+F /usr/lib/arm-linux-gnueabihf/libxcb-xrm.so.0.0.0
+R 0 4
+F /usr/lib/arm-linux-gnueabihf/libxdg-basedir.so.1.2.0
+R 0 3
+F /usr/lib/arm-linux-gnueabihf/libxcb-icccm.so.4.0.0
+R 0 4
+F /usr/lib/arm-linux-gnueabihf/libxcb-shape.so.0.0.0
+R 0 3
+F /usr/lib/arm-linux-gnueabihf/libgdk_pixbuf-2.0.so.0.4200.12
+R 0 16
+R 21 12
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/freetype2-2.0.typelib
+R 0 1
+F /usr/lib/arm-linux-gnueabihf/libxcb-xinerama.so.0.0.0
+R 0 3
+F /usr/lib/arm-linux-gnueabihf/libxcb-xtest.so.0.0.0
+R 0 2
+F /usr/lib/arm-linux-gnueabihf/girepository-1.0/cairo-1.0.typelib
+R 0 4
+F /usr/lib/arm-linux-gnueabihf/gconv/gconv-modules.cache
+R 0 7
+F /usr/local/bin/pocket-home
+R 0 93
+R 119 62
+R 191 106
+R 319 1
+R 326 61
+R 418 53
+R 479 104
+R 590 4
+R 603 11
+R 619 2
+R 631 5
+R 643 5
+R 654 1
+R 660 12
+R 692 45
+R 746 1
+R 754 1
+R 764 32
+F /usr/lib/arm-linux-gnueabihf/libXfixes.so.3.1.0
+R 0 3
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libXcursor.so.1.0.2
+R 0 6
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libXinerama.so.1.0.0
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libi2c.so.0.1.1
+R 0 1
+R 15 2
+F /usr/lib/arm-linux-gnueabihf/libasound.so.2.0.0
+R 0 53
+R 58 26
+R 93 4
+R 110 8
+R 123 3
+R 137 37
+R 188 5
+F /usr/bin/xinit
+R 0 4
+F /usr/bin/xrdb
+R 0 5
+R 15 2
+F /usr/bin/xkbcomp
+R 0 36
+F /usr/bin/setxkbmap
+R 0 5
+F /usr/bin/dbus-update-activation-environment
+R 0 2
+R 15 2
+F /usr/bin/xsetroot
+R 0 3
+R 15 2
+F /usr/bin/xauth
+R 0 8
+F /usr/bin/arm-linux-gnueabihf-cpp-14
+R 0 4
+R 49 19
+R 84 28
+R 120 11
+R 136 1
+R 143 5
+R 154 9
+R 169 5
+R 179 1
+R 185 47
+R 237 6
+R 251 1
+R 261 43
+R 350 1
+R 366 3
+F /usr/bin/startx
+R 0 2
+F /usr/lib/xorg/protocol.txt
+R 0 7
+F /usr/lib/xorg/Xorg.wrap
+R 0 2
+R 15 2
+F /usr/lib/xorg/modules/libfbdevhw.so
+R 0 3
+R 15 2
+F /usr/lib/xorg/modules/drivers/fbdev_drv.so
+R 0 5
+F /usr/libexec/gcc/arm-linux-gnueabihf/14/cc1
+R 0 106
+R 111 65
+R 244 1
+R 280 1
+R 307 1
+R 390 1
+R 407 6
+R 425 3
+R 479 1
+R 545 19
+R 574 1
+R 640 1
+R 1618 6
+R 1633 1
+R 1640 1
+R 1653 3
+R 1662 15
+R 1682 1
+R 1723 1
+R 1732 1
+R 1754 2
+R 1823 4
+R 1848 2
+R 1861 1
+R 1946 1
+R 1978 1
+R 2016 3
+R 2025 1
+R 2051 1
+R 2058 1
+R 2090 5
+R 2106 1
+R 2324 5
+R 2335 2
+R 2352 1
+R 2383 7
+R 2409 2
+R 3057 36
+R 3101 57
+R 3167 16
+R 3189 2
+R 3205 12
+R 3223 3
+R 3231 24
+R 3262 2
+R 3269 4
+R 3278 51
+R 3335 3
+R 3344 13
+R 3362 9
+R 3377 8
+R 3409 11
+R 3427 3
+R 3436 4
+R 3533 1
+R 3601 25
+R 3631 15
+R 3676 23
+R 3705 174
+R 3884 6
+R 3895 9
+R 3918 1
+R 3940 49
+R 3995 63
+R 4069 20
+R 4097 1
+R 4345 17
+R 4374 26
+R 4406 6
+R 4420 6
+R 4436 1
+R 4457 66
+R 4575 4
+R 4654 9
+R 4671 9
+F /usr/share/X11/xkb/symbols/pc
+R 0 1
+F /usr/share/X11/xkb/symbols/us
+R 0 28
+F /usr/share/X11/xkb/symbols/inet
+R 0 20
+F /usr/share/X11/xkb/symbols/keypad
+R 0 6
+F /usr/share/X11/xkb/symbols/level3
+R 0 2
+F /usr/share/X11/xkb/symbols/pocketchip
+R 0 2
+F /usr/share/X11/xkb/symbols/srvr_ctrl
+R 0 1
+F /usr/share/X11/xkb/rules/evdev
+R 0 9
+F /usr/share/X11/xkb/rules/evdev.lst
+R 0 12
+F /usr/share/X11/xkb/types/pc
+R 0 1
+F /usr/share/X11/xkb/types/level5
+R 0 2
+F /usr/share/X11/xkb/types/mousekeys
+R 0 1
+F /usr/share/X11/xkb/types/numpad
+R 0 1
+F /usr/share/X11/xkb/types/basic
+R 0 1
+F /usr/share/X11/xkb/types/extra
+R 0 2
+F /usr/share/X11/xkb/types/iso9995
+R 0 1
+F /usr/share/X11/xkb/types/complete
+R 0 1
+F /usr/share/X11/xkb/geometry/pc
+R 0 7
+F /usr/share/X11/xkb/keycodes/evdev
+R 0 7
+F /usr/share/X11/xkb/keycodes/aliases
+R 0 1
+F /usr/share/X11/xkb/compat/caps
+R 0 1
+F /usr/share/X11/xkb/compat/misc
+R 0 1
+F /usr/share/X11/xkb/compat/lednum
+R 0 1
+F /usr/share/X11/xkb/compat/level5
+R 0 1
+F /usr/share/X11/xkb/compat/ledscroll
+R 0 1
+F /usr/share/X11/xkb/compat/accessx
+R 0 1
+F /usr/share/X11/xkb/compat/mousekeys
+R 0 2
+F /usr/share/X11/xkb/compat/basic
+R 0 1
+F /usr/share/X11/xkb/compat/ledcaps
+R 0 1
+F /usr/share/X11/xkb/compat/iso9995
+R 0 1
+F /usr/share/X11/xkb/compat/complete
+R 0 1
+F /usr/share/X11/xkb/compat/xfree86
+R 0 1
+F /usr/share/X11/xorg.conf.d/10-radeon.conf
+R 0 1
+F /usr/share/X11/xorg.conf.d/10-quirks.conf
+R 0 1
+F /usr/share/X11/xorg.conf.d/30-pocketchip-keyboard.conf
+R 0 1
+F /usr/share/X11/xorg.conf.d/10-amdgpu.conf
+R 0 1
+F /usr/share/X11/xorg.conf.d/40-libinput.conf
+R 0 1
+F /usr/share/X11/xorg.conf.d/99-calibration.conf
+R 0 1
+F /usr/share/X11/locale/C/XLC_LOCALE
+R 0 1
+F /usr/share/X11/locale/locale.alias
+R 0 19
+F /usr/share/X11/locale/locale.dir
+R 0 10
+F /usr/share/lua/5.1/lgi/component.lua
+R 0 3
+F /usr/share/lua/5.1/lgi/namespace.lua
+R 0 2
+F /usr/share/lua/5.1/lgi/core.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/override/cairo.lua
+R 0 8
+F /usr/share/lua/5.1/lgi/override/GObject-Type.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/override/GObject-Object.lua
+R 0 4
+F /usr/share/lua/5.1/lgi/override/Gio.lua
+R 0 3
+F /usr/share/lua/5.1/lgi/override/GLib.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/override/PangoCairo.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/override/GObject-Value.lua
+R 0 2
+F /usr/share/lua/5.1/lgi/override/GObject-Closure.lua
+R 0 3
+F /usr/share/lua/5.1/lgi/override/Pango.lua
+R 0 2
+F /usr/share/lua/5.1/lgi/override/GLib-Variant.lua
+R 0 3
+F /usr/share/lua/5.1/lgi/log.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/ffi.lua
+R 0 2
+F /usr/share/lua/5.1/lgi/init.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/enum.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/version.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/record.lua
+R 0 2
+F /usr/share/lua/5.1/lgi/package.lua
+R 0 1
+F /usr/share/lua/5.1/lgi/class.lua
+R 0 4
+F /usr/share/lua/5.1/lgi.lua
+R 0 1
+F /usr/share/awesome/lib/beautiful/init.lua
+R 0 3
+F /usr/share/awesome/lib/beautiful/xresources.lua
+R 0 1
+F /usr/share/awesome/lib/beautiful/theme_assets.lua
+R 0 3
+F /usr/share/awesome/lib/beautiful/gtk.lua
+R 0 4
+F /usr/share/awesome/lib/awful/prompt.lua
+R 0 11
+F /usr/share/awesome/lib/awful/menu.lua
+R 0 6
+F /usr/share/awesome/lib/awful/startup_notification.lua
+R 0 1
+F /usr/share/awesome/lib/awful/dbus.lua
+R 0 1
+F /usr/share/awesome/lib/awful/wibar.lua
+R 0 5
+F /usr/share/awesome/lib/awful/layout/suit/corner.lua
+R 0 2
+F /usr/share/awesome/lib/awful/layout/suit/spiral.lua
+R 0 1
+F /usr/share/awesome/lib/awful/layout/suit/max.lua
+R 0 1
+F /usr/share/awesome/lib/awful/layout/suit/tile.lua
+R 0 4
+F /usr/share/awesome/lib/awful/layout/suit/init.lua
+R 0 1
+F /usr/share/awesome/lib/awful/layout/suit/fair.lua
+R 0 1
+F /usr/share/awesome/lib/awful/layout/suit/magnifier.lua
+R 0 2
+F /usr/share/awesome/lib/awful/layout/suit/floating.lua
+R 0 2
+F /usr/share/awesome/lib/awful/layout/init.lua
+R 0 3
+F /usr/share/awesome/lib/awful/tag.lua
+R 0 13
+F /usr/share/awesome/lib/awful/ewmh.lua
+R 0 4
+F /usr/share/awesome/lib/awful/completion.lua
+R 0 2
+F /usr/share/awesome/lib/awful/key.lua
+R 0 2
+F /usr/share/awesome/lib/awful/tooltip.lua
+R 0 6
+F /usr/share/awesome/lib/awful/init.lua
+R 0 1
+F /usr/share/awesome/lib/awful/placement.lua
+R 0 15
+F /usr/share/awesome/lib/awful/titlebar.lua
+R 0 7
+F /usr/share/awesome/lib/awful/autofocus.lua
+R 0 1
+F /usr/share/awesome/lib/awful/keygrabber.lua
+R 0 9
+F /usr/share/awesome/lib/awful/mouse/drag_to_tag.lua
+R 0 1
+F /usr/share/awesome/lib/awful/mouse/resize.lua
+R 0 2
+F /usr/share/awesome/lib/awful/mouse/snap.lua
+R 0 2
+F /usr/share/awesome/lib/awful/mouse/init.lua
+R 0 4
+F /usr/share/awesome/lib/awful/remote.lua
+R 0 1
+F /usr/share/awesome/lib/awful/client.lua
+R 0 11
+F /usr/share/awesome/lib/awful/spawn.lua
+R 0 9
+F /usr/share/awesome/lib/awful/popup.lua
+R 0 7
+F /usr/share/awesome/lib/awful/client/focus.lua
+R 0 2
+F /usr/share/awesome/lib/awful/client/urgent.lua
+R 0 1
+F /usr/share/awesome/lib/awful/client/shape.lua
+R 0 2
+F /usr/share/awesome/lib/awful/screen.lua
+R 0 5
+F /usr/share/awesome/lib/awful/widget/textclock.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/prompt.lua
+R 0 2
+F /usr/share/awesome/lib/awful/widget/layoutbox.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/tasklist.lua
+R 0 9
+F /usr/share/awesome/lib/awful/widget/taglist.lua
+R 0 7
+F /usr/share/awesome/lib/awful/widget/layoutlist.lua
+R 0 7
+F /usr/share/awesome/lib/awful/widget/only_on_screen.lua
+R 0 4
+F /usr/share/awesome/lib/awful/widget/init.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/graph.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/watch.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/common.lua
+R 0 2
+F /usr/share/awesome/lib/awful/widget/keyboardlayout.lua
+R 0 3
+F /usr/share/awesome/lib/awful/widget/calendar_popup.lua
+R 0 5
+F /usr/share/awesome/lib/awful/widget/launcher.lua
+R 0 1
+F /usr/share/awesome/lib/awful/widget/clienticon.lua
+R 0 4
+F /usr/share/awesome/lib/awful/widget/button.lua
+R 0 3
+F /usr/share/awesome/lib/awful/widget/progressbar.lua
+R 0 1
+F /usr/share/awesome/lib/awful/rules.lua
+R 0 9
+F /usr/share/awesome/lib/awful/wibox.lua
+R 0 1
+F /usr/share/awesome/lib/awful/button.lua
+R 0 1
+F /usr/share/awesome/lib/awful/util.lua
+R 0 5
+F /usr/share/awesome/lib/gears/sort/topological.lua
+R 0 1
+F /usr/share/awesome/lib/gears/sort/init.lua
+R 0 1
+F /usr/share/awesome/lib/gears/debug.lua
+R 0 2
+F /usr/share/awesome/lib/gears/surface.lua
+R 0 3
+F /usr/share/awesome/lib/gears/cache.lua
+R 0 1
+F /usr/share/awesome/lib/gears/color.lua
+R 0 4
+F /usr/share/awesome/lib/gears/geometry.lua
+R 0 3
+F /usr/share/awesome/lib/gears/object/properties.lua
+R 0 1
+F /usr/share/awesome/lib/gears/init.lua
+R 0 1
+F /usr/share/awesome/lib/gears/wallpaper.lua
+R 0 3
+F /usr/share/awesome/lib/gears/filesystem.lua
+R 0 2
+F /usr/share/awesome/lib/gears/protected_call.lua
+R 0 1
+F /usr/share/awesome/lib/gears/string.lua
+R 0 1
+F /usr/share/awesome/lib/gears/matrix.lua
+R 0 3
+F /usr/share/awesome/lib/gears/object.lua
+R 0 3
+F /usr/share/awesome/lib/gears/table.lua
+R 0 2
+F /usr/share/awesome/lib/gears/shape.lua
+R 0 7
+F /usr/share/awesome/lib/gears/math.lua
+R 0 1
+F /usr/share/awesome/lib/gears/timer.lua
+R 0 2
+F /usr/share/awesome/lib/wibox/layout/constraint.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/layout/fixed.lua
+R 0 6
+F /usr/share/awesome/lib/wibox/layout/manual.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/layout/stack.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/layout/rotate.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/layout/mirror.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/layout/align.lua
+R 0 6
+F /usr/share/awesome/lib/wibox/layout/margin.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/layout/init.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/layout/ratio.lua
+R 0 7
+F /usr/share/awesome/lib/wibox/layout/flex.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/layout/grid.lua
+R 0 11
+F /usr/share/awesome/lib/wibox/layout/scroll.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/hierarchy.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/init.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/drawable.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/container/constraint.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/container/background.lua
+R 0 6
+F /usr/share/awesome/lib/wibox/container/rotate.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/container/mirror.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/container/margin.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/container/radialprogressbar.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/container/init.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/container/arcchart.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/container/place.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/container/scroll.lua
+R 0 8
+F /usr/share/awesome/lib/wibox/widget/textclock.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/widget/systray.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/widget/background.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/widget/checkbox.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/widget/piechart.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/widget/init.lua
+R 0 1
+F /usr/share/awesome/lib/wibox/widget/graph.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/widget/textbox.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/widget/base.lua
+R 0 6
+F /usr/share/awesome/lib/wibox/widget/imagebox.lua
+R 0 4
+F /usr/share/awesome/lib/wibox/widget/calendar.lua
+R 0 5
+F /usr/share/awesome/lib/wibox/widget/slider.lua
+R 0 6
+F /usr/share/awesome/lib/wibox/widget/progressbar.lua
+R 0 7
+F /usr/share/awesome/lib/wibox/widget/separator.lua
+R 0 4
+F /usr/share/awesome/lib/beautiful.lua
+R 0 1
+F /usr/share/awesome/lib/naughty/core.lua
+R 0 8
+F /usr/share/awesome/lib/naughty/dbus.lua
+R 0 3
+F /usr/share/awesome/lib/naughty/init.lua
+R 0 1
+F /usr/share/awesome/lib/naughty.lua
+R 0 1
+F /usr/share/pocket-home/volumeIconLo.png
+R 0 1
+F /usr/share/pocket-home/brightnessIconHi.png
+R 0 1
+F /usr/share/pocket-home/powerIcon.png
+R 0 4
+F /usr/share/pocket-home/settingsBackground.png
+R 0 3
+F /usr/share/pocket-home/spinner0.png
+R 0 1
+F /usr/share/pocket-home/spinner1.png
+R 0 1
+F /usr/share/pocket-home/spinner2.png
+R 0 1
+F /usr/share/pocket-home/spinner3.png
+R 0 1
+F /usr/share/pocket-home/spinner4.png
+R 0 1
+F /usr/share/pocket-home/spinner5.png
+R 0 1
+F /usr/share/pocket-home/spinner6.png
+R 0 1
+F /usr/share/pocket-home/spinner7.png
+R 0 1
+F /usr/share/pocket-home/pageUpIcon.png
+R 0 1
+F /usr/share/pocket-home/bluetooth.json
+R 0 1
+F /usr/share/pocket-home/nextIcon.png
+R 0 1
+F /usr/share/pocket-home/config.json
+R 0 1
+F /usr/share/pocket-home/wifiIcon.png
+R 0 4
+F /usr/share/pocket-home/brightnessIconLo.png
+R 0 1
+F /usr/share/pocket-home/settingsIcon.png
+R 0 4
+F /usr/share/pocket-home/powerMenuBackground.png
+R 0 1
+F /usr/share/pocket-home/battery_0.png
+R 0 4
+F /usr/share/pocket-home/battery_1.png
+R 0 1
+F /usr/share/pocket-home/battery_2.png
+R 0 1
+F /usr/share/pocket-home/battery_3.png
+R 0 1
+F /usr/share/pocket-home/batteryCharging_0.png
+R 0 1
+F /usr/share/pocket-home/batteryCharging_1.png
+R 0 1
+F /usr/share/pocket-home/batteryCharging_2.png
+R 0 1
+F /usr/share/pocket-home/batteryCharging_3.png
+R 0 4
+F /usr/share/pocket-home/pageDownIcon.png
+R 0 1
+F /usr/share/pocket-home/appIcons/texteditor.png
+R 0 4
+F /usr/share/pocket-home/appIcons/terminal.png
+R 0 4
+F /usr/share/pocket-home/appIcons/tic80.png
+R 0 1
+F /usr/share/pocket-home/appIcons/filebrowser.png
+R 0 5
+F /usr/share/pocket-home/appIcons/musicsequencer.png
+R 0 4
+F /usr/share/pocket-home/appIcons/help.png
+R 0 5
+F /usr/share/pocket-home/wifiStrength0.png
+R 0 1
+F /usr/share/pocket-home/wifiStrength1.png
+R 0 1
+F /usr/share/pocket-home/wifiStrength2.png
+R 0 1
+F /usr/share/pocket-home/wifiStrength3.png
+R 0 1
+F /usr/share/pocket-home/wifiOff.png
+R 0 1
+F /usr/share/pocket-home/wait0.png
+R 0 1
+F /usr/share/pocket-home/wait1.png
+R 0 1
+F /usr/share/pocket-home/wait2.png
+R 0 1
+F /usr/share/pocket-home/wait3.png
+R 0 1
+F /usr/share/pocket-home/wait4.png
+R 0 1
+F /usr/share/pocket-home/volumeIconHi.png
+R 0 1
+F /usr/share/pocket-home/wait5.png
+R 0 1
+F /usr/share/pocket-home/wait6.png
+R 0 1
+F /usr/share/pocket-home/wait7.png
+R 0 1
+F /usr/share/pocket-home/mainBackground.png
+R 0 4
+F /usr/share/pocket-home/backIcon.png
+R 0 1
+F /usr/share/fonts/X11/misc/fonts.alias
+R 0 2
+F /usr/share/fonts/X11/misc/fonts.dir
+R 0 8
+F /usr/share/fonts/X11/misc/cursor.pcf.gz
+R 0 2
+F /usr/share/fonts/X11/misc/6x13-ISO8859-1.pcf.gz
+R 0 2
+F /usr/share/fonts/X11/Type1/URWGothic-Book.pfb
+R 0 25
+F /usr/share/fonts/X11/Type1/NimbusSansNarrow-BoldOblique.pfb
+R 0 27
+F /usr/share/fonts/X11/Type1/fonts.alias
+R 0 7
+F /usr/share/fonts/X11/Type1/NimbusMonoPS-Italic.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/NimbusMonoPS-Bold.pfb
+R 0 39
+F /usr/share/fonts/X11/Type1/URWBookman-LightItalic.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/NimbusRoman-Bold.pfb
+R 0 33
+F /usr/share/fonts/X11/Type1/NimbusSansNarrow-Bold.pfb
+R 0 26
+F /usr/share/fonts/X11/Type1/P052-Bold.pfb
+R 0 40
+F /usr/share/fonts/X11/Type1/StandardSymbolsPS.pfb
+R 0 8
+F /usr/share/fonts/X11/Type1/URWBookman-Demi.pfb
+R 0 34
+F /usr/share/fonts/X11/Type1/C059-BdIta.pfb
+R 0 38
+F /usr/share/fonts/X11/Type1/C059-Roman.pfb
+R 0 36
+F /usr/share/fonts/X11/Type1/NimbusSans-Regular.pfb
+R 0 26
+F /usr/share/fonts/X11/Type1/fonts.dir
+R 0 3
+F /usr/share/fonts/X11/Type1/NimbusSans-Italic.pfb
+R 0 30
+F /usr/share/fonts/X11/Type1/P052-Roman.pfb
+R 0 40
+F /usr/share/fonts/X11/Type1/C059-Italic.pfb
+R 0 37
+F /usr/share/fonts/X11/Type1/D050000L.pfb
+R 0 11
+F /usr/share/fonts/X11/Type1/NimbusRoman-BoldItalic.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/URWBookman-Light.pfb
+R 0 34
+F /usr/share/fonts/X11/Type1/NimbusSansNarrow-Oblique.pfb
+R 0 27
+F /usr/share/fonts/X11/Type1/URWGothic-DemiOblique.pfb
+R 0 26
+F /usr/share/fonts/X11/Type1/NimbusRoman-Italic.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/NimbusSansNarrow-Regular.pfb
+R 0 26
+F /usr/share/fonts/X11/Type1/NimbusRoman-Regular.pfb
+R 0 33
+F /usr/share/fonts/X11/Type1/NimbusMonoPS-Regular.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/C059-Bold.pfb
+R 0 36
+F /usr/share/fonts/X11/Type1/NimbusSans-BoldItalic.pfb
+R 0 31
+F /usr/share/fonts/X11/Type1/NimbusMonoPS-BoldItalic.pfb
+R 0 38
+F /usr/share/fonts/X11/Type1/URWBookman-DemiItalic.pfb
+R 0 35
+F /usr/share/fonts/X11/Type1/P052-Italic.pfb
+R 0 40
+F /usr/share/fonts/X11/Type1/NimbusSans-Bold.pfb
+R 0 27
+F /usr/share/fonts/X11/Type1/URWGothic-Demi.pfb
+R 0 26
+F /usr/share/fonts/X11/Type1/Z003-MediumItalic.pfb
+R 0 41
+F /usr/share/fonts/X11/Type1/P052-BoldItalic.pfb
+R 0 41
+F /usr/share/fonts/X11/Type1/URWGothic-BookOblique.pfb
+R 0 26
+F /usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf
+R 0 37
+R 108 1
+R 118 1
+F /usr/share/fonts/truetype/noto/NotoMono-Regular.ttf
+R 0 2
+R 25 2
+F /usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf
+R 0 16
+R 105 1
+R 115 1
+F /usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf
+R 0 1
+R 38 1
+R 960 1
+F /usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf
+R 0 6
+R 68 8
+F /usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf
+R 0 4
+R 66 8
+F /usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf
+R 0 38
+R 73 20
+F /usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf
+R 0 2
+R 49 7
+F /usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf
+R 0 2
+R 49 7
+F /usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf
+R 0 6
+R 67 21
+F /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+R 0 1
+R 10 2
+R 139 1
+R 145 29
+F /usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf
+R 0 3
+R 12 1
+R 18 3
+F /usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-BoldOblique.otf
+R 0 4
+R 13 1
+R 19 3
+F /usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Italic.otf
+R 0 4
+R 16 5
+F /usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf
+R 0 4
+R 17 5
+F /usr/share/fonts/opentype/urw-base35/URWBookman-LightItalic.otf
+R 0 4
+R 16 1
+R 23 3
+F /usr/share/fonts/opentype/urw-base35/NimbusRoman-Bold.otf
+R 0 4
+R 16 1
+R 22 3
+F /usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf
+R 0 4
+R 12 1
+R 18 2
+F /usr/share/fonts/opentype/urw-base35/P052-Bold.otf
+R 0 5
+R 18 1
+R 25 3
+F /usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf
+R 0 6
+F /usr/share/fonts/opentype/urw-base35/URWBookman-Demi.otf
+R 0 4
+R 15 1
+R 21 3
+F /usr/share/fonts/opentype/urw-base35/C059-BdIta.otf
+R 0 5
+R 16 1
+R 23 3
+F /usr/share/fonts/opentype/urw-base35/C059-Roman.otf
+R 0 5
+R 15 1
+R 22 2
+F /usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf
+R 0 4
+R 12 1
+R 18 3
+F /usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf
+R 0 4
+R 15 1
+R 21 3
+F /usr/share/fonts/opentype/urw-base35/P052-Roman.otf
+R 0 5
+R 18 1
+R 25 2
+F /usr/share/fonts/opentype/urw-base35/C059-Italic.otf
+R 0 4
+R 16 1
+R 23 2
+F /usr/share/fonts/opentype/urw-base35/D050000L.otf
+R 0 1
+R 6 2
+F /usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf
+R 0 4
+R 17 1
+R 23 3
+F /usr/share/fonts/opentype/urw-base35/URWBookman-Light.otf
+R 0 4
+R 15 1
+R 22 3
+F /usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Oblique.otf
+R 0 4
+R 13 1
+R 19 3
+F /usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf
+R 0 4
+R 13 1
+R 19 3
+F /usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf
+R 0 4
+R 17 1
+R 24 2
+F /usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf
+R 0 3
+R 12 8
+F /usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf
+R 0 4
+R 15 1
+R 22 2
+F /usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf
+R 0 4
+R 15 5
+F /usr/share/fonts/opentype/urw-base35/C059-Bold.otf
+R 0 4
+R 16 1
+R 22 3
+F /usr/share/fonts/opentype/urw-base35/NimbusSans-BoldItalic.otf
+R 0 4
+R 15 1
+R 21 3
+F /usr/share/fonts/opentype/urw-base35/NimbusMonoPS-BoldItalic.otf
+R 0 4
+R 17 5
+F /usr/share/fonts/opentype/urw-base35/URWBookman-DemiItalic.otf
+R 0 4
+R 16 1
+R 23 2
+F /usr/share/fonts/opentype/urw-base35/P052-Italic.otf
+R 0 5
+R 18 1
+R 25 2
+F /usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf
+R 0 4
+R 12 1
+R 18 3
+F /usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf
+R 0 3
+R 12 1
+R 18 3
+F /usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf
+R 0 5
+R 18 2
+R 26 2
+F /usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf
+R 0 5
+R 18 1
+R 25 3
+F /usr/share/fonts/opentype/urw-base35/URWGothic-BookOblique.otf
+R 0 4
+R 13 1
+R 19 2
+F /usr/share/icons/hicolor/index.theme
+R 0 14
+F /usr/share/icons/Adwaita/cursors/default
+R 0 1
+F /usr/share/icons/Adwaita/cursor.theme
+R 0 1
+F /usr/share/icons/Adwaita/index.theme
+R 0 1
+F /usr/share/fontconfig/conf.avail/11-lcdfilter-light.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/50-user.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-sub-pixel-vrgb.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-d050000l.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/35-lang-normalize.conf
+R 0 12
+F /usr/share/fontconfig/conf.avail/90-synthetic.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/11-lcdfilter-legacy.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/51-local.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/70-no-bitmaps-and-emoji.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-sub-pixel-none.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-nimbus-mono-ps.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-scale-bitmap-fonts.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/20-unhint-small-vera.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-z003.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-hinting-medium.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-sub-pixel-rgb.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/45-generic.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-hinting-full.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-nimbus-sans.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-sub-pixel-vbgr.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-p052.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/49-sansserif.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-fallback-backwards.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/70-no-bitmaps.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/70-force-bitmaps.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-sub-pixel-bgr.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-hinting-none.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-standard-symbols-ps.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/80-delicious.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-no-antialias.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/65-khmer.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/11-lcdfilter-none.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/69-unifont.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-bookman.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/60-latin.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-hinting-slight.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/60-generic.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/70-yes-bitmaps.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-yes-antialias.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/40-nonlatin.conf
+R 0 2
+F /usr/share/fontconfig/conf.avail/30-metric-aliases.conf
+R 0 4
+F /usr/share/fontconfig/conf.avail/10-unhinted.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/65-fonts-persian.conf
+R 0 3
+F /usr/share/fontconfig/conf.avail/urw-c059.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/25-unhint-nonlatin.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/10-autohint.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-nimbus-roman.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/70-no-bitmaps-except-emoji.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/urw-gothic.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/09-autohint-if-no-hinting.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/11-lcdfilter-default.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/45-latin.conf
+R 0 2
+F /usr/share/fontconfig/conf.avail/urw-fallback-generics.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/65-nonlatin.conf
+R 0 3
+F /usr/share/fontconfig/conf.avail/48-spacing.conf
+R 0 1
+F /usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf
+R 0 1
+F /etc/X11/Xresources/x11-common
+R 0 1
+F /etc/X11/Xsession
+R 0 1
+F /etc/X11/Xsession.d/35x11-common_xhost-local
+R 0 1
+F /etc/X11/Xsession.d/75dbus_dbus-launch
+R 0 1
+F /etc/X11/Xsession.d/95dbus_update-activation-env
+R 0 1
+F /etc/X11/Xsession.d/30x11-common_xresources
+R 0 1
+F /etc/X11/Xsession.d/99x11-common_start
+R 0 1
+F /etc/X11/Xsession.d/55awesome-javaworkaround
+R 0 1
+F /etc/X11/Xsession.d/20dbus_xdg-runtime
+R 0 1
+F /etc/X11/Xsession.d/20x11-common_process-args
+R 0 1
+F /etc/X11/Xsession.d/90x11-common_ssh-agent
+R 0 1
+F /etc/X11/Xsession.d/50chip-home-dirs
+R 0 1
+F /etc/X11/Xsession.d/90gpg-agent
+R 0 1
+F /etc/X11/Xsession.d/90qt-a11y
+R 0 1
+F /etc/X11/Xsession.d/50x11-common_determine-startup
+R 0 1
+F /etc/X11/Xsession.d/40x11-common_xsessionrc
+R 0 1
+F /etc/X11/xinit/xinitrc
+R 0 1
+F /etc/X11/xinit/xserverrc
+R 0 1
+F /etc/X11/Xwrapper.config
+R 0 1
+F /etc/X11/Xsession.options
+R 0 1
+F /etc/fonts/fonts.conf
+R 0 1
+F /etc/fonts/conf.avail/58-dejavu-lgc-sans.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-serif.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans-mono.conf
+R 0 1
+F /etc/fonts/conf.avail/58-dejavu-lgc-serif.conf
+R 0 1
+F /etc/fonts/conf.avail/57-dejavu-sans-mono.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-sans.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-lgc-serif.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-sans.conf
+R 0 1
+F /etc/fonts/conf.avail/57-dejavu-serif.conf
+R 0 1
+F /etc/fonts/conf.avail/20-unhint-small-dejavu-sans-mono.conf
+R 0 1
+F /etc/fonts/conf.avail/58-dejavu-lgc-sans-mono.conf
+R 0 1
+F /etc/fonts/conf.avail/57-dejavu-sans.conf
+R 0 1
+F /home/chip/.config/onboard
+R 0 1
+F /home/chip/.config/awesome/theme.lua
+R 0 2
+F /home/chip/.config/awesome/blank_ptr.xbm
+R 0 1
+F /home/chip/.config/awesome/rc.lua
+R 0 2

@@ -1,0 +1,12 @@
+[Unit]
+Description=Read the desktop's program pages in order, ahead of use
+DefaultDependencies=no
+ConditionPathExists=/usr/local/lib/pocketchip-preload.list
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+ExecStart=/usr/local/sbin/pocketchip-preload run /usr/local/lib/pocketchip-preload.list
+
+[Install]
+WantedBy=sysinit.target

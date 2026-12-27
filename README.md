@@ -73,6 +73,10 @@ reverts), then restart. The desktop no longer waits for the network, and four id
 systemd-networkd, `networking`, nftables and e2scrub. NetworkManager still handles Wi-Fi. If you add firewall
 rules, enable `nftables` again.
 
+`preload/` goes further: it reads the desktop's programs from flash in order, which is much faster than in
+scattered pieces. Copy the folder to the device and run `install.sh` as root (`install.sh undo` reverts). The
+launcher starts about 6 s sooner, but Wi-Fi connects about 11 s later.
+
 ## What was changed
 
 ### Linux
@@ -117,6 +121,7 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | Launcher blocked | 34 % of the time, up to 9.2 s | 0 % in 40 s |
 | CPU busy when idle | about 18 % | about 13 % |
 | Launcher starts after (`fast-start.sh`, one start each) | 83 s | 77 s |
+| Launcher starts after (`preload/`, four starts each) | 77 s | 71 s |
 
 ## NAND layout
 
@@ -138,6 +143,7 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `linux/`, `uboot/` | patches and config fragments |
 | `rootfs/` | boot script, systemd drop-ins, faster-startup script |
 | `launcher/` | launcher patch, prebuilt binary, battery script, installer, pinned build packages |
+| `preload/` | startup preloader: source, prebuilt binary, page list, installer |
 | `scripts/` | setup, build and device scripts |
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 

@@ -104,9 +104,28 @@ should stay 0. `corrected_bits` rises all the time.
 
 ## Startup time
 
-Measured from the start of the kernel; the CPU is the bottleneck, not the NAND. The launcher starts at 77 s. Xorg
-spends 9 s of that setting up 3D acceleration (glamor). Turning it off is untested and may slow 3D programs.
+Measured from the start of the kernel. The launcher starts at 77 s (75.8-77.6 s over four starts).
+
+**Scattered flash reads are a main cost.** Programs are paged in 4 KiB at a time, and UBIFS does no read-ahead for
+that: about 14,000 major faults by the end of startup, at 1.5-2.3 ms each, partly in parallel. Reading in order
+runs at 8 MB/s, three to five times faster. Xorg alone takes 4,100 faults and only 4-5 s of CPU. It spends 9 s in
+glamor setup, where it loads `libLLVM` (116 MB) and `libgallium` (25 MB).
+`/proc/pressure/io` does not count UBIFS waits, so it shows almost nothing. Look at `pgmajfault` instead.
+
+Tested and rejected:
+
+- 3D off (`AccelMethod "none"`): saves 2-3 s, as the software renderer takes 8 s to load, and 3D drops from about
+  65 to 17 frames per second. Basic 2D drawing did get faster (scrolling 3.5x, core text 12x).
+- Xorg without root rights (`needs_root_rights=no`), to let Mesa use its shader cache: works, but saves nothing.
+
 Do not log in over SSH while measuring: that alone costs over 2 s of CPU time.
+
+`preload/` reads the desktop's program pages in order ahead of Xorg. With it the launcher starts at 69.9-71.8 s (four
+starts) and glamor setup takes 1 s. The price: it slows the system services, so Wi-Fi connects at 66 s instead of
+55 s. One of the four starts took 105 s for Wi-Fi, with rejected attempts and a later drop; cause unknown. Two
+variants were worse (one start each): all files in order of need, 72.0 s; desktop files at idle priority, 81.9 s.
+`preload.list` names page ranges, so record it again after larger package updates: `preload record`, as root, soon
+after a normal start with the service disabled, with the wanted paths on stdin.
 
 `fast-start.sh` installs a full copy of `systemd-user-sessions.service`, because a drop-in cannot remove `After=`.
 The copy hides later changes to the packaged unit.
