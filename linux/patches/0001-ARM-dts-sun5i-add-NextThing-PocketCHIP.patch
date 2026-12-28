@@ -1,7 +1,7 @@
-From 06120aa79717f0b99204b57a9f07433ecc603e6a Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: PocketCHIP build <build@localhost>
 Date: Sat, 26 Dec 2026 20:45:13 +0100
-Subject: [PATCH 1/2] ARM: dts: sun5i: add NextThing PocketCHIP
+Subject: [PATCH] ARM: dts: sun5i: add NextThing PocketCHIP
 
 CHIP plus LCD, backlight, resistive touch, TCA8418 keyboard and the on-board
 MLC NAND in SLC emulation mode.
@@ -41,7 +41,7 @@ index 75b2b6a2f..c1be9114a 100644
  	sun6i-a31-colombus.dtb \
 diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dtsi b/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dtsi
 new file mode 100644
-index 000000000..0efac850f
+index 000000000..dc6aefe73
 --- /dev/null
 +++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dtsi
 @@ -0,0 +1,52 @@
@@ -60,8 +60,8 @@ index 000000000..0efac850f
 +		reg = <0>;
 +		allwinner,rb = <0>;
 +		nand-ecc-mode = "hw";
-+		nand-ecc-strength = <56>;
-+		nand-ecc-step-size = <1024>;
++		/* BCH-56 on the Hynix 8 GB chip, BCH-40 on the Toshiba 4 GB one */
++		nand-ecc-maximize;
 +		nand-on-flash-bbt;
 +
 +		partitions {
@@ -244,3 +244,6 @@ index 000000000..be36857cc
 +&tve0 {
 +	status = "disabled";
 +};
+-- 
+2.56.1
+

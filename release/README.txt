@@ -2,7 +2,9 @@ PocketCHIP: Linux 7.4 and Debian 13
 ===================================
 
 For the PocketCHIP with the Hynix H27UCG8T2ETR 8 GB NAND. The script checks
-this first and refuses other chips, such as Toshiba. Unofficial, no warranty.
+this first. It also recognises the Toshiba 4 GB chip, but only tests it and does
+not install, because nobody has tried that yet. Other chips are refused.
+Unofficial, no warranty.
 
 INSTALLING ERASES EVERYTHING ON THE POCKETCHIP. Copy your files off first.
 

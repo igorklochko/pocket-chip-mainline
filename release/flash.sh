@@ -39,6 +39,17 @@ wait_fel() {
 wait_fel "Turn the PocketCHIP off, connect FEL to GND, plug in USB and turn it on (README.txt, step 2)."
 echo "== checking the PocketCHIP, nothing is written"; rm -f probe/ok
 scripts/device.sh probe || die "check failed. Nothing was written to the PocketCHIP"
+if [ "$(cut -d' ' -f3 probe/ok)" = 1280 ] && [ "${UNTESTED_NAND:-}" != YES ]; then
+  cat <<'T'
+
+This PocketCHIP has the Toshiba 4 GB chip. It passed the check, but nobody has
+tested the installation on this chip yet, so it stops here. Nothing was written.
+Please help: open an issue at the project page (see README.txt) and attach
+probe/report.txt and probe/diag.txt.
+Hold the power button for 10 seconds to turn the PocketCHIP off.
+T
+  exit 1
+fi
 [ "${1:-}" != check ] || { echo; echo "This PocketCHIP is supported. It still runs the installer from memory:"
   echo "hold the power button for 10 seconds to turn it off, or run ./flash.sh to install."; exit; }
 cat <<'T'

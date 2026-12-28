@@ -9,7 +9,8 @@ Read `README.md` first for the purpose, layout and list of changes. This file ho
 - `device.sh flash` erases the user's files. To change only U-Boot use `flash-uboot`. To change only the kernel,
   use `update-kernel.sh`.
 - **Never run `nand scrub`.** It destroys the factory bad-block marks.
-- Stop if the NAND geometry is not `4194304 16384 1664 56 1024` (`device.sh` checks this).
+- Stop if `device.sh` does not know the NAND geometry (`nand_type`). `UNTESTED_NAND=YES` allows writing to the Toshiba
+  chip: only its owner may decide that.
 - `../vmdump` and `../chip-code` are the read-only vendor dump. Do not modify them.
 - Do not commit `probe/` (device backups and logs) or `assets/installer_key`.
 - Test a new U-Boot from RAM over FEL before writing it to NAND.
@@ -42,9 +43,10 @@ There is no test suite. Checks that exist:
 
 ## Things that must stay in step
 
-- **NAND description:** partitions and ECC settings appear in Linux patch 0001 and U-Boot patch 0004. A
-  mismatch makes each unable to read the other's data. Linux defaults to BCH-40 for this chip, so the explicit
-  56/1024 is required.
+- **NAND description:** U-Boot and Linux must use the same partitions and ECC, or neither reads the other's data.
+  U-Boot takes the ECC from its chip table (`nand_ids.c`), Linux from `nand-ecc-maximize`: both give BCH-56 for Hynix and
+  BCH-40 for Toshiba. Without that property Linux uses BCH-40 for Hynix too. The partitions are in U-Boot patch 0004, and
+  U-Boot copies them into the kernel's device tree. They are also in Linux patch 0001, for older U-Boots.
 - **Kernel and modules:** the release is always `7.4.0-pocketchip`, so a new kernel uses the same module folder.
   Replace both together.
 - **Boot script:** `rootfs/boot.cmd` becomes the `flash-kernel` template *and* `/boot/boot.scr`. Change the
@@ -163,6 +165,7 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Open work
 
+- Toshiba 4 GB chip: needs an owner. First `flash.sh check`, then a boot from RAM, and only then writing.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.

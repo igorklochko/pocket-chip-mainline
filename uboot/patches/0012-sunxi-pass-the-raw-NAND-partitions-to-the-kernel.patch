@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Mon, 28 Dec 2026 10:11:36 +0100
+Subject: [PATCH] sunxi: pass the raw NAND partitions to the kernel
+
+U-Boot and Linux use the same UBI volume, so they need the same partitions.
+Copy them from the control device tree with fdt_copy_fixed_partitions(), and
+let that keep the read-only and slc-mode flags. Without slc-mode Linux
+refuses UBI on MLC NAND. Flags that only the kernel's device tree has stay.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ board/sunxi/board.c |  7 +++++++
+ boot/fdt_support.c  | 12 ++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/board/sunxi/board.c b/board/sunxi/board.c
+index 998dc7a0..acf88a1c 100644
+--- a/board/sunxi/board.c
++++ b/board/sunxi/board.c
+@@ -984,6 +984,13 @@ int ft_board_setup(void *blob, struct bd_info *bd)
+ 	bluetooth_dt_fixup(blob);
+ 	board_dt_fixup(blob);
+ 
++	/* U-Boot and Linux must agree on the layout of the raw NAND */
++	if (IS_ENABLED(CONFIG_NAND_SUNXI)) {
++		r = fdt_copy_fixed_partitions(blob);
++		if (r)
++			printf("NAND partitions not passed on: %d\n", r);
++	}
++
+ #ifdef CONFIG_VIDEO_DT_SIMPLEFB
+ 	r = sunxi_simplefb_setup(blob);
+ 	if (r)
+diff --git a/boot/fdt_support.c b/boot/fdt_support.c
+index 2941df55..3695c7aa 100644
+--- a/boot/fdt_support.c
++++ b/boot/fdt_support.c
+@@ -1197,6 +1197,18 @@ int fdt_copy_fixed_partitions(void *blob)
+ 			res = fdt_setprop(blob, suboff, "reg", reg, len);
+ 			if (res)
+ 				return res;
++
++			/* flags: only add them, the OS may ask for more */
++			if (ofnode_read_bool(subnode, "read-only")) {
++				res = fdt_setprop_empty(blob, suboff, "read-only");
++				if (res)
++					return res;
++			}
++			if (ofnode_read_bool(subnode, "slc-mode")) {
++				res = fdt_setprop_empty(blob, suboff, "slc-mode");
++				if (res)
++					return res;
++			}
+ 		}
+ 
+ 		/* go to next fixed-partitions node */
+-- 
+2.56.1
+

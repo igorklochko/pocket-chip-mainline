@@ -7,12 +7,13 @@ from upstream and carries a small patch set instead of porting the vendor's kern
 | Part | Version |
 |---|---|
 | Linux | 7.4 + 4 patches (`linux/patches`) |
-| U-Boot | v2026.10 + 10 patches (`uboot/patches`) |
+| U-Boot | v2026.10 + 12 patches (`uboot/patches`) |
 | Userland | Debian 13 armhf, prebuilt by x-chip (pinned in `versions.env`) |
 | First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never started from NAND |
 
-Target: PocketCHIP (v73 keyboard) with the Hynix H27UCG8T2ETR-BC 8 GB MLC NAND. Other NAND chips are not
-supported. It has started from NAND without USB or a jumper since December 2026.
+Target: PocketCHIP (v73 keyboard) with the Hynix H27UCG8T2ETR-BC 8 GB MLC NAND. The Toshiba
+TC58TEG5DCLTA00 4 GB MLC is detected and prepared for, but nobody has tested it; the installer only checks it. Other
+chips are refused. With the Hynix chip it has started from NAND without USB or a jumper since December 2026.
 
 ## Status
 
@@ -142,6 +143,8 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0008 fastboot | Starts fastboot on request, and flashes U-Boot with our own checked steps |
 | 0009 restart | `reset` hung: the watchdog must be enabled repeatedly on this chip |
 | 0010 fastboot time limit | Without a PC, fastboot waited until the battery was empty |
+| 0011 NAND detection | Takes the error correction from the detected chip: the value for Hynix does not fit on Toshiba |
+| 0012 NAND partitions | Passes U-Boot's partitions to the kernel, so that both always use the same layout |
 
 ### System
 
@@ -167,7 +170,8 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 
 ## NAND layout
 
-Erase blocks are 4 MiB, pages 16 KiB with 1664 bytes of OOB, ECC is BCH-56 per 1024 bytes.
+Erase blocks are 4 MiB, pages 16 KiB with 1664 bytes of OOB, ECC is BCH-56 per 1024 bytes. The Toshiba chip has 1280 bytes
+of OOB, BCH-40, and half the capacity.
 
 | Offset | Size | Content |
 |---|---|---|

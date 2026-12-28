@@ -79,7 +79,7 @@ These files get flashed:
 
 | File in `out/` | Content |
 |---|---|
-| `spl-ntc.nand` | first-stage loader, from the vendor file |
+| `spl-ntc-680.nand`, `spl-ntc-500.nand` | first-stage loader for the Hynix and the Toshiba chip, from the vendor file |
 | `u-boot.eb` | U-Boot, padded to one erase block |
 | `overlay.tar.gz` | kernel, modules, device tree, boot script, Wi-Fi firmware, two systemd settings |
 | `zImage`, `*.dtb`, `u-boot-sunxi-with-spl.bin` | run from RAM during `probe` and `flash` |
@@ -117,10 +117,11 @@ power pin unconnected. Then, in a second terminal:
 It runs Linux from RAM, checks the NAND and saves the old boot blocks to `probe/`. The important lines:
 
     geometry: 4194304 16384 1664 56 1024
+    NAND: Hynix 8 GB MLC
     probe complete, nothing was written. Record: ...
 
-A few `Bad eraseblock` lines are normal. **If the geometry differs, stop:** you have another flash chip, and the
-script refuses to flash it. Copy `probe/` somewhere safe.
+A few `Bad eraseblock` lines are normal. **If it names another chip, stop:** the script refuses to write to unknown
+chips, and to the Toshiba 4 GB chip too, because nobody has tested that yet. Copy `probe/` somewhere safe.
 
 ## 5. Flash (erases everything)
 

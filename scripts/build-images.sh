@@ -1,7 +1,7 @@
 #!/bin/bash
 # NAND boot blocks, probe DTB, boot script and rootfs overlay -> out/
 set -euo pipefail; . "$(dirname "$0")/env.sh"
-PAGE=16384 OOB=1664 EB=4194304
+PAGE=16384 OOB=1664 EB=4194304  # Hynix; Next Thing's SPL also comes for the Toshiba chip
 W=$C/images; rm -rf "$W"; mkdir -p "$W"
 KVER=$(cat "$OUT/kernel.release")
 
@@ -15,8 +15,9 @@ build_spl() {
   done
   [ "$(stat -c%s "$2")" = $(( 256 * (PAGE + OOB) )) ] || die "SPL image has a wrong size"
 }
-unzip -p "$NTC_ZIP" stable-pocketchip-b126/spl-400000-4000-680.bin > "$OUT/spl-ntc.nand"
-build_spl "$OUT/sunxi-spl.bin" "$OUT/spl-mainline.nand"
+unzip -p "$NTC_ZIP" stable-pocketchip-b126/spl-400000-4000-680.bin > "$OUT/spl-ntc-680.nand"
+unzip -p "$NTC_ZIP" stable-pocketchip-b126/spl-400000-4000-500.bin > "$OUT/spl-ntc-500.nand"
+build_spl "$OUT/sunxi-spl.bin" "$OUT/spl-mainline-680.nand"
 dd if="$OUT/u-boot-dtb.bin" of="$OUT/u-boot.eb" bs=$EB conv=sync status=none
 
 # --- DTB for the read-only probe: no on-flash BBT (its creation writes), all ro ---
