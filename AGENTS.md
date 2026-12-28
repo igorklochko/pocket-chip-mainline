@@ -163,8 +163,6 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Open work
 
-- Root filesystem over fastboot. U-Boot's `ubi write.part` could write a UBIFS image in 32 MB pieces, but U-Boot has only
-  read this UBI so far. NAND writing (about 3 MB/s with reading back) is probably the limit, so measure that first.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.
@@ -198,4 +196,8 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 - Fastboot ends after `FASTBOOT_USB_HOST_TIMEOUT` seconds without USB frames from a PC (patch 0010). Before that a
   PocketCHIP left in fastboot emptied its battery overnight. For a quick test: `setenv fastboot_timeout 20; fastboot usb 0`.
 - With an empty battery (3.04 V, 1 %) the console stops right after `512 MiB` in U-Boot. Charge it before looking for bugs.
+- **Root filesystem over fastboot: measured and not done.** A UBIFS image of Debian and our kernel holds 690 MB (LZO; zlib
+  and zstd save 8 %). U-Boot writes 3.2 MB/s to the pages that SLC mode uses (2.5 MB/s to all pages, reads 5.3 MB/s), so
+  uploading and writing take about 255 s. The installer Linux needs 277 s for the same part, including the extras. We
+  would also have to host the image, and U-Boot has never written this UBI. Faster NAND writes in U-Boot come first.
 - `reset` in U-Boot did nothing before patch 0009: the sun5i watchdog must be enabled repeatedly.
