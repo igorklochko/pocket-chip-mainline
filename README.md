@@ -43,14 +43,18 @@ Needs an x86-64 Linux PC, the packages listed at the top of `scripts/setup.sh`, 
 Connect the serial adapter (115200 8N1). Jumper FEL to GND, then plug in micro-USB.
 For access without root, install this udev rule and replug:
 
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="0660", TAG+="uaccess"
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", MODE="0660", TAG+="uaccess"
 
 | Command | Writes to NAND | Effect |
 |---|---|---|
 | `scripts/device.sh uboot` | no | runs U-Boot from RAM |
 | `scripts/device.sh probe` | no | runs Linux from RAM, checks the NAND, saves the boot blocks to `probe/` |
+| `scripts/device.sh restart` | no | goes from the running installer back to FEL mode, with the jumper in place |
 | `scripts/device.sh flash` | **erases everything** | installs the whole system |
 | `scripts/device.sh flash-uboot` | U-Boot only | replaces both U-Boot copies and reads them back |
+
+FEL only starts U-Boot (4 seconds). U-Boot then receives everything else over fastboot (`scripts/fb.py`), which is
+about 80 times faster. Each file is checked in RAM before it is used.
 
 The two writing commands need a successful `probe` first and `CONFIRM_NAND_WRITE=YES` in the environment.
 `probe` does not save your files: copy those off the old system first. Afterwards remove the jumper and

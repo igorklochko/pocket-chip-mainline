@@ -26,23 +26,28 @@ fel() { # wait for FEL mode, not for the installer, which has the same USB ID
   done; return 1
 }
 wait_fel() {
+  if ! fel && grep -qs '^CHIP-installer' /sys/bus/usb/devices/*/product; then
+    echo "== restarting the PocketCHIP into FEL mode, about 20 seconds"
+    scripts/device.sh restart || echo "It did not restart by itself."
+  fi
   if ! fel; then
     echo; echo "$1"; echo "Waiting for the PocketCHIP in FEL mode (Ctrl-C to stop) ..."
     until fel; do sleep 1; done; sleep 1
   fi
-  .cache/tools/bin/sunxi-fel ver >/dev/null 2>&1 || die "found the PocketCHIP, but may not open it: install the udev rule from README.txt and replug"
+  .cache/tools/bin/sunxi-fel ver >/dev/null 2>&1 || die "found the PocketCHIP, but may not open it: install the udev rule from README.txt, step 1, and replug"
 }
 wait_fel "Turn the PocketCHIP off, connect FEL to GND, plug in USB and turn it on (README.txt, step 2)."
 echo "== checking the PocketCHIP, nothing is written"; rm -f probe/ok
 scripts/device.sh probe || die "check failed. Nothing was written to the PocketCHIP"
-[ "${1:-}" != check ] || { echo; echo "This PocketCHIP is supported."; exit; }
+[ "${1:-}" != check ] || { echo; echo "This PocketCHIP is supported. It still runs the installer from memory:"
+  echo "hold the power button for 10 seconds to turn it off, or run ./flash.sh to install."; exit; }
 cat <<'T'
 
 This PocketCHIP is supported. The next step ERASES EVERYTHING on it, including
-your files, and takes about 10 minutes. Connect its charger or check the battery.
+your files, and takes about 7 minutes. Connect its charger or check the battery.
 T
 read -r -p "Type ERASE to continue: " a; [ "$a" = ERASE ] || die "stopped, nothing was written"
-wait_fel "Now turn the PocketCHIP off and on again, with FEL still connected to GND."
+wait_fel "Turn the PocketCHIP off (hold the power button for 10 seconds) and on again, with FEL still connected to GND."
 [ "${1:-}" = plain ] || export EXTRAS=1
 CONFIRM_NAND_WRITE=YES scripts/device.sh flash || die "installation failed. FEL mode still works: turn it off and on again and rerun this script"
 cat <<'T'

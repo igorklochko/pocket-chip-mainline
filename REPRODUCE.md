@@ -31,7 +31,7 @@ The ARM compiler, `swig` and the flashing tools are downloaded or built by `make
 
 **USB access without root** (once):
 
-    echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-sunxi-fel.rules
+    echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-sunxi-fel.rules
     sudo udevadm control --reload && sudo udevadm trigger
 
 ## 2. Get the sources
@@ -124,7 +124,8 @@ script refuses to flash it. Copy `probe/` somewhere safe.
 
 ## 5. Flash (erases everything)
 
-Each FEL session accepts one upload, so **enter FEL mode again**: power off, keep the jumper in, power on. Then:
+Each FEL session accepts one upload, so **enter FEL mode again**: keep the jumper in and run
+`scripts/device.sh restart`, or turn the device off and on. Then:
 
     CONFIRM_NAND_WRITE=YES scripts/device.sh flash
 
@@ -192,13 +193,15 @@ FEL mode is in ROM, so a bad flash can always be repaired over USB.
 | `no FEL device` | Check the jumper, use a data cable, replug after adding the udev rule |
 | `the installer is still running` | Power off and enter FEL mode again |
 | `device did not appear on 192.168.81.1` | Read the serial console. Check that the PC's network manager set up the new USB network interface |
+| `U-Boot did not appear on USB` | Use a USB port of the PC itself and a data cable, enter FEL mode again |
+| `may not be opened` | The udev rule must not name a product ID, see section 1; update it and replug |
 | `not honoured: CONFIG_...` | The kernel or U-Boot version was changed and an option no longer exists |
 | New patches have no effect | `make setup` applies them only to fresh sources, see `AGENTS.md` |
 | Starts to a `=>` prompt | U-Boot could not load a kernel. Run `ubi part rootfs`, `ubifsmount ubi0:rootfs`, `ubifsls /boot` and read the errors |
 | The new kernel does not start | At the `=>` prompt: `setenv oldkernel 1; boot` starts x-chip's 6.12 kernel (untested here) |
 
 **Only U-Boot is broken or changed:** enter FEL mode and run `CONFIRM_NAND_WRITE=YES scripts/device.sh flash-uboot`.
-It keeps your files. Wait for `U-BOOT UPDATE OK` on the serial console.
+It keeps your files. Wait for `done, both copies were read back`.
 
 **Back to the vendor system:** use Next Thing's `CHIP-tools` with the same `stable-pocketchip-b126.zip`. This also
 erases everything, and was not tried in this project.

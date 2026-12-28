@@ -9,11 +9,12 @@ INSTALLING ERASES EVERYTHING ON THE POCKETCHIP. Copy your files off first.
 You need
   - an x86-64 Linux PC with curl, ssh, python3 and 700 MB of free space
   - a micro-USB data cable and a jumper wire
-  - a charged battery, and about 20 minutes
+  - a charged battery, and about 15 minutes
 
-1. Allow USB access without root (once), then replug:
+1. Allow USB access without root (once), then replug. Do this again if you
+   used an older package, the rule has changed:
 
-   echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", ATTRS{idProduct}=="efe8", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-sunxi-fel.rules
+   echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1f3a", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-sunxi-fel.rules
    sudo udevadm control --reload
 
 2. Put the PocketCHIP in FEL mode: turn it off and unplug USB (hold the power
@@ -24,7 +25,8 @@ You need
 
 3. Run ./flash.sh and follow it. It downloads the Debian image and the
    installer from x-chip (550 MB, checked), tests the device without writing,
-   asks before erasing, and tells you when to turn the device off and on.
+   asks before erasing, and then installs. Leave the jumper and the cable
+   connected until it says "Finished".
 
    ./flash.sh check   only tests the device
    ./flash.sh plain   leaves out the launcher fix and the startup extras

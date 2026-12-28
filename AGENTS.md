@@ -69,6 +69,12 @@ There is no test suite. Checks that exist:
   pastes overrun it, so use SSH for those.
 - **USB IDs:** FEL is `1f3a:efe8`. The installer Linux uses the same ID, but its product name is
   `CHIP-installer`. U-Boot's own gadget is `1f3a:1010`.
+- **`device.sh` loads over fastboot:** a FEL script starts `fastboot usb 0`, `scripts/fb.py` sends the files, `continue`
+  runs the script at 45e00000. U-Boot takes commands of 64 characters at most, so longer ones go into a script. Uploads
+  must stay outside the fastboot buffer (42000000-44000000). Measured 2026-12-28: `probe` 36 s; boot blocks written and
+  the installer started 35 s.
+- **Installer Linux back to FEL without touching the device** (jumper in place): `device.sh restart`, 18 s. It starts the
+  watchdog, because the installer has no `reboot`, `poweroff` or sysrq. `release/flash.sh` does this by itself.
 - **FEL allows one U-Boot upload per entry.** A second one re-runs the SPL and resets the board.
 - **The installer Linux has no `reboot`.** From its serial shell: `echo 3 > /proc/sys/kernel/panic; exit`.
 - The probe DTB makes every partition read-only, so `probe` is safe for examining a broken filesystem.
