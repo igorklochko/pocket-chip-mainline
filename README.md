@@ -120,6 +120,23 @@ rules, enable `nftables` again.
 scattered pieces. Copy the folder to the device and run `install.sh` as root (`install.sh undo` reverts). The
 launcher starts about 6 s sooner, but Wi-Fi connects about 11 s later.
 
+### Headless: a CHIP without a PocketCHIP
+
+At every start the boot script asks the ID chip on the 1-Wire bus which board this is, up to five times. With a
+PocketCHIP the desktop starts. With a CHIP alone, or another add-on board, it uses the plain CHIP device tree and
+starts without the desktop and without the PocketCHIP's battery warnings and shutdown at 0%.
+
+Log in over SSH, the serial adapter, or the micro-USB port: with a data cable the PC sees a serial port, for example
+`picocom /dev/ttyACM0` (press Enter). Set up Wi-Fi there with `nmtui`. The user is `chip`, the first password `chip`: change it.
+
+To choose by hand, write `model=chip` or `model=pocketchip` to `/boot/model.txt`, or use `setenv model chip; boot` at
+the U-Boot prompt for one start.
+
+Tested on 2026-12-28 on a CHIP taken out of its PocketCHIP, powered over USB without a battery: it chose this mode by
+itself, with Wi-Fi, SSH and Bluetooth. The USB login was tested with the CHIP back in the PocketCHIP and this mode chosen
+by hand. If the port does not react right after the start, wait a few seconds and connect again. The VGA and HDMI boards
+have no picture with the 7.4 kernel.
+
 ## What was changed
 
 ### Linux
@@ -130,6 +147,7 @@ launcher starts about 6 s sooner, but Wi-Fi connects about 11 s later.
 | 0002 touch properties | Removes properties that the touch driver ignores |
 | 0003 NAND timing | Uses the chip's timing mode 1 instead of the slowest mode 0 |
 | 0004 Bluetooth reset | Adds the chip's reset line (PB4). Without it the chip kept its old speed over a restart and never answered |
+| 0005 CHIP with NAND | Device tree for a CHIP without a PocketCHIP |
 
 `linux/pocketchip.config` is applied on top of `sunxi_defconfig`. Besides the hardware it enables what the
 desktop needs, notably `SYSVIPC` (fast X drawing, sound mixing), and modules for common USB accessories, exFAT
@@ -150,6 +168,7 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0010 fastboot time limit | Without a PC, fastboot waited until the battery was empty |
 | 0011 NAND detection | Takes the error correction from the detected chip: the value for Hynix does not fit on Toshiba |
 | 0012 NAND partitions | Passes U-Boot's partitions to the kernel, so that both always use the same layout |
+| 0013 1-Wire search | Searches again when the first search missed the board's ID chip, needed for the choice at boot |
 
 ### System
 

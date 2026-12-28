@@ -12,7 +12,8 @@ mkdir "$W/up"; cp "$TOP/scripts/kernel-remote.sh" "$W/up/"
 if [ -z "${2:-}" ]; then
   K=$(cat "$OUT/kernel.release")
   [ "$OUT/overlay.tar.gz" -nt "$OUT/zImage" ] || die "out/overlay.tar.gz is older than the kernel: run scripts/build-images.sh"
-  mkdir "$W/ov"; tar -C "$W/ov" -xzf "$OUT/overlay.tar.gz" boot "usr/lib/modules/$K" etc/flash-kernel
+  mkdir "$W/ov"; tar -C "$W/ov" -xzf "$OUT/overlay.tar.gz" boot "usr/lib/modules/$K" etc/flash-kernel \
+    usr/local/sbin/pocketchip-usb-serial usr/lib/systemd
   (cd "$W/ov"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$W/up/sums"
   echo "$K" > "$W/up/release"; tar -C "$W/ov" --owner=0 --group=0 -czf "$W/up/new.tar.gz" .
 fi

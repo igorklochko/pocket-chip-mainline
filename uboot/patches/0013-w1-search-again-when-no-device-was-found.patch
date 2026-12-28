@@ -1,0 +1,65 @@
+From a31a1261b98d7efa327ede4a9ea73c096b3cc796 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Mon, 28 Dec 2026 17:17:54 +0100
+Subject: [PATCH] w1: search again when no device was found
+
+The bus is searched once, when it is probed. If that search misses the
+device, "w1 read" fails until the next reset, however often it is repeated.
+Search again on access while no device is known.
+
+Also give up after ten searches that fail half way: a disturbed line
+without a device could otherwise keep the loop running forever.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/w1/w1-uclass.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/w1/w1-uclass.c b/drivers/w1/w1-uclass.c
+index 9637ed24..aa49ea18 100644
+--- a/drivers/w1/w1-uclass.c
++++ b/drivers/w1/w1-uclass.c
+@@ -26,6 +26,9 @@
+ #define W1_SKIP_ROM	0xcc
+ #define W1_SEARCH	0xf0
+ 
++/* Searches that fail half way before the bus counts as empty */
++#define W1_SEARCH_TRIES	10
++
+ struct w1_bus {
+ 	u64	search_id;
+ };
+@@ -103,6 +106,7 @@ static int w1_enumerate(struct udevice *bus)
+ 	bool last_device = false;
+ 	int search_bit, desc_bit = 64;
+ 	int last_zero = -1;
++	int tries = W1_SEARCH_TRIES;
+ 	u8 triplet_ret = 0;
+ 	int i;
+ 
+@@ -168,6 +172,12 @@ static int w1_enumerate(struct udevice *bus)
+ 
+ 			/* attempt to register as w1 device */
+ 			w1_register_new_device(rn, bus);
++		} else if (!--tries) {
++			debug("%s: Search failed\n", __func__);
++			break;
++		} else {
++			/* repeat this search, not the one after it */
++			rn = last_rn;
+ 		}
+ 	}
+ 
+@@ -188,6 +198,9 @@ int w1_get_bus(int busnum, struct udevice **busp)
+ 				      busnum, ret, errno_str(ret));
+ 				return ret;
+ 			}
++			/* The search at probe time may have missed the device */
++			if (!device_has_children(dev))
++				w1_enumerate(dev);
+ 			*busp = dev;
+ 			return 0;
+ 		}
+-- 
+2.98.0
+

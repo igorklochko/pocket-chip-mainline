@@ -1,0 +1,11 @@
+[Unit]
+Description=Login over the micro-USB port
+ConditionKernelCommandLine=pocketchip.headless
+Before=serial-getty@ttyGS0.service
+Wants=serial-getty@ttyGS0.service
+After=sys-kernel-config.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/pocketchip-usb-serial

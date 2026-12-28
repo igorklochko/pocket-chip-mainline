@@ -1,0 +1,51 @@
+From 89ac960bdaf46c8035ed1152ebcc845692bf3af0 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Mon, 28 Dec 2026 17:17:54 +0100
+Subject: [PATCH] ARM: dts: sun5i: add the CHIP with its raw NAND
+
+sun5i-r8-chip.dts does not describe the NAND. Add a variant that does, to
+start a CHIP from NAND without the PocketCHIP's LCD and keyboard.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ arch/arm/boot/dts/allwinner/Makefile               | 2 ++
+ arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dts | 7 +++++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dts
+
+diff --git a/arch/arm/boot/dts/allwinner/Makefile b/arch/arm/boot/dts/allwinner/Makefile
+index c1be9114a..ceebcaa11 100644
+--- a/arch/arm/boot/dts/allwinner/Makefile
++++ b/arch/arm/boot/dts/allwinner/Makefile
+@@ -67,6 +67,7 @@ dtb-$(CONFIG_MACH_SUN5I) += \
+ 	sun5i-gr8-chip-pro.dtb \
+ 	sun5i-gr8-evb.dtb \
+ 	sun5i-r8-chip.dtb \
++	sun5i-r8-chip-nand.dtb \
+ 	sun5i-r8-pocketchip.dtb
+ dtb-$(CONFIG_MACH_SUN5I) += \
+ 	sun5i-a10s-auxtek-t003.dtb \
+@@ -89,6 +90,7 @@ dtb-$(CONFIG_MACH_SUN5I) += \
+ 	sun5i-gr8-chip-pro.dtb \
+ 	sun5i-gr8-evb.dtb \
+ 	sun5i-r8-chip.dtb \
++	sun5i-r8-chip-nand.dtb \
+ 	sun5i-r8-pocketchip.dtb
+ dtb-$(CONFIG_MACH_SUN6I) += \
+ 	sun6i-a31-app4-evb1.dtb \
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dts
+new file mode 100644
+index 000000000..a9dc60a02
+--- /dev/null
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip-nand.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * NextThing CHIP with its raw MLC NAND, without a PocketCHIP around it.
++ */
++
++#include "sun5i-r8-chip.dts"
++#include "sun5i-r8-chip-nand.dtsi"
+-- 
+2.98.0
+

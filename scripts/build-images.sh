@@ -29,14 +29,24 @@ for p in $(fdtget -l "$OUT/probe.dtb" $N/partitions); do fdtput -t x "$OUT/probe
 # --- rootfs overlay, unpacked over the x-chip Debian 13 userland ---
 O=$W/ov; mkdir -p "$O/boot/dtbs/$KVER" "$O/usr/lib/modules" "$O/usr/lib/firmware/rtw88" "$O/etc/flash-kernel/bootscript"
 cp "$OUT/zImage" "$O/boot/vmlinuz-$KVER"; cp "$OUT/kernel.config" "$O/boot/config-$KVER"
-cp "$OUT/sun5i-r8-pocketchip.dtb" "$O/boot/dtbs/$KVER/"
+cp "$OUT"/sun5i-r8-{pocketchip,chip-nand}.dtb "$O/boot/dtbs/$KVER/"
 cp -a "$C/modroot/lib/modules/$KVER" "$O/usr/lib/modules/"
 cp "$C/dl/rtw8723b_fw.bin" "$O/usr/lib/firmware/rtw88/"
 install -Dm644 "$TOP/rootfs/no-limit-timeout.conf" "$O/etc/systemd/system/no-limit.service.d/timeout.conf"
 install -Dm755 "$TOP/rootfs/pocketchip-fastboot" "$O/usr/local/sbin/pocketchip-fastboot"
 install -Dm644 "$TOP/rootfs/sshd-keygen.conf" "$O/etc/systemd/system/sshd-keygen.service.d/always.conf"
+# start without the desktop on a CHIP that is not in a PocketCHIP, see rootfs/boot.cmd
+install -Dm755 "$TOP/rootfs/headless/pocketchip-usb-serial" "$O/usr/local/sbin/pocketchip-usb-serial"
+Y=$O/usr/lib/systemd/system
+install -Dm644 "$TOP/rootfs/headless/pocketchip-usb-serial.service" "$Y/pocketchip-usb-serial.service"
+install -Dm644 "$TOP/rootfs/headless/usb-serial.conf" "$Y/multi-user.target.d/pocketchip-usb-serial.conf"
+for u in pocketchip-.timer pocketchip-preload.service; do
+  install -Dm644 "$TOP/rootfs/headless/not-headless.conf" "$Y/$u.d/not-headless.conf"
+done
 # flash-kernel regenerates boot.scr from this template, so ours must be the template
 tar -xOzf "$C/dl/pocketchip-rootfs.tar.gz" ./etc/flash-kernel/bootscript/bootscr.chip > "$W/fallback.cmd"
+[ "$(grep -c '^setenv bootargs ' "$W/fallback.cmd")" = 1 ] || die "x-chip's boot script has changed"
+sed -i '/^setenv bootargs /a setenv bootargs "${bootargs} ${headless}"' "$W/fallback.cmd"
 { sed "s/@@MAINLINE_KVER@@/$KVER/g" "$TOP/rootfs/boot.cmd"; cat "$W/fallback.cmd"; } > "$O/etc/flash-kernel/bootscript/bootscr.chip"
 sed "s/@@KERNEL_VERSION@@/$FALLBACK_KVER/g" "$O/etc/flash-kernel/bootscript/bootscr.chip" > "$W/boot.cmd"
 mkimage -A arm -O linux -T script -C none -n pocketchip -d "$W/boot.cmd" "$O/boot/boot.scr" >/dev/null

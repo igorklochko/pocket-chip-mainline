@@ -7,7 +7,8 @@ BOOT=${BOOT_ID:-$(cat /proc/sys/kernel/random/boot_id)}; RUN=${RUNNING:-$(uname 
 die() { echo "ERROR: $*" >&2; exit 1; }
 # state file: "<active|undone> <release> <boot id at install>"
 state= rel= id=; [ ! -f "$ST" ] || read -r state rel id < "$ST"
-items() { echo "usr/lib/modules/$1 boot/dtbs/$1/sun5i-r8-pocketchip.dtb boot/config-$1 etc/flash-kernel/bootscript/bootscr.chip boot/vmlinuz-$1 boot/boot.scr"; }
+Y=usr/lib/systemd/system
+items() { echo "usr/local/sbin/pocketchip-usb-serial $Y/pocketchip-usb-serial.service $Y/multi-user.target.d/pocketchip-usb-serial.conf $Y/pocketchip-.timer.d/not-headless.conf $Y/pocketchip-preload.service.d/not-headless.conf usr/lib/modules/$1 boot/dtbs/$1/sun5i-r8-chip-nand.dtb boot/dtbs/$1/sun5i-r8-pocketchip.dtb boot/config-$1 etc/flash-kernel/bootscript/bootscr.chip boot/vmlinuz-$1 boot/boot.scr"; }
 put() { # put <new> <path>: files are replaced in one step, so the path never goes missing
   if [ -d "$2" ]; then rm -rf "$2.gone"; mv "$2" "$2.gone"; mv "$1" "$2"; rm -rf "$2.gone"
   else mkdir -p "$(dirname "$2")"; mv -T "$1" "$2"; fi

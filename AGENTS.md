@@ -51,6 +51,11 @@ There is no test suite. Checks that exist:
   Replace both together.
 - **Boot script:** `rootfs/boot.cmd` becomes the `flash-kernel` template *and* `/boot/boot.scr`. Change the
   source, not the generated file.
+- **Headless:** `rootfs/boot.cmd` chooses the device tree and, without a PocketCHIP, passes `pocketchip.headless`.
+  The files in `rootfs/headless/` act on that word. A new desktop-only unit needs `not-headless.conf` too, unless its
+  name matches `pocketchip-*.timer`. Files added there also belong in `items` of `scripts/kernel-remote.sh`.
+- **`w1 read` in U-Boot can miss the ID chip.** U-Boot searches the bus only once by itself, so a repeated read needs
+  U-Boot patch 0013. In Linux about 5% of the ID reads fail with an I/O error; nothing there depends on them.
 
 ## Installing a kernel on a running device
 
@@ -58,7 +63,7 @@ There is no test suite. Checks that exist:
     scripts/update-kernel.sh chip@ADDRESS undo
 
 - It installs the kernel, config, DTB, modules and boot script from `out/overlay.tar.gz`, after checking the copies
-  on the device. It does not install the firmware or systemd settings from the overlay.
+  on the device. It installs the headless files, but not the firmware or the other systemd settings from the overlay.
 - The previous files stay next to the new ones as `.prev`. `/boot/kernel-update.state` records the update. The
   backup is replaced only once the updated kernel has been started.
 - Restart with the serial console recorded. If the kernel does not start, use `setenv oldkernel 1; boot` at the
