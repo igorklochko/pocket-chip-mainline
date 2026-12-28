@@ -76,10 +76,11 @@ probe)
   echo "$g" > "$REC/ok"; grep -iE 'nand|bad (block|eraseblock)|ubi|error' "$REC/report.txt" | head -40
   rsh sh -s < "$TOP/scripts/diag-remote.sh" > "$REC/diag.txt" 2>&1 || echo "warning: diagnostics incomplete"
   echo "probe complete, nothing was written. Record: $REC" ;;
-restart)  # the installer has no reboot command, its watchdog resets the board after 16 s
+restart)  # The installer has no reboot command: perl makes the system call reboot(RB_AUTOBOOT). Not through
+  # /dev/watchdog: Linux switches that on only once, and the chip sometimes ignores it.
   grep -qs '^CHIP-installer' /sys/bus/usb/devices/*/product || die "the installer is not running"
   timeout 15 ssh -i "$KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 root@$IP \
-    'sync; echo 1 > /dev/watchdog' || die "the installer does not answer"
+    'sync; (sleep 1; perl -e "syscall(88, 0xfee1dead, 672274793, 0x1234567, 0)") >/dev/null 2>&1 </dev/null &' || die "the installer does not answer"
   for _ in $(seq 40); do
     sleep 1
     if grep -qs efe8 /sys/bus/usb/devices/*/idProduct && ! grep -qs '^CHIP-installer' /sys/bus/usb/devices/*/product; then

@@ -199,7 +199,7 @@ FEL mode is in ROM, so a bad flash can always be repaired over USB.
 | `not honoured: CONFIG_...` | The kernel or U-Boot version was changed and an option no longer exists |
 | New patches have no effect | `make setup` applies them only to fresh sources, see `AGENTS.md` |
 | Starts to a `=>` prompt | U-Boot could not load a kernel. Run `ubi part rootfs`, `ubifsmount ubi0:rootfs`, `ubifsls /boot` and read the errors |
-| The new kernel does not start | At the `=>` prompt: `setenv oldkernel 1; boot` starts x-chip's 6.12 kernel (untested here) |
+| The new kernel does not start | At the `=>` prompt: `setenv oldkernel 1; boot` starts x-chip's 6.12 kernel (tested; it crashed once in three runs) |
 
 **Only U-Boot is broken or changed:** enter FEL mode and run `CONFIRM_NAND_WRITE=YES scripts/device.sh flash-uboot`.
 It keeps your files. Wait for `done, both copies were read back`.

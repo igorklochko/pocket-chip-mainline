@@ -62,7 +62,7 @@ There is no test suite. Checks that exist:
 - The previous files stay next to the new ones as `.prev`. `/boot/kernel-update.state` records the update. The
   backup is replaced only once the updated kernel has been started.
 - Restart with the serial console recorded. If the kernel does not start, use `setenv oldkernel 1; boot` at the
-  U-Boot prompt to reach x-chip's kernel (untested), then `undo`. Otherwise use FEL and the installer Linux.
+  U-Boot prompt to reach x-chip's kernel, then `undo`. Otherwise use FEL and the installer Linux.
 - Tested on the device on 2026-12-27 with a rebuild of the same version: install, restart, undo, restart. A move to
   another kernel release was only tested on a simulated system.
 - `scripts/kernel-remote.sh` is the device half. `ROOT=<dir>` runs it on a copy, for tests.
@@ -77,9 +77,10 @@ There is no test suite. Checks that exist:
   runs the script at 45e00000. U-Boot takes commands of 64 characters at most, so longer ones go into a script. Uploads
   must stay outside the fastboot buffer (42000000-44000000). Measured 2026-12-28: `probe` 36 s; boot blocks written and
   the installer started 35 s.
-- **Installer Linux back to FEL without touching the device** (jumper in place): `device.sh restart`, 18 s. It starts the
-  watchdog, because the installer has no `reboot`, `poweroff` or sysrq. From its serial shell, if SSH fails:
-  `echo 3 > /proc/sys/kernel/panic; exit`. `release/flash.sh` does this by itself.
+- **Installer Linux back to FEL without touching the device** (jumper in place): `device.sh restart`, 4 s. The installer
+  has no `reboot`, `poweroff` or sysrq, so perl makes the system call. Starting the watchdog through `/dev/watchdog`
+  was not reliable: on 2026-12-28 it did not fire once, because Linux enables it only once.
+  `release/flash.sh` restarts it by itself. From its serial shell, if SSH fails: `echo 3 > /proc/sys/kernel/panic; exit`.
 - **FEL allows one U-Boot upload per entry.** A second one re-runs the SPL and resets the board.
 - The probe DTB makes every partition read-only, so `probe` is safe for examining a broken filesystem.
 - After a restart, wait about 50 s for Wi-Fi and 80 s for the launcher before deciding something is missing.
@@ -165,6 +166,10 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Open work
 
+- x-chip's fallback kernel (6.12.107) starts with U-Boot's partitions and passes the health check. One of three runs on
+  2026-12-28 crashed after 94 s in `sun4i_timer_sched_read`: register r3 lacked the upper half that the instruction
+  before had just loaded. Not reproduced in 1800 clock changes and a 7 minute run; cause unknown. A serial BREAK
+  followed by `b` restarts the board from such a crash.
 - Toshiba 4 GB chip: needs an owner. First `flash.sh check`, then a boot from RAM, and only then writing.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,

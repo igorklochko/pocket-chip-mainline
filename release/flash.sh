@@ -27,7 +27,7 @@ fel() { # wait for FEL mode, not for the installer, which has the same USB ID
 }
 wait_fel() {
   if ! fel && grep -qs '^CHIP-installer' /sys/bus/usb/devices/*/product; then
-    echo "== restarting the PocketCHIP into FEL mode, about 20 seconds"
+    echo "== restarting the PocketCHIP into FEL mode"
     scripts/device.sh restart || echo "It did not restart by itself."
   fi
   if ! fel; then
