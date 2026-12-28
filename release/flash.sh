@@ -44,7 +44,7 @@ scripts/device.sh probe || die "check failed. Nothing was written to the PocketC
 cat <<'T'
 
 This PocketCHIP is supported. The next step ERASES EVERYTHING on it, including
-your files, and takes about 7 minutes. Connect its charger or check the battery.
+your files, and takes about 7 minutes. Its battery should be half full.
 T
 read -r -p "Type ERASE to continue: " a; [ "$a" = ERASE ] || die "stopped, nothing was written"
 wait_fel "Turn the PocketCHIP off (hold the power button for 10 seconds) and on again, with FEL still connected to GND."

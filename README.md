@@ -7,9 +7,9 @@ from upstream and carries a small patch set instead of porting the vendor's kern
 | Part | Version |
 |---|---|
 | Linux | 7.4 + 4 patches (`linux/patches`) |
-| U-Boot | v2026.10 + 7 patches (`uboot/patches`) |
+| U-Boot | v2026.10 + 10 patches (`uboot/patches`) |
 | Userland | Debian 13 armhf, prebuilt by x-chip (pinned in `versions.env`) |
-| First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never booted |
+| First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never started from NAND |
 
 Target: PocketCHIP (v73 keyboard) with the Hynix H27UCG8T2ETR-BC 8 GB MLC NAND. Other NAND chips are not
 supported. It has started from NAND without USB or a jumper since December 2026.
@@ -21,11 +21,24 @@ supported. It has started from NAND without USB or a jumper since December 2026.
 | Start from NAND, display, keyboard and touch drivers | Touch accuracy, every key |
 | Wi-Fi, Bluetooth controller, also after a restart | Bluetooth pairing |
 | Two programs opening the sound output at once | How it sounds |
+| Fastboot, with a time limit that saves the battery | Installing from other systems than x86-64 Linux |
 | Battery readings, clean power-off | Long-term wear, repeated power cuts |
 
-### Known issue
+### Known issues
 
 - **A long press on the power button cuts the power** without a clean shutdown. Use `sudo poweroff`.
+- **An empty battery looks like a broken system:** it stops early in U-Boot, or the screen stays dark. Charge it for half
+  an hour before you look further.
+
+## Install the ready-made package
+
+For owners who only want to use it: download the newest archive from
+https://github.com/igorklochko/pocket-chip-mainline/releases, unpack it and follow `README.txt`. It needs an x86-64
+Linux PC, a data cable and a jumper wire, but no compiler and no Android tools. `./flash.sh` checks the PocketCHIP
+without writing, asks before it **erases everything**, and installs. It includes the launcher fix and the startup
+extras below; `./flash.sh plain` leaves them out.
+
+To make such a package: `scripts/build-release.sh VERSION`, in a clean clone, see the top of the script.
 
 ## Build
 
@@ -66,16 +79,34 @@ throwaway key from `assets/` in https://github.com/nextthingco/x-chip-tools (`ch
 **Recovery.** FEL mode is in the chip's ROM, so a bad flash can be repaired over USB. To return to the vendor
 system, use `CHIP-tools` with `stable-pocketchip-b126.zip`.
 
+### Fastboot
+
+U-Boot answers to `fastboot` over the micro-USB port. To start it, run `sudo pocketchip-fastboot` on the PocketCHIP
+(restarts into fastboot once) or `fastboot usb 0` at the U-Boot prompt. It also starts when nothing can boot.
+Connect the PC within 5 minutes. Without a PC (a charger does not count) fastboot then ends, to save the battery:
+after `pocketchip-fastboot` the normal start follows, and if nothing can boot the PocketCHIP turns off.
+
+| Command on the PC | Effect |
+|---|---|
+| `scripts/fastboot.sh info` | shows what answers |
+| `scripts/fastboot.sh boot [ZIMAGE DTB]` | starts a kernel from RAM, writes nothing |
+| `CONFIRM_NAND_WRITE=YES scripts/fastboot.sh flash-uboot` | replaces both U-Boot copies, checks the first before it touches the second |
+| `scripts/fastboot.sh continue` | goes on with the normal start |
+
+`scripts/fastboot.sh` needs the `fastboot` program (package `android-tools` or `fastboot`); installing does not.
+Only `uboot` can be flashed. The root filesystem is UBI on SLC-mode flash, which standard fastboot would damage.
+
 ### Launcher
 
-`flash` does not install the patched launcher. Copy `launcher/` to the device, run `install.sh` as root and
-restart the launcher. `install.sh undo` reverts it. Packaged programs are not modified: the new ones go to
-`/usr/local`, which takes precedence.
+`device.sh flash` installs the patched launcher, the faster startup and `preload/` only with `EXTRAS=1` in the
+environment. On an installed system, copy `launcher/` to the device, run `install.sh` as root and restart the
+launcher. `install.sh undo` reverts it. Packaged programs are not modified: the new ones go to `/usr/local`, which
+takes precedence.
 
 ### Faster startup
 
-Also not part of `flash`: copy `rootfs/fast-start.sh` to the device and run it as root (`fast-start.sh undo`
-reverts), then restart. The desktop no longer waits for the network, and four idle services are off:
+On an installed system, copy `rootfs/fast-start.sh` to the device and run it as root (`fast-start.sh undo` reverts),
+then restart. The desktop no longer waits for the network, and four idle services are off:
 systemd-networkd, `networking`, nftables and e2scrub. NetworkManager still handles Wi-Fi. If you add firewall
 rules, enable `nftables` again.
 
@@ -110,13 +141,14 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0007 ECC status | Read errors were checked too late, so one flipped bit in an empty page stopped the boot |
 | 0008 fastboot | Starts fastboot on request, and flashes U-Boot with our own checked steps |
 | 0009 restart | `reset` hung: the watchdog must be enabled repeatedly on this chip |
-| 0010 fastboot time limit | without a PC, fastboot waited until the battery was empty |
+| 0010 fastboot time limit | Without a PC, fastboot waited until the battery was empty |
 
 ### System
 
 - The kernel is loaded from `/boot` on the root filesystem. If that fails, U-Boot starts x-chip's 6.12 kernel.
   To choose it by hand, at the U-Boot prompt: `setenv oldkernel 1; boot`.
 - `rootflags=bulk_read` speeds up sequential reads.
+- `sudo pocketchip-fastboot` restarts into fastboot once; `cancel` takes the request back.
 - Two systemd drop-ins keep an I2C fault from hanging the boot, and recreate missing SSH host keys.
 - The launcher checks Wi-Fi on its own thread instead of freezing the interface. The battery script reads the
   kernel's values every 10 s instead of starting dozens of programs every 2 s, and no longer writes to NAND.
@@ -128,6 +160,7 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | NAND read speed | 1.3-1.5 MB/s | 4.5-5 MB/s |
 | systemd starts after | 11.3 s | 6.7 s |
 | Launcher blocked | 34 % of the time, up to 9.2 s | 0 % in 40 s |
+| Upload for an installation (48 MB) | about 3.5 min (calculated) | 3.5 s |
 | CPU busy when idle | about 18 % | about 13 % |
 | Launcher starts after (`fast-start.sh`, one start each) | 83 s | 77 s |
 | Launcher starts after (`preload/`, four starts each) | 77 s | 71 s |
@@ -153,33 +186,12 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 | `rootfs/` | boot script, systemd drop-ins, faster-startup script |
 | `launcher/` | launcher patch, prebuilt binary, battery script, installer, pinned build packages |
 | `preload/` | startup preloader: source, prebuilt binary, page list, installer |
-| `scripts/` | setup, build and device scripts |
+| `scripts/` | setup, build and device scripts, `fb.py` (fastboot client) |
+| `release/` | installer and guide for the package |
 | `REPRODUCE.md` | step-by-step build and flash guide |
 | `.cache/`, `out/`, `probe/` | sources, results, device backups and logs; not in git |
 
 `AGENTS.md` has the working rules and pitfalls for anyone, or any coding agent, changing this project.
-
-## Fastboot
-
-U-Boot answers to `fastboot` over the micro-USB port. To start it, run `sudo pocketchip-fastboot` on the PocketCHIP
-(restarts into fastboot once) or `fastboot usb 0` at the U-Boot prompt. It also starts when nothing can boot.
-Connect the PC within 5 minutes. Without a PC (a charger does not count) fastboot then ends, to save the battery:
-after `pocketchip-fastboot` the normal start follows, and if nothing can boot the PocketCHIP turns off.
-
-| Command on the PC | Effect |
-|---|---|
-| `scripts/fastboot.sh info` | shows what answers |
-| `scripts/fastboot.sh boot [ZIMAGE DTB]` | starts a kernel from RAM, writes nothing |
-| `CONFIRM_NAND_WRITE=YES scripts/fastboot.sh flash-uboot` | replaces both U-Boot copies, checks the first before it touches the second |
-| `scripts/fastboot.sh continue` | goes on with the normal start |
-
-Only `uboot` can be flashed. The root filesystem is UBI on SLC-mode flash, which fastboot cannot write.
-
-## Package for other owners
-
-`scripts/build-release.sh VERSION` makes a tarball with an installer (`flash.sh`) and a guide (`release/README.txt`).
-The user needs no compiler: only an x86-64 Linux PC. The Debian image and the x-chip installer are downloaded from
-x-chip and checked against `versions.env`. Build it in a clean clone, see the top of the script.
 
 ## License
 

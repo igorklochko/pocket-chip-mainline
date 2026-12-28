@@ -13,6 +13,8 @@ Read `README.md` first for the purpose, layout and list of changes. This file ho
 - `../vmdump` and `../chip-code` are the read-only vendor dump. Do not modify them.
 - Do not commit `probe/` (device backups and logs) or `assets/installer_key`.
 - Test a new U-Boot from RAM over FEL before writing it to NAND.
+- **Do not leave the device waiting** in fastboot, at the U-Boot prompt or in the installer Linux: only fastboot without a
+  PC has a time limit. Anything else runs until the battery is empty.
 
 ## Commands
 
@@ -74,9 +76,9 @@ There is no test suite. Checks that exist:
   must stay outside the fastboot buffer (42000000-44000000). Measured 2026-12-28: `probe` 36 s; boot blocks written and
   the installer started 35 s.
 - **Installer Linux back to FEL without touching the device** (jumper in place): `device.sh restart`, 18 s. It starts the
-  watchdog, because the installer has no `reboot`, `poweroff` or sysrq. `release/flash.sh` does this by itself.
+  watchdog, because the installer has no `reboot`, `poweroff` or sysrq. From its serial shell, if SSH fails:
+  `echo 3 > /proc/sys/kernel/panic; exit`. `release/flash.sh` does this by itself.
 - **FEL allows one U-Boot upload per entry.** A second one re-runs the SPL and resets the board.
-- **The installer Linux has no `reboot`.** From its serial shell: `echo 3 > /proc/sys/kernel/panic; exit`.
 - The probe DTB makes every partition read-only, so `probe` is safe for examining a broken filesystem.
 - After a restart, wait about 50 s for Wi-Fi and 80 s for the launcher before deciding something is missing.
 - `bluetoothctl` hangs when there is no controller. Look at `/sys/class/bluetooth` first.
@@ -161,6 +163,8 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Open work
 
+- Root filesystem over fastboot. U-Boot's `ubi write.part` could write a UBIFS image in 32 MB pieces, but U-Boot has only
+  read this UBI so far. NAND writing (about 3 MB/s with reading back) is probably the limit, so measure that first.
 - Hynix read-retry in U-Boot.
 - Booting the v2026.10 SPL (`SPL=mainline`). An older report says SPL NAND reads without DMA fail on this SoC,
   and v2026.10 has no DMA path there.
@@ -168,6 +172,7 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 - v72 keyboards: three keys differ (`dip-pocket-v72.dts` in the vendor dump).
 
 ## Package for other owners
+- Test `flash.sh` from the unpacked archive on a device before publishing: it erases everything, so ask first.
 - `scripts/build-release.sh` packs `git archive HEAD` plus built files. Commit first, or changes are left out.
 - Build it from sources, never from a used device: that holds Wi-Fi passwords and SSH host keys. The script refuses a
   kernel that names the build PC (`KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=localhost`).
