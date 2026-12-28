@@ -4,6 +4,11 @@ Runs a Next Thing Co. PocketCHIP on current Linux and U-Boot, with Debian 13 in 
 The vendor is gone and its last software was Linux 4.4, U-Boot 2016.01 and Debian 8. This project starts
 from upstream and carries a small patch set instead of porting the vendor's kernel forward.
 
+**Based on x-chip.** The Debian 13 system and the installer system come from x-chip, the project that revived the Next
+Thing software: [x-chip-os](https://github.com/nextthingco/x-chip-os) and
+[x-chip-tools](https://github.com/nextthingco/x-chip-tools). This project replaces the kernel and the boot loader, keeps
+x-chip's 6.12 kernel as the fallback, and adds fixes on top. It is not made or supported by x-chip.
+
 | Part | Version |
 |---|---|
 | Linux | 7.4 + 4 patches (`linux/patches`) |
@@ -206,6 +211,9 @@ MIT, see `LICENSE`, except for the parts that build on other projects:
 | `linux/patches/` | as the Linux files they change: GPL-2.0, some device trees GPL-2.0+ or MIT |
 | `uboot/patches/` | as the U-Boot files they change: mostly GPL-2.0+. 0001 is by Chris Morgan, 0005 comes from x-chip |
 | `launcher/pocket-home`, `launcher/0001-*.patch` | GPL-3.0-or-later, as pocket-home. Source: the commit in `launcher/SOURCE_COMMIT` of https://github.com/nextthingco/PocketCHIP-pocket-home plus the patch; `make launcher` builds it |
+
+The "-complete" release package also contains x-chip's Debian image and installer. Their packages keep their own
+licenses; `licenses/x-chip/` in it lists each one with its source.
 
 Everything that `make setup` downloads, and the vendor's first-stage loader, keeps its own license and is not part
 of this repository.

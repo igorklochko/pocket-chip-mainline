@@ -179,7 +179,8 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Package for other owners
 - Test `flash.sh` from the unpacked archive on a device before publishing: it erases everything, so ask first.
-- `scripts/build-release.sh` packs `git archive HEAD` plus built files. Commit first, or changes are left out.
+- `scripts/build-release.sh` packs `git archive HEAD` plus built files. Commit first, or changes are left out. It also builds a
+  "-complete" package with x-chip's Debian image and installer; `scripts/package-sources.py` adds their source list.
 - Build it from sources, never from a used device: that holds Wi-Fi passwords and SSH host keys. The script refuses a
   kernel that names the build PC (`KBUILD_BUILD_USER=build KBUILD_BUILD_HOST=localhost`).
 - `EXTRAS=1 device.sh flash` applies launcher fix, fast-start and preload offline, in a chroot

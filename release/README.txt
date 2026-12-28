@@ -6,10 +6,16 @@ this first. It also recognises the Toshiba 4 GB chip, but only tests it and does
 not install, because nobody has tried that yet. Other chips are refused.
 Unofficial, no warranty.
 
+The Debian 13 system and the installer are built by x-chip, the project that
+revived the Next Thing software: https://github.com/nextthingco/x-chip-os and
+x-chip-tools. This package adds a current kernel, boot loader and fixes. It is
+not made or supported by x-chip.
+
 INSTALLING ERASES EVERYTHING ON THE POCKETCHIP. Copy your files off first.
 
 You need
-  - an x86-64 Linux PC with curl, ssh, python3 and 700 MB of free space
+  - an x86-64 Linux PC with ssh, python3 and 1.3 GB of free space; also curl
+    and internet, unless this is the "-complete" package
   - a micro-USB data cable and a jumper wire
   - a charged battery, and about 15 minutes
 
@@ -26,7 +32,8 @@ You need
    The screen stays black.
 
 3. Run ./flash.sh and follow it. It downloads the Debian image and the
-   installer from x-chip (550 MB, checked), tests the device without writing,
+   installer from x-chip (550 MB, checked; the "-complete" package already
+   contains them), tests the device without writing,
    asks before erasing, and then installs. Leave the jumper and the cable
    connected until it says "Finished".
 
@@ -44,7 +51,8 @@ again: FEL is in ROM and always works. More help: REPRODUCE.md.
 Known limits
   - A long press on the power button cuts the power. Use "sudo poweroff".
   - Bluetooth is occasionally missing after a restart. Restart again.
-  - Not tested: Bluetooth pairing, long-term flash wear, the fallback kernel.
+  - Not tested: Bluetooth pairing, long-term flash wear.
+  - The fallback kernel crashed once in three runs.
   - The extras can be undone, see /opt/pocketchip-setup and REPRODUCE.md.
 
 Licenses and sources
@@ -57,5 +65,8 @@ Licenses and sources
                                                        zlib, BSD-2-Clause
   pocket-home launcher/SOURCE_COMMIT + patch                      GPL-3.0+
   rtw8723b_fw.bin  Realtek, licenses/realtek-firmware.txt
+  x-chip      Debian image and installer: each package keeps its license. The
+              "-complete" package lists them with their sources in
+              licenses/x-chip/. Otherwise see x-chip's repositories.
   "make setup && make" builds everything from source, see REPRODUCE.md.
   Project: https://github.com/igorklochko/pocket-chip-mainline

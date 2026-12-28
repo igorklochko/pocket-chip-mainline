@@ -7,10 +7,11 @@ set -euo pipefail; cd "$(dirname "$0")"; . ./versions.env
 die() { echo; echo "ERROR: $*" >&2; exit 1; }
 case ${1:-} in ''|check|plain) ;; *) sed -n '2,5p' "$0"; exit 1;; esac
 [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ] || die "this needs an x86-64 Linux PC"
-for t in curl ssh python3 ping tar gzip sha256sum; do command -v $t >/dev/null || die "please install '$t'"; done
+for t in ssh python3 ping tar gzip sha256sum; do command -v $t >/dev/null || die "please install '$t'"; done
 echo "== checking this package"; sha256sum -c --quiet SHA256SUMS || die "damaged package, download it again"
 get() { # get <url> <sha256> <file>
   echo "$2  $3" | sha256sum -c --status 2>/dev/null && return
+  command -v curl >/dev/null || die "please install 'curl'"
   echo "== downloading ${1##*/}"; mkdir -p "$(dirname "$3")"
   curl -fL --retry 3 -C - -o "$3.part" "$1" || die "download failed, run this again to continue"
   echo "$2  $3.part" | sha256sum -c --status || { rm -f "$3.part"; die "${1##*/} has a wrong checksum"; }
