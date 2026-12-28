@@ -184,4 +184,7 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 - `fastboot boot` ends with `usb_read failed: No such device` although it worked: U-Boot leaves USB first.
 - Measured 2026-12-27, U-Boot from RAM: fastboot 17.9 MB/s, FEL 0.227 MB/s. U-Boot over FEL takes 4 s, then 7 s until
   fastboot answers.
+- Fastboot ends after `FASTBOOT_USB_HOST_TIMEOUT` seconds without USB frames from a PC (patch 0010). Before that a
+  PocketCHIP left in fastboot emptied its battery overnight. For a quick test: `setenv fastboot_timeout 20; fastboot usb 0`.
+- With an empty battery (3.04 V, 1 %) the console stops right after `512 MiB` in U-Boot. Charge it before looking for bugs.
 - `reset` in U-Boot did nothing before patch 0009: the sun5i watchdog must be enabled repeatedly.

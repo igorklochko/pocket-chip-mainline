@@ -1,0 +1,154 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Mon, 28 Dec 2026 06:20:18 +0100
+Subject: [PATCH] fastboot: usb: leave after a time without a USB host
+
+A battery-powered device that enters fastboot without a PC waits there until
+its battery is empty. Add CONFIG_FASTBOOT_USB_HOST_TIMEOUT, off by default,
+to end the command with an error when no host was seen for that long.
+
+The gadget drivers do not report a removed cable reliably: musb-new ignores
+suspend in U-Boot. Watch the frame number instead. It advances as long as a
+host is active, and stands still with a charger or without a cable.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ cmd/fastboot.c                  | 30 +++++++++++++++++++++++++++++-
+ drivers/fastboot/Kconfig        | 12 ++++++++++++
+ drivers/usb/gadget/f_fastboot.c | 11 +++++++++++
+ include/fastboot.h              |  8 ++++++++
+ 4 files changed, 60 insertions(+), 1 deletion(-)
+
+diff --git a/cmd/fastboot.c b/cmd/fastboot.c
+index f3929f88..b5fd08f2 100644
+--- a/cmd/fastboot.c
++++ b/cmd/fastboot.c
+@@ -8,9 +8,11 @@
+  */
+ #include <command.h>
+ #include <console.h>
++#include <env.h>
+ #include <g_dnl.h>
+ #include <fastboot.h>
+ #include <net.h>
++#include <time.h>
+ #include <usb.h>
+ #include <watchdog.h>
+ #include <linux/printk.h>
+@@ -58,6 +60,12 @@ static int do_fastboot_tcp(int argc, char *const argv[],
+ }
+ #endif
+ 
++#ifdef CONFIG_FASTBOOT_USB_HOST_TIMEOUT
++#define HOST_TIMEOUT	CONFIG_FASTBOOT_USB_HOST_TIMEOUT
++#else
++#define HOST_TIMEOUT	0
++#endif
++
+ static int do_fastboot_usb(int argc, char *const argv[],
+ 			   uintptr_t buf_addr, size_t buf_size)
+ {
+@@ -65,7 +73,8 @@ static int do_fastboot_usb(int argc, char *const argv[],
+ 	char *usb_controller;
+ 	struct udevice *udc;
+ 	char *endp;
+-	int ret;
++	int ret, frame, last_frame;
++	ulong timeout, last_host;
+ 
+ 	if (!IS_ENABLED(CONFIG_USB_FUNCTION_FASTBOOT)) {
+ 		pr_err("Fastboot USB not enabled\n");
+@@ -100,9 +109,28 @@ static int do_fastboot_usb(int argc, char *const argv[],
+ 		goto exit;
+ 	}
+ 
++	timeout = env_get_ulong("fastboot_timeout", 10, HOST_TIMEOUT);
++	last_frame = fastboot_usb_frame();
++	if (last_frame < 0)
++		timeout = 0;
++	last_host = get_timer(0);
++
+ 	while (1) {
+ 		if (g_dnl_detach())
+ 			break;
++		if (timeout) {
++			/* commands run below: look for the host first */
++			frame = fastboot_usb_frame();
++			if (frame != last_frame) {
++				last_frame = frame;
++				last_host = get_timer(0);
++			} else if (get_timer(last_host) / 1000 >= timeout) {
++				printf("\rNo USB host for %lu s, leaving fastboot.\n",
++				       timeout);
++				ret = CMD_RET_FAILURE;
++				goto exit;
++			}
++		}
+ 		if (IS_ENABLED(CONFIG_CMD_FASTBOOT_ABORT_KEYED)) {
+ 			if (tstc()) {
+ 				getchar();
+diff --git a/drivers/fastboot/Kconfig b/drivers/fastboot/Kconfig
+index 04de6841..ce747554 100644
+--- a/drivers/fastboot/Kconfig
++++ b/drivers/fastboot/Kconfig
+@@ -26,6 +26,18 @@ config USB_FUNCTION_FASTBOOT
+ 	help
+ 	  This enables the USB part of the fastboot gadget.
+ 
++config FASTBOOT_USB_HOST_TIMEOUT
++	int "Seconds without a USB host before fastboot ends"
++	depends on USB_FUNCTION_FASTBOOT
++	default 0
++	help
++	  Leave the "fastboot usb" command with an error when no USB host was
++	  seen for this many seconds, so that a battery-powered device does not
++	  wait until its battery is empty. A host is seen while its frame
++	  numbers advance: a charger, a sleeping host or an unplugged cable do
++	  not count. The environment variable "fastboot_timeout" overrides the
++	  value. 0 waits forever.
++
+ config UDP_FUNCTION_FASTBOOT
+ 	depends on NET_LEGACY
+ 	select FASTBOOT
+diff --git a/drivers/usb/gadget/f_fastboot.c b/drivers/usb/gadget/f_fastboot.c
+index 8df0e3f3..0b2d9413 100644
+--- a/drivers/usb/gadget/f_fastboot.c
++++ b/drivers/usb/gadget/f_fastboot.c
+@@ -275,6 +275,17 @@ static void fastboot_unbind(struct usb_configuration *c, struct usb_function *f)
+ 	memset(fastboot_func, 0, sizeof(*fastboot_func));
+ }
+ 
++int fastboot_usb_frame(void)
++{
++	struct usb_configuration *c;
++
++	c = fastboot_func ? fastboot_func->usb_function.config : NULL;
++	if (!c || !c->cdev->gadget->ops->get_frame)
++		return -ENODEV;
++
++	return usb_gadget_frame_number(c->cdev->gadget);
++}
++
+ static void fastboot_disable(struct usb_function *f)
+ {
+ 	struct f_fastboot *f_fb = func_to_fastboot(f);
+diff --git a/include/fastboot.h b/include/fastboot.h
+index b106d617..6be6b7ca 100644
+--- a/include/fastboot.h
++++ b/include/fastboot.h
+@@ -195,4 +195,12 @@ void fastboot_data_complete(char *response);
+ void fastboot_multiresponse(int cmd, char *response);
+ 
+ void fastboot_acmd_complete(void);
++
++/**
++ * fastboot_usb_frame() - get the last frame number received from the USB host
++ *
++ * Return: frame number, which only advances while a host is active, or -ve
++ *	   error if it is not known
++ */
++int fastboot_usb_frame(void);
+ #endif /* _FASTBOOT_H_ */
+-- 
+2.56.1
+

@@ -106,6 +106,7 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0007 ECC status | Read errors were checked too late, so one flipped bit in an empty page stopped the boot |
 | 0008 fastboot | Starts fastboot on request, and flashes U-Boot with our own checked steps |
 | 0009 restart | `reset` hung: the watchdog must be enabled repeatedly on this chip |
+| 0010 fastboot time limit | without a PC, fastboot waited until the battery was empty |
 
 ### System
 
@@ -158,6 +159,8 @@ SLC mode uses half the capacity. Linux refuses UBI on MLC flash without it.
 
 U-Boot answers to `fastboot` over the micro-USB port. To start it, run `sudo pocketchip-fastboot` on the PocketCHIP
 (restarts into fastboot once) or `fastboot usb 0` at the U-Boot prompt. It also starts when nothing can boot.
+Connect the PC within 5 minutes. Without a PC (a charger does not count) fastboot then ends, to save the battery:
+after `pocketchip-fastboot` the normal start follows, and if nothing can boot the PocketCHIP turns off.
 
 | Command on the PC | Effect |
 |---|---|
