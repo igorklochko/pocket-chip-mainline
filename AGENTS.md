@@ -127,6 +127,9 @@ should stay 0. `corrected_bits` rises all the time.
 - Never run a blocking command on the JUCE message thread.
 - The low-battery scripts power the device off below 3300 mV using the battery script's output. It must never
   report a false low value.
+- `launcher/pocket-battery` replaces `pocket-exit-15`, `pocket-exit-5` and `pocket-off`, which the packaged checks call.
+  It draws through awesome, so the messages need that window manager; the power-off does not. To test without a power-off
+  set `BATT_SYSFS` to a folder with `status` and `voltage_now`, and `POWEROFF=echo`.
 - `/run/pocketchip-batt` is empty at startup, so the low-battery checks pull in the battery script first
   (`batt-first.conf` drop-ins from `install.sh`).
 

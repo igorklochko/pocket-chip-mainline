@@ -7,6 +7,7 @@ L=/usr/lib/pocketchip-batt; U=/etc/systemd/system
 if [ "${1:-}" = undo ]; then
   systemctl stop pocketchip-batt.timer pocketchip-batt.service
   rm -f /usr/local/bin/pocket-home /usr/local/bin/nmtui /usr/local/sbin/pocketchip-batt
+  rm -f /usr/local/bin/pocket-battery /usr/local/bin/pocket-exit-15 /usr/local/bin/pocket-exit-5 /usr/local/bin/pocket-off
   rm -f $U/pocketchip-batt.service.d/speed.conf $U/pocketchip-batt.timer.d/speed.conf
   for c in warn05 warn15 off00; do rm -f $U/pocketchip-$c.service.d/batt-first.conf; done
   for f in charging voltage; do
@@ -15,6 +16,8 @@ if [ "${1:-}" = undo ]; then
 else
   install -m 755 "$here/pocket-home" /usr/local/bin/pocket-home
   install -m 755 "$here/nmtui" /usr/local/bin/nmtui
+  install -m 755 "$here/pocket-battery" /usr/local/bin/pocket-battery
+  for c in pocket-exit-15 pocket-exit-5 pocket-off; do ln -sfn pocket-battery /usr/local/bin/$c; done
   install -m 755 "$here/pocketchip-batt" /usr/local/sbin/pocketchip-batt
   mkdir -p $U/pocketchip-batt.service.d $U/pocketchip-batt.timer.d
   printf '[Service]\nExecStart=\nExecStart=/usr/local/sbin/pocketchip-batt\n' > $U/pocketchip-batt.service.d/speed.conf

@@ -1,0 +1,33 @@
+#!/bin/sh
+# The low-battery messages. pocketchip-warn15, -warn05 and -off00 call this by the
+# names pocket-exit-15, pocket-exit-5 and pocket-off. The originals need Python 2.
+S=${BATT_SYSFS:-/sys/class/power_supply/axp20x-battery}
+export DISPLAY="${DISPLAY:-:0}" DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}"
+# show <title> <text> [button]: replaces the message before; awesome draws it above fullscreen programs
+show() {
+  a=; [ -z "${3:-}" ] || a='actions = { ["Power off"] = function() require("awful").spawn("systemctl poweroff") end },'
+  timeout 10 awesome-client "local n = require('naughty')
+    if pocket_battery then n.destroy(pocket_battery) end
+    pocket_battery = n.notify({ title = '$1', text = '$2', $a timeout = 0, position = 'top_middle',
+      font = 'sans 14', width = 440, margin = 12, bg = '#a00000', fg = '#ffffff' })" >/dev/null 2>&1
+  return 0   # without a desktop there is nobody to tell
+}
+get() { v=; read -r v 2>/dev/null < "$S/$1" || v=; }
+empty() { # an unreadable battery must never count as empty
+  get status; [ "$v" = Discharging ] || return 1
+  get voltage_now; case $v in ''|*[!0-9]*) return 1 ;; esac
+  [ "$v" -gt 2000000 ] && [ "$v" -lt 3300000 ]
+}
+case ${0##*/} in
+pocket-exit-15) show 'Battery low' 'About 15% left. Connect the charger. Tap to close.' button ;;
+pocket-exit-5) show 'Battery very low' 'About 5% left. Connect the charger now. Tap to close.' button ;;
+pocket-off)
+  empty || exit 0
+  show 'Battery empty' 'Turning off in 30 seconds. Connect the charger to stop this.'
+  for _ in 1 2 3 4 5 6; do   # one low reading can be a short dip under load
+    sleep "${BATT_POLL:-5}"
+    empty || { show 'Not turning off' 'The battery is charging or has recovered. Tap to close.'; exit 0; }
+  done
+  exec ${POWEROFF:-systemctl poweroff} ;;
+*) echo "call this as pocket-exit-15, pocket-exit-5 or pocket-off" >&2; exit 1 ;;
+esac

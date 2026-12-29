@@ -181,6 +181,8 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 - `rootflags=bulk_read` speeds up sequential reads.
 - `sudo pocketchip-fastboot` restarts into fastboot once; `cancel` takes the request back.
 - Two systemd drop-ins keep an I2C fault from hanging the boot, and recreate missing SSH host keys.
+- The low-battery messages work again: at about 15% and 5%, and at 0% a clean power-off after 30 seconds, unless you
+  connect the charger. They appear over fullscreen programs. The original programs need Python 2, which Debian 13 lacks.
 - The launcher checks Wi-Fi on its own thread instead of freezing the interface. The battery script reads the
   kernel's values every 10 s instead of starting dozens of programs every 2 s, and no longer writes to NAND.
 
