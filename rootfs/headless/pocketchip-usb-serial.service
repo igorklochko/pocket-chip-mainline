@@ -1,11 +1,12 @@
 [Unit]
 Description=Login over the micro-USB port
 ConditionKernelCommandLine=pocketchip.headless
-Before=serial-getty@ttyGS0.service
-Wants=serial-getty@ttyGS0.service
 After=sys-kernel-config.mount
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/local/sbin/pocketchip-usb-serial
+# Not Wants=: systemd follows that even if the condition above fails, and then
+# waits 90 s for a ttyGS0 that never appears.
+ExecStartPost=/usr/bin/systemctl --no-block start serial-getty@ttyGS0.service

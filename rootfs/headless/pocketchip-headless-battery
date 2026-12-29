@@ -1,0 +1,15 @@
+#!/bin/sh
+# Turn a headless CHIP off before its battery is empty. The PocketCHIP's own
+# checks need the desktop. Also covers a PocketCHIP whose ID chip was missed.
+S=${BATT_SYSFS:-/sys/class/power_supply/axp20x-battery}
+get() { v=; read -r v 2>/dev/null < "$S/$1" || v=; }
+low=0
+while sleep "${BATT_POLL:-10}"; do
+  get present; present=$v; get status; status=$v; get voltage_now
+  case $v in ''|*[!0-9]*) v=0 ;; esac
+  # No battery or an unreadable one must never count as empty.
+  if [ "$present" = 1 ] && [ "$status" = Discharging ] && [ "$v" -gt 2000000 ] && [ "$v" -lt 3300000 ]
+  then low=$((low + 1)); else low=0; fi
+  # six in a row: a short dip under load is not an empty battery
+  [ "$low" -lt 6 ] || { echo "battery empty ($((v / 1000)) mV), turning off"; exec ${POWEROFF:-systemctl poweroff}; }
+done

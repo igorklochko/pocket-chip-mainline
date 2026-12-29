@@ -36,9 +36,11 @@ install -Dm644 "$TOP/rootfs/no-limit-timeout.conf" "$O/etc/systemd/system/no-lim
 install -Dm755 "$TOP/rootfs/pocketchip-fastboot" "$O/usr/local/sbin/pocketchip-fastboot"
 install -Dm644 "$TOP/rootfs/sshd-keygen.conf" "$O/etc/systemd/system/sshd-keygen.service.d/always.conf"
 # start without the desktop on a CHIP that is not in a PocketCHIP, see rootfs/boot.cmd
-install -Dm755 "$TOP/rootfs/headless/pocketchip-usb-serial" "$O/usr/local/sbin/pocketchip-usb-serial"
 Y=$O/usr/lib/systemd/system
-install -Dm644 "$TOP/rootfs/headless/pocketchip-usb-serial.service" "$Y/pocketchip-usb-serial.service"
+for u in pocketchip-usb-serial pocketchip-headless-battery; do
+  install -Dm755 "$TOP/rootfs/headless/$u" "$O/usr/local/sbin/$u"
+  install -Dm644 "$TOP/rootfs/headless/$u.service" "$Y/$u.service"
+done
 install -Dm644 "$TOP/rootfs/headless/usb-serial.conf" "$Y/multi-user.target.d/pocketchip-usb-serial.conf"
 for u in pocketchip-.timer pocketchip-preload.service; do
   install -Dm644 "$TOP/rootfs/headless/not-headless.conf" "$Y/$u.d/not-headless.conf"

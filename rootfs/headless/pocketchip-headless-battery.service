@@ -1,0 +1,7 @@
+[Unit]
+Description=Turn off before the battery is empty, without a desktop
+ConditionKernelCommandLine=pocketchip.headless
+
+[Service]
+ExecStart=/usr/local/sbin/pocketchip-headless-battery
+Restart=on-failure

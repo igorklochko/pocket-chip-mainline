@@ -27,7 +27,7 @@ strip "$F/sunxi-fel"; file -b "$F/sunxi-fel" 2>/dev/null | grep -q 'statically l
 # --- package: this repository plus the built files, so device.sh runs unchanged ---
 git -C "$TOP" archive HEAD | tar -C "$P" -xf -
 mkdir -p "$P"/{out,.cache/tools/bin,licenses}
-cp "$OUT"/{zImage,sun5i-r8-pocketchip.dtb,sun5i-r8-chip-nand.dtb,probe.dtb,u-boot-sunxi-with-spl.bin,u-boot.eb,spl-ntc-680.nand,spl-ntc-500.nand,overlay.tar.gz,kernel.release} "$P/out/"
+cp "$OUT"/{zImage,sun5i-r8-pocketchip.dtb,probe.dtb,u-boot-sunxi-with-spl.bin,u-boot.eb,spl-ntc-680.nand,spl-ntc-500.nand,overlay.tar.gz,kernel.release} "$P/out/"
 install -m 755 "$F/sunxi-fel" "$TOP/release/mkimage" "$P/.cache/tools/bin/"
 mv "$P/release/flash.sh" "$P/"; mv "$P/release/README.txt" "$P/"; rm -rf "$P/release"
 printf '%s\n' "$V $(git -C "$TOP" rev-parse HEAD)" > "$P/VERSION"

@@ -1,0 +1,96 @@
+From 1c98f6886d05cf1835434eaa4623ccf1b9b641b5 Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Tue, 29 Dec 2026 12:18:57 +0100
+Subject: [PATCH] w1: gpio: do not run cyclic functions inside a time slot
+
+udelay() calls schedule(), which runs the cyclic functions that are due.
+With a video console one is due every 10 ms, about as long as it takes to
+address a device and read a few bytes. If it runs while the line is low
+to send a 1, the device sees a 0, drops out, and the read returns only
+0xff. Use __udelay(), which only waits.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/w1/w1-gpio.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/w1/w1-gpio.c b/drivers/w1/w1-gpio.c
+index 759f94e2..a746ed45 100644
+--- a/drivers/w1/w1-gpio.c
++++ b/drivers/w1/w1-gpio.c
+@@ -25,6 +25,11 @@
+ #define W1_TIMING_I	70
+ #define W1_TIMING_J	410
+ 
++/*
++ * Use __udelay() for these: udelay() also runs the cyclic functions. A call that
++ * lasts a few microseconds while the line is low turns a 1 into a 0.
++ */
++
+ struct w1_gpio_pdata {
+ 	struct gpio_desc	gpio;
+ 	u64			search_id;
+@@ -36,15 +41,15 @@ static bool w1_gpio_read_bit(struct udevice *dev)
+ 	int val;
+ 
+ 	dm_gpio_set_dir_flags(&pdata->gpio, GPIOD_IS_OUT);
+-	udelay(W1_TIMING_A);
++	__udelay(W1_TIMING_A);
+ 
+ 	dm_gpio_set_dir_flags(&pdata->gpio, GPIOD_IS_IN);
+-	udelay(W1_TIMING_E);
++	__udelay(W1_TIMING_E);
+ 
+ 	val = dm_gpio_get_value(&pdata->gpio);
+ 	if (val < 0)
+ 		debug("error in retrieving GPIO value");
+-	udelay(W1_TIMING_F);
++	__udelay(W1_TIMING_F);
+ 
+ 	return val;
+ }
+@@ -66,11 +71,11 @@ static void w1_gpio_write_bit(struct udevice *dev, bool bit)
+ 
+ 	dm_gpio_set_dir_flags(&pdata->gpio, GPIOD_IS_OUT);
+ 
+-	bit ? udelay(W1_TIMING_A) : udelay(W1_TIMING_C);
++	bit ? __udelay(W1_TIMING_A) : __udelay(W1_TIMING_C);
+ 
+ 	dm_gpio_set_value(&pdata->gpio, 1);
+ 
+-	bit ? udelay(W1_TIMING_B) : udelay(W1_TIMING_D);
++	bit ? __udelay(W1_TIMING_B) : __udelay(W1_TIMING_D);
+ }
+ 
+ static void w1_gpio_write_byte(struct udevice *dev, u8 byte)
+@@ -88,15 +93,15 @@ static bool w1_gpio_reset(struct udevice *dev)
+ 
+ 	/* initiate the reset pulse. first we must pull the bus to low */
+ 	dm_gpio_set_dir_flags(&pdata->gpio, GPIOD_IS_OUT | GPIOD_IS_OUT_ACTIVE);
+-	udelay(W1_TIMING_G);
++	__udelay(W1_TIMING_G);
+ 
+ 	dm_gpio_set_value(&pdata->gpio, 0);
+ 	/* wait for the specified time with the bus kept low */
+-	udelay(W1_TIMING_H);
++	__udelay(W1_TIMING_H);
+ 
+ 	/* now we must read the presence pulse */
+ 	dm_gpio_set_dir_flags(&pdata->gpio, GPIOD_IS_IN);
+-	udelay(W1_TIMING_I);
++	__udelay(W1_TIMING_I);
+ 
+ 	val = dm_gpio_get_value(&pdata->gpio);
+ 	if (val < 0)
+@@ -106,7 +111,7 @@ static bool w1_gpio_reset(struct udevice *dev)
+ 	if (val != 0)
+ 		return 1;
+ 	/* we have the bus pulled down, let's wait for the specified presence time */
+-	udelay(W1_TIMING_J);
++	__udelay(W1_TIMING_J);
+ 
+ 	/* read again, the other end should leave the bus free */
+ 	val = dm_gpio_get_value(&pdata->gpio);
+-- 
+2.98.0
+

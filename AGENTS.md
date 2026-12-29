@@ -54,8 +54,14 @@ There is no test suite. Checks that exist:
 - **Headless:** `rootfs/boot.cmd` chooses the device tree and, without a PocketCHIP, passes `pocketchip.headless`.
   The files in `rootfs/headless/` act on that word. A new desktop-only unit needs `not-headless.conf` too, unless its
   name matches `pocketchip-*.timer`. Files added there also belong in `items` of `scripts/kernel-remote.sh`.
-- **`w1 read` in U-Boot can miss the ID chip.** U-Boot searches the bus only once by itself, so a repeated read needs
-  U-Boot patch 0013. In Linux about 5% of the ID reads fail with an I/O error; nothing there depends on them.
+- **`Wants=` ignores conditions:** systemd starts what a unit wants even if the unit's own condition fails. So the
+  headless units must not want anything that a PocketCHIP lacks, such as `serial-getty@ttyGS0`: it waits 90 s.
+- **`w1 read` in U-Boot missed the ID chip:** `udelay()` runs cyclic functions, and the video console's (every 10 ms)
+  stretched the 6 us pulse of a 1 into a 0. The chip then stays silent and the read gives only 0xff. Measured
+  2026-12-29 on the device, from RAM: 189 of 300 reads correct before patch 0015, 300 of 300 with it. Use `__udelay()`
+  for bit timing. 0013 repeats a missed search, 0014 drops IDs with a wrong CRC. `pin_model` in
+  `scripts/kernel-remote.sh` covers older U-Boots; it reads the patch count from the U-Boot version, so check it when
+  `UBOOT_TAG` changes. In Linux about 5% of the ID reads fail with an I/O error; nothing there depends on them.
 
 ## Installing a kernel on a running device
 

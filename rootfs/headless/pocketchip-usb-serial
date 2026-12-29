@@ -1,13 +1,14 @@
 #!/bin/sh
 # Make the micro-USB port a serial port for the PC (/dev/ttyACM0 there, ttyGS0 here).
+# Can be repeated: it completes a setup that stopped half way.
 set -eu
 modprobe -q libcomposite || true   # built into the mainline kernel
-G=/sys/kernel/config/usb_gadget/pocketchip
-[ ! -d "$G" ] || exit 0
-UDC=$(ls /sys/class/udc | head -n 1); [ -n "$UDC" ] || { echo "no USB device controller" >&2; exit 1; }
-mkdir "$G"; cd "$G"
+G=${GADGET:-/sys/kernel/config/usb_gadget/pocketchip}
+[ -z "$(cat "$G/UDC" 2>/dev/null)" ] || exit 0   # already connected
+UDC=$(ls "${UDC_CLASS:-/sys/class/udc}" | head -n 1); [ -n "$UDC" ] || { echo "no USB device controller" >&2; exit 1; }
+mkdir -p "$G"; cd "$G"
 echo 0x1d6b > idVendor; echo 0x0104 > idProduct
-mkdir strings/0x409 configs/c.1 functions/acm.usb0
+mkdir -p strings/0x409 configs/c.1 functions/acm.usb0
 echo "NextThing" > strings/0x409/manufacturer; echo "CHIP" > strings/0x409/product
-ln -s functions/acm.usb0 configs/c.1/
+[ -L configs/c.1/acm.usb0 ] || ln -s functions/acm.usb0 configs/c.1/
 echo "$UDC" > UDC

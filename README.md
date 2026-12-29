@@ -124,13 +124,15 @@ launcher starts about 6 s sooner, but Wi-Fi connects about 11 s later.
 
 At every start the boot script asks the ID chip on the 1-Wire bus which board this is, up to five times. With a
 PocketCHIP the desktop starts. With a CHIP alone, or another add-on board, it uses the plain CHIP device tree and
-starts without the desktop and without the PocketCHIP's battery warnings and shutdown at 0%.
+starts without the desktop and without the PocketCHIP's battery warnings. If a battery is connected, it turns off
+after a minute below 3.3 V.
 
 Log in over SSH, the serial adapter, or the micro-USB port: with a data cable the PC sees a serial port, for example
 `picocom /dev/ttyACM0` (press Enter). Set up Wi-Fi there with `nmtui`. The user is `chip`, the first password `chip`: change it.
 
 To choose by hand, write `model=chip` or `model=pocketchip` to `/boot/model.txt`, or use `setenv model chip; boot` at
-the U-Boot prompt for one start.
+the U-Boot prompt for one start. `update-kernel.sh` writes `model=pocketchip` there by itself if it finds a PocketCHIP
+with a U-Boot older than patch 0015, which can miss the ID chip. Delete the file after updating U-Boot.
 
 Tested on 2026-12-28 on a CHIP taken out of its PocketCHIP, powered over USB without a battery: it chose this mode by
 itself, with Wi-Fi, SSH and Bluetooth. The USB login was tested with the CHIP back in the PocketCHIP and this mode chosen
@@ -169,6 +171,8 @@ and NTFS. Wi-Fi uses `rtw88_8723bs`, which replaced the old staging driver in 7.
 | 0011 NAND detection | Takes the error correction from the detected chip: the value for Hynix does not fit on Toshiba |
 | 0012 NAND partitions | Passes U-Boot's partitions to the kernel, so that both always use the same layout |
 | 0013 1-Wire search | Searches again when the first search missed the board's ID chip, needed for the choice at boot |
+| 0014 1-Wire CRC | Ignores IDs read with bit errors and searches again |
+| 0015 1-Wire timing | Screen updates disturbed about a third of the ID chip reads |
 
 ### System
 
