@@ -121,6 +121,10 @@ flash)
     tar -C "$TOP" --owner=0 --group=0 -czf - launcher preload rootfs/fast-start.sh | rsh 'mkdir -p /rootfs/opt/pocketchip-setup; tar -C /rootfs/opt/pocketchip-setup -xzf -'
     rsh sh -s /rootfs < "$TOP/scripts/extras-remote.sh" || die "the extras failed. The system itself is installed; run '$0 flash' again without EXTRAS=1 if it does not start"
   fi
+  if compgen -G "$TOP/wifi/*.nmconnection" >/dev/null; then  # from wifi.sh backup
+    echo "== adding the saved Wi-Fi networks"
+    "$TOP/scripts/wifi.sh" pack | rsh 'tar -C /rootfs/etc/NetworkManager/system-connections -xzf -'
+  fi
   echo "== verifying"
   tar -xOzf "$OUT/overlay.tar.gz" "boot/vmlinuz-$(cat "$OUT/kernel.release")" | sha256sum | cut -d' ' -f1 > "$C/k.sha"
   rsh "sync; umount /rootfs; mount -t ubifs /dev/ubi0_0 /rootfs; sha256sum /rootfs/boot/vmlinuz-$(cat "$OUT/kernel.release")" | grep -qf "$C/k.sha" || die "kernel read back differs"

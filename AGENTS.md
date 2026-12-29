@@ -12,7 +12,8 @@ Read `README.md` first for the purpose, layout and list of changes. This file ho
 - Stop if `device.sh` does not know the NAND geometry (`nand_type`). `UNTESTED_NAND=YES` allows writing to the Toshiba
   chip: only its owner may decide that.
 - `../vmdump` and `../chip-code` are the read-only vendor dump. Do not modify them.
-- Do not commit `probe/` (device backups and logs) or `assets/installer_key`.
+- Do not commit `probe/` (device backups and logs), `wifi/` (Wi-Fi passwords) or `assets/installer_key`. Do not print
+  the contents of `wifi/`.
 - Test a new U-Boot from RAM over FEL before writing it to NAND.
 - **Do not leave the device waiting** in fastboot, at the U-Boot prompt or in the installer Linux: only fastboot without a
   PC has a time limit. Anything else runs until the battery is empty.

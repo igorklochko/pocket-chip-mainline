@@ -102,6 +102,14 @@ after `pocketchip-fastboot` the normal start follows, and if nothing can boot th
 `scripts/fastboot.sh` needs the `fastboot` program (package `android-tools` or `fastboot`); installing does not.
 Only `uboot` can be flashed. The root filesystem is UBI on SLC-mode flash, which standard fastboot would damage.
 
+### Wi-Fi after an installation
+
+    scripts/wifi.sh backup chip@ADDRESS
+
+copies the Wi-Fi networks of a running device to `wifi/`. `device.sh flash`, and so `flash.sh`, puts them on every new
+installation, which then connects by itself. The files hold the passwords, so git ignores the folder. Delete it to
+install without Wi-Fi. Such a device is on your network from its first start with the password `chip`: change it at once.
+
 ### Launcher
 
 `device.sh flash` installs the patched launcher, the faster startup and `preload/` only with `EXTRAS=1` in the
