@@ -1,22 +1,25 @@
-From f16d7fe813ad9fafe9bbd8f4d3cdb697ff67367c Mon Sep 17 00:00:00 2001
+From 7cc3c0e220c33faa042c1a76d45432ab1f3ef9eb Mon Sep 17 00:00:00 2001
 From: PocketCHIP build <build@localhost>
 Date: Tue, 29 Dec 2026 13:05:37 +0100
 Subject: [PATCH] clocksource/drivers/sun4i: fix a timer that never fires
 
-If the timer is stopped when its counter is at 1, the next start does not
-make it count. The counter stays at 1 or at the new interval, and the
-interrupt never comes. With the only tick device dead, every sleep and
-timeout in the system lasts forever. A R8 (sun5i) froze like this during a
-long NAND write, with these registers:
+If the timer is stopped when its counter is at 1, the next start has no
+effect. Usually the interrupt that is already pending then runs the
+handler, which programs the timer again and recovers. But if the start
+without effect had an interval of 1, the start in the handler has no effect
+either, and no interrupt is left. With the only tick device dead, every
+sleep and timeout in the system lasts forever. An interval of 1 is what the
+driver programs for the shortest event. A R8 (sun5i) froze like this during
+a long NAND write, with these registers:
 
   TMR0_CTRL 0x85, TMR0_INTV_VALUE 0x3a2bf, TMR0_CUR_VALUE 1
 
-Waiting longer after the stop does not help. The start after the failed
-one works, so do an extra start and stop in this case.
+Waiting longer after the stop does not help. The start after the one
+without effect works, so do an extra start and stop in this case.
 
-Tested on the unused timer 2 of a R8 with the same register accesses,
-stopping it shortly before it expires: 19290 of 471934 restarts froze
-without this, none of 3591317 with it.
+Tested on the unused timer 2 of a R8 with the same register accesses and
+the sequence above: without this, the timer was dead after all of 31841
+stops at 1. With it, after none of 32633.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
