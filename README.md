@@ -11,8 +11,8 @@ x-chip's 6.12 kernel as the fallback, and adds fixes on top. It is not made or s
 
 | Part | Version |
 |---|---|
-| Linux | 7.4 + 4 patches (`linux/patches`) |
-| U-Boot | v2026.10 + 12 patches (`uboot/patches`) |
+| Linux | 7.4 + 6 patches (`linux/patches`) |
+| U-Boot | v2026.10 + 15 patches (`uboot/patches`) |
 | Userland | Debian 13 armhf, prebuilt by x-chip (pinned in `versions.env`) |
 | First-stage loader (SPL) | Next Thing's 2016 build; a v2026.10 one is built but has never started from NAND |
 
@@ -28,10 +28,13 @@ chips are refused. With the Hynix chip it has started from NAND without USB or a
 | Wi-Fi, Bluetooth controller, also after a restart | Bluetooth pairing |
 | Two programs opening the sound output at once | How it sounds |
 | Fastboot, with a time limit that saves the battery | Installing from other systems than x86-64 Linux |
-| Battery readings, clean power-off | Long-term wear, repeated power cuts |
+| Battery readings, low-battery messages, clean power-off | Long-term wear, repeated power cuts |
+| Start without the desktop on a CHIP alone | CHIP alone with a battery |
 
 ### Known issues
 
+- **Releases before 2026.12.29-2 can freeze:** programs stop reacting while the network still answers. It was seen once,
+  during an installation. Install the newer release, or update only the kernel (see `REPRODUCE.md`, section 8).
 - **A long press on the power button cuts the power** without a clean shutdown. Use `sudo poweroff`.
 - **An empty battery looks like a broken system:** it stops early in U-Boot, or the screen stays dark. Charge it for half
   an hour before you look further.

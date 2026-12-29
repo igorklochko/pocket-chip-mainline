@@ -130,6 +130,9 @@ Each FEL session accepts one upload, so **enter FEL mode again**: keep the jumpe
 
     CONFIRM_NAND_WRITE=YES scripts/device.sh flash
 
+To keep the Wi-Fi networks of the running system, run `scripts/wifi.sh backup chip@ADDRESS` before you turn it off for
+FEL mode. `flash` then puts them on the new system. The files in `wifi/` hold the passwords.
+
 Do not disconnect anything until it says `done`. Copying Debian takes about 5 minutes. Expected output, shortened:
 
     waiting for USB network.... ok
@@ -147,7 +150,7 @@ If it fails, nothing is lost beyond what was already erased: enter FEL mode and 
 1. Turn the device off, **remove the jumper** and turn it on. The desktop takes about 1.5 minutes.
 2. Log in on the serial console or in a terminal: user `chip`, password `chip`.
 3. **Change the password** before joining a network, because SSH is on: `passwd`
-4. Connect to Wi-Fi: `sudo nmcli --ask device wifi connect "NETWORK NAME"`
+4. Connect to Wi-Fi, unless you kept the networks in step 5: `sudo nmcli --ask device wifi connect "NETWORK NAME"`
 5. Check the result:
 
         uname -r                                    # 7.4.0-pocketchip
@@ -184,6 +187,9 @@ This keeps your files and settings. After changing the kernel or its options:
 
 It checks the copied files, keeps the previous kernel and does not restart by itself. Run `sudo reboot` on the
 device when you are ready. To go back: `scripts/update-kernel.sh chip@ADDRESS undo`, then restart again.
+
+From an unpacked release package no build is needed. Run `touch out/overlay.tar.gz` first: the files in the package have
+the same time, and the script otherwise takes the overlay for outdated. This way was only tested without a device.
 
 ## If something goes wrong
 

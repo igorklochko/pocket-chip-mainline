@@ -182,6 +182,9 @@ measure fill rate, and the rest is probably vertex work on the GPU.
 
 ## Open work
 
+- Linux patch 0006 has a one-line alternative, meant for upstream: `TIMER_SYNC_TICKS + 2` as the minimum in
+  `timer-sun4i.c`, so that an interval of 1 is never programmed. Tested on the device on 2026-12-29 instead of 0006: start
+  and 5 minutes of load. If upstream takes it, drop 0006. The freeze needs kernel commit d6e152d905bd (7.1 or later).
 - x-chip's fallback kernel (6.12.107) starts with U-Boot's partitions and passes the health check. One of three runs on
   2026-12-28 crashed after 94 s in `sun4i_timer_sched_read`: register r3 lacked the upper half that the instruction
   before had just loaded. Not reproduced in 1800 clock changes and a 7 minute run; cause unknown. A serial BREAK
