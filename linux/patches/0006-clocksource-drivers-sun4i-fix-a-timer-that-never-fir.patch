@@ -1,0 +1,53 @@
+From f16d7fe813ad9fafe9bbd8f4d3cdb697ff67367c Mon Sep 17 00:00:00 2001
+From: PocketCHIP build <build@localhost>
+Date: Tue, 29 Dec 2026 13:05:37 +0100
+Subject: [PATCH] clocksource/drivers/sun4i: fix a timer that never fires
+
+If the timer is stopped when its counter is at 1, the next start does not
+make it count. The counter stays at 1 or at the new interval, and the
+interrupt never comes. With the only tick device dead, every sleep and
+timeout in the system lasts forever. A R8 (sun5i) froze like this during a
+long NAND write, with these registers:
+
+  TMR0_CTRL 0x85, TMR0_INTV_VALUE 0x3a2bf, TMR0_CUR_VALUE 1
+
+Waiting longer after the stop does not help. The start after the failed
+one works, so do an extra start and stop in this case.
+
+Tested on the unused timer 2 of a R8 with the same register accesses,
+stopping it shortly before it expires: 19290 of 471934 restarts froze
+without this, none of 3591317 with it.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ drivers/clocksource/timer-sun4i.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
+index c2d04ab7c..049f4a5fd 100644
+--- a/drivers/clocksource/timer-sun4i.c
++++ b/drivers/clocksource/timer-sun4i.c
+@@ -58,6 +58,20 @@ static void sun4i_clkevt_time_stop(void __iomem *base, u8 timer)
+ 	u32 val = readl(base + TIMER_CTL_REG(timer));
+ 	writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
+ 	sun4i_clkevt_sync(base);
++
++	/*
++	 * A timer that is stopped when its counter is at 1 does not count
++	 * after the next start, and its interrupt never comes. The start
++	 * after that one works, so use up the bad one here.
++	 */
++	if (readl(base + TIMER_CNTVAL_REG(timer)) == 1) {
++		writel(~0, base + TIMER_INTVAL_REG(timer));
++		writel(val | TIMER_CTL_ENABLE | TIMER_CTL_RELOAD,
++		       base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++		writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++	}
+ }
+ 
+ static void sun4i_clkevt_time_setup(void __iomem *base, u8 timer,
+-- 
+2.98.0
+

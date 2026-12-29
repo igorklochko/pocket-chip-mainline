@@ -158,6 +158,7 @@ have no picture with the 7.4 kernel.
 | 0003 NAND timing | Uses the chip's timing mode 1 instead of the slowest mode 0 |
 | 0004 Bluetooth reset | Adds the chip's reset line (PB4). Without it the chip kept its old speed over a restart and never answered |
 | 0005 CHIP with NAND | Device tree for a CHIP without a PocketCHIP |
+| 0006 timer freeze | A timer stopped one tick before its end never fired again, and the whole system froze |
 
 `linux/pocketchip.config` is applied on top of `sunxi_defconfig`. Besides the hardware it enables what the
 desktop needs, notably `SYSVIPC` (fast X drawing, sound mixing), and modules for common USB accessories, exFAT

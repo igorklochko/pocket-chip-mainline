@@ -107,6 +107,7 @@ There is no test suite. Checks that exist:
 | U-Boot reports ECC errors that Linux corrects | U-Boot has no Hynix read-retry, Linux does |
 | `unable to create IPC semaphore`, slow drawing | `CONFIG_SYSVIPC` missing |
 | NAND reads near 1.4 MB/s | timing mode 0, or `bulk_read` missing |
+| Everything hangs, but the network still answers; `sleep 1` never ends | timer stopped at count 1 never fires again (Linux patch 0006) |
 | No `hci0` after a warm restart, fine after a power-off | Bluetooth reset line missing from the device tree (Linux patch 0004) |
 | `/usr/lib/pocketchip-batt/*` are files, not symlinks | the old battery timer replaced them; stop it before linking, as `install.sh` does |
 
