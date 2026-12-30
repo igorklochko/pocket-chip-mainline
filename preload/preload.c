@@ -73,7 +73,7 @@ static int run(const char *list)
 		long s, n;
 
 		line[strcspn(line, "\n")] = 0;
-		if (line[0] == 'F') {
+		if (line[0] == 'F' && line[1] == ' ') {
 			if (fd >= 0)
 				close(fd);
 			fd = open(line + 2, O_RDONLY | O_CLOEXEC);
