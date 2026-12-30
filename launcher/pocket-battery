@@ -13,7 +13,8 @@ show() {
   return 0   # without a desktop there is nobody to tell
 }
 get() { v=; read -r v 2>/dev/null < "$S/$1" || v=; }
-empty() { # an unreadable battery must never count as empty
+empty() { # an unreadable or absent battery must never count as empty
+  get present; [ "$v" = 1 ] || return 1
   get status; [ "$v" = Discharging ] || return 1
   get voltage_now; case $v in ''|*[!0-9]*) return 1 ;; esac
   [ "$v" -gt 2000000 ] && [ "$v" -lt 3300000 ]
