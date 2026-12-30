@@ -50,7 +50,6 @@ again: FEL is in ROM and always works. More help: REPRODUCE.md.
 
 Known limits
   - A long press on the power button cuts the power. Use "sudo poweroff".
-  - Bluetooth is occasionally missing after a restart. Restart again.
   - Not tested: Bluetooth pairing, long-term flash wear.
   - The fallback kernel crashed once in three runs.
   - The extras can be undone, see /opt/pocketchip-setup and REPRODUCE.md.
