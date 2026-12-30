@@ -1,4 +1,4 @@
-From 72263b904fecd0730e7ba5c344f2982d3f145876 Mon Sep 17 00:00:00 2001
+From b1589273b95d0b8edf9326c282e6830f588f3a23 Mon Sep 17 00:00:00 2001
 From: PocketCHIP build <build@localhost>
 Date: Tue, 29 Dec 2026 08:19:32 +0100
 Subject: [PATCH] w1: check the CRC of the IDs found
@@ -12,14 +12,14 @@ A repeated search must also forget the branches that the failed one saw.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- drivers/w1/w1-uclass.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/w1/w1-uclass.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/w1/w1-uclass.c b/drivers/w1/w1-uclass.c
-index aa49ea18..51c41c20 100644
+index aa49ea18..f2d4cc36 100644
 --- a/drivers/w1/w1-uclass.c
 +++ b/drivers/w1/w1-uclass.c
-@@ -98,6 +98,23 @@ int w1_register_new_device(u64 id, struct udevice *bus)
+@@ -98,6 +98,26 @@ int w1_register_new_device(u64 id, struct udevice *bus)
  	return ret;
  }
  
@@ -28,6 +28,9 @@ index aa49ea18..51c41c20 100644
 +{
 +	u8 crc = 0;
 +	int i;
++
++	if (!(id & 0xff))
++		return false;
 +
 +	for (i = 0; i < 64; i++) {
 +		bool mix = (crc ^ (id >> i)) & 1;
@@ -43,7 +46,7 @@ index aa49ea18..51c41c20 100644
  static int w1_enumerate(struct udevice *bus)
  {
  	const struct w1_ops *ops = device_get_ops(bus);
-@@ -105,7 +122,7 @@ static int w1_enumerate(struct udevice *bus)
+@@ -105,7 +125,7 @@ static int w1_enumerate(struct udevice *bus)
  	u64 last_rn, rn = w1->search_id, tmp64;
  	bool last_device = false;
  	int search_bit, desc_bit = 64;
@@ -52,7 +55,7 @@ index aa49ea18..51c41c20 100644
  	int tries = W1_SEARCH_TRIES;
  	u8 triplet_ret = 0;
  	int i;
-@@ -115,6 +132,7 @@ static int w1_enumerate(struct udevice *bus)
+@@ -115,6 +135,7 @@ static int w1_enumerate(struct udevice *bus)
  
  	while (!last_device) {
  		last_rn = rn;
@@ -60,7 +63,7 @@ index aa49ea18..51c41c20 100644
  		rn = 0;
  
  		/*
-@@ -158,7 +176,7 @@ static int w1_enumerate(struct udevice *bus)
+@@ -158,7 +179,7 @@ static int w1_enumerate(struct udevice *bus)
  			rn |= (tmp64 << i);
  		}
  
@@ -69,7 +72,7 @@ index aa49ea18..51c41c20 100644
  			if (desc_bit == last_zero || last_zero < 0) {
  				last_device = 1;
  				w1->search_id = 0;
-@@ -178,6 +196,7 @@ static int w1_enumerate(struct udevice *bus)
+@@ -178,6 +199,7 @@ static int w1_enumerate(struct udevice *bus)
  		} else {
  			/* repeat this search, not the one after it */
  			rn = last_rn;
