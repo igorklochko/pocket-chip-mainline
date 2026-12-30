@@ -188,8 +188,8 @@ This keeps your files and settings. After changing the kernel or its options:
 It checks the copied files, keeps the previous kernel and does not restart by itself. Run `sudo reboot` on the
 device when you are ready. To go back: `scripts/update-kernel.sh chip@ADDRESS undo`, then restart again.
 
-From an unpacked release package no build is needed. Run `touch out/overlay.tar.gz` first: the files in the package have
-the same time, and the script otherwise takes the overlay for outdated. This way was only tested without a device.
+From an unpacked release package no build is needed. This way was only tested without a device. In package `2026.12.29-2`
+run `touch out/overlay.tar.gz` first: its script takes the overlay for outdated, because both files have the same time.
 
 ## If something goes wrong
 

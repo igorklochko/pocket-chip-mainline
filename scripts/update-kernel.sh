@@ -11,7 +11,8 @@ trap 's -O exit "$H" 2>/dev/null || true; rm -rf "$W"' EXIT
 mkdir "$W/up"; cp "$TOP/scripts/kernel-remote.sh" "$W/up/"
 if [ -z "${2:-}" ]; then
   K=$(cat "$OUT/kernel.release")
-  [ "$OUT/overlay.tar.gz" -nt "$OUT/zImage" ] || die "out/overlay.tar.gz is older than the kernel: run scripts/build-images.sh"
+  # In a release package both have the same time, so only a newer kernel is an error.
+  [ ! "$OUT/zImage" -nt "$OUT/overlay.tar.gz" ] || die "out/overlay.tar.gz is older than the kernel: run scripts/build-images.sh"
   mkdir "$W/ov"; tar -C "$W/ov" -xzf "$OUT/overlay.tar.gz" boot "usr/lib/modules/$K" etc/flash-kernel \
     usr/local/sbin/pocketchip-{usb-serial,headless-battery} usr/lib/systemd
   (cd "$W/ov"; find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$W/up/sums"
